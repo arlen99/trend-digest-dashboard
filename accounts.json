@@ -77,7 +77,6 @@
     "lukas_pousset",
     "lukebergg",
     "madiaubakirov",
-    "margatuzon",
     "marshal_roam",
     "mattthewprice",
     "michaelacarrot",
@@ -139,5 +138,6 @@
   "_reverted_2026-07-15": "Removed 39 discovery.py + 22 bootstrap.py accounts merged automatically without per-account approval. Reverted to seed-only (114 accounts) at user request — going forward, discovered/bootstrapped candidates surface as posts for manual approval via the dashboard watchlist prompt instead of being merged directly.",
   "_dashboard_edit_2026-08-10": "+15 / -3 via Accounts panel",
   "_dashboard_edit_2026-08-17": "+2 / -0 via Accounts panel",
-  "_dashboard_edit_2026-08-31": "+1 / -0 via Accounts panel"
+  "_dashboard_edit_2026-08-31": "+1 / -0 via Accounts panel",
+  "_dashboard_edit_2026-11-23": "+0 / -1 via Accounts panel"
 }
