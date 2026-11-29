@@ -6,8 +6,11 @@ clients (storage.py and dashboard/lib/r2.js). Exits 1 if anything fails.
 Prints only PASS/FAIL and S3 error codes — this repo's CI logs are public, and
 raw S3 error bodies can echo the access key id.
 
-Usage: python3 r2_check.py     Env: the R2_* settings listed in storage.py.
+Usage: python3 r2_check.py            Env: the R2_* settings listed in storage.py.
+       python3 r2_check.py --live     Env: EDIT_SECRET (checks the deployed API).
 """
+import json
+import os
 import re
 import subprocess
 import sys
@@ -53,7 +56,33 @@ const r2 = require("./dashboard/lib/r2");
 """
 
 
+def live():
+    """Ask the deployed API what it sees — proves the R2 settings in Vercel work.
+    Counts and dates only; never names, addresses or other saved content."""
+    base = "https://trend-digest-dashboard.vercel.app"
+    got = {}
+    for name in ("state", "save-link"):
+        req = urllib.request.Request(f"{base}/api/{name}", headers={"X-Edit-Secret": os.environ["EDIT_SECRET"]})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                got[name] = json.load(r)
+        except urllib.error.HTTPError as e:
+            check(f"live /api/{name}: HTTP {e.code}", False)
+            continue
+        check(f"live /api/{name}: reads storage (not refused)", not got[name].get("blocked"))
+    st, links = got.get("state", {}), got.get("save-link", {}).get("links", [])
+    adds = st.get("accountEdits") or {}
+    print("browser has synced to this store:", bool(st.get("updatedAt")))
+    print("bookmarks:", len(st.get("saved") or {}), "| dismissed:", len(st.get("dismissed") or []))
+    print("accounts queued to add:", len(adds.get("igAdd") or []) + len(adds.get("ttAdd") or []))
+    print("saved links:", len(links), "| saved on:", [l.get("savedAt", "")[:16] for l in links])
+    print("FAILURES:", fails)
+    sys.exit(1 if fails else 0)
+
+
 def main():
+    if "--live" in sys.argv:
+        live()
     if storage.missing():
         raise SystemExit("Missing settings: " + ", ".join(storage.missing()))
     key = f"_healthcheck/{uuid.uuid4().hex}.txt"

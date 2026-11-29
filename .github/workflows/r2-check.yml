@@ -21,3 +21,8 @@ jobs:
           R2_MEDIA_BUCKET: ${{ secrets.R2_MEDIA_BUCKET }}
           R2_PRIVATE_BUCKET: ${{ secrets.R2_PRIVATE_BUCKET }}
           R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
+      - name: Live dashboard API (counts only)
+        if: always()
+        run: python3 r2_check.py --live
+        env:
+          EDIT_SECRET: ${{ secrets.EDIT_SECRET }}
