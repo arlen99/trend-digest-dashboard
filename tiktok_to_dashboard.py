@@ -22,6 +22,8 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+import storage
+
 ROOT = Path(__file__).parent
 DASH = ROOT / "dashboard"
 THUMBS = DASH / "thumbs"
@@ -60,9 +62,9 @@ def main():
     prior_thumbs = {p["url"]: p["thumb"] for p in data["posts"]
                     if p.get("platform") == "tiktok" and p.get("lane") != "keyword"
                     and (p.get("thumb") or "").startswith("thumbs/")}
-    # Same idea for video: a post that's already been self-hosted on Blob (by
+    # Same idea for video: a post that's already been self-hosted (by
     # fetch_videos.py, which runs later in the pipeline) should STAY self-hosted
-    # across this merge — Blob URLs never expire, so there's no reason to reset to
+    # across this merge — those URLs never expire, so there's no reason to reset to
     # "" and force fetch_videos.py to re-fetch+re-upload it from scratch every
     # week. Without this, TikTok videos never actually benefited from
     # fetch_videos.py's own "already on Blob, skip" optimization, and any week
@@ -70,7 +72,7 @@ def main():
     # regresses to the iframe embed even though a good hosted copy still exists.
     prior_videos = {p["url"]: p["video"] for p in data["posts"]
                     if p.get("platform") == "tiktok" and p.get("lane") != "keyword"
-                    and "blob.vercel-storage" in (p.get("video") or "")}
+                    and storage.any_media_key(p.get("video"))}
     # drop prior account-lane tiktok rows only (preserve keyword-lane rows)
     data["posts"] = [p for p in data["posts"]
                      if not (p.get("platform") == "tiktok" and p.get("lane") != "keyword")]

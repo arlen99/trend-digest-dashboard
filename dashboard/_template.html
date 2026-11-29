@@ -902,6 +902,10 @@ async function pullState(){if(!SECRET){setSync('off');return;}
       // backend converges. Genuinely newer edits from another device have remoteTs>=localTs.
       setSync('on');persistState();return;
     }
+    // One-time safety copy of this browser's own saves before a newer server copy
+    // replaces them (the storage move starts from an empty server: whichever
+    // device syncs first seeds it, and the others adopt that).
+    try{if(localTs&&!localStorage.getItem('td_backup_pre_r2'))localStorage.setItem('td_backup_pre_r2',stateBody());}catch(e){}
     if(s&&typeof s==='object'){if(s.saved&&typeof s.saved==='object')savedData=s.saved;if(Array.isArray(s.dismissed))dismissed=new Set(s.dismissed);if(s.dismissedAt&&typeof s.dismissedAt==='object')dismissedAt=s.dismissedAt;if(s.accountEdits)accountEdits=s.accountEdits;saved=new Set(Object.keys(savedData));if(Array.isArray(s.savedTrends))savedTrends=new Set(s.savedTrends);if(Array.isArray(s.dismissedTrends))dismissedTrends=new Set(s.dismissedTrends);if(Array.isArray(s.savedSounds))savedSounds=new Set(s.savedSounds);if(Array.isArray(s.dismissedSounds))dismissedSounds=new Set(s.dismissedSounds);if(Array.isArray(s.dismissedAudioLinks))dismissedAudioLinks=new Set(s.dismissedAudioLinks);saveLocal();
       localTs=remoteTs;localStorage.setItem('td_state_ts',String(remoteTs));  // adopt the backend's clock so our next read compares correctly
       // hydrate removedVideos (not just consume it) so our OWN next write round-trips
@@ -1183,7 +1187,7 @@ async function dismissWithConfirm(p){
   // Dismissing already signals "I don't want this" — silently free its self-hosted
   // video too (no separate confirm; that's reserved for the explicit "Remove
   // download" button elsewhere, a deliberate action independent of dismissing).
-  if(SECRET&&p.video&&p.video.includes('blob.vercel-storage')){
+  if(SECRET&&p.video&&/\/videos\/(instagram|tiktok)_/.test(p.video)){
     fetch('/api/blob-delete',{method:'POST',headers:{'Content-Type':'application/json','X-Edit-Secret':SECRET},body:JSON.stringify({url:p.url})})
       .then(function(r){return r.json();})
       .then(function(j){if(j&&j.ok){p.video='';if(DATA.videos)delete DATA.videos[p.url];
@@ -1390,7 +1394,7 @@ function openMethod(kind){
   const v=DATA.provenance||{}; const n=x=>(x==null?'—':Number(x).toLocaleString());
   const stack=`<div class="mstack">`+[
     ['TikHub','scraping — IG + TikTok posts, search &amp; sounds'],['Apify','original scraper, now a dormant fallback'],
-    ['ACRCloud','audio fingerprinting (names the real song, handles sped-up/remixed trending audio) — AudD is a fallback second opinion'],['Vercel Blob','self-hosts video + audio, and syncs saves/dismisses/watchlist across devices'],
+    ['ACRCloud','audio fingerprinting (names the real song, handles sped-up/remixed trending audio) — AudD is a fallback second opinion'],['Cloudflare R2','self-hosts video + audio, and syncs saves/dismisses/watchlist across devices'],
     ['macOS Vision / Tesseract','on-screen text OCR (free, on-device)'],['ffmpeg','pulls video frames'],
     ['Claude','curation, vision tagging &amp; trend write-ups'],['GitHub Actions + Vercel','weekly cloud run + hosting']
   ].map(([a,b])=>`<span class="mchip"><b>${a}</b> ${b}</span>`).join('')+`</div>`;
@@ -1529,7 +1533,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.acct-link');if(
    Otherwise → slim embed-only modal: video + open-on-platform link + Save button. */
 async function removeReelDownload(url){
   if(!SECRET){alert('Click ⇄ Sync devices and enter your passphrase first — this action needs the backend.');return;}
-  const yes=await appConfirm({title:'Remove this video from the server?',body:'The native video file will be deleted from your Vercel Blob storage to free up space. The reel will fall back to the platform embed when played from now on. (Use this for reels you no longer need to study in-app.)',yes:'Remove from server',no:'Keep it'});
+  const yes=await appConfirm({title:'Remove this video from the server?',body:'The native video file will be deleted from your Cloudflare R2 storage to free up space. The reel will fall back to the platform embed when played from now on. (Use this for reels you no longer need to study in-app.)',yes:'Remove from server',no:'Keep it'});
   if(!yes)return;
   try{const r=await fetch('/api/blob-delete',{method:'POST',headers:{'Content-Type':'application/json','X-Edit-Secret':SECRET},body:JSON.stringify({url})});
     const j=await r.json();

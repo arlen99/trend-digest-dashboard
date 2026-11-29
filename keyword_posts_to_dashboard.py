@@ -18,6 +18,8 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+import storage
+
 ROOT = Path(__file__).parent
 DASH = ROOT / "dashboard"
 THUMBS = DASH / "thumbs"
@@ -52,9 +54,9 @@ def main():
     # thumb with a dead remote one).
     prior_thumbs = {p["url"]: p["thumb"] for p in data["posts"]
                     if p.get("lane") == "keyword" and (p.get("thumb") or "").startswith("thumbs/")}
-    # same for a previously Blob-hosted video — see tiktok_to_dashboard.py for why.
+    # same for a previously self-hosted video — see tiktok_to_dashboard.py for why.
     prior_videos = {p["url"]: p["video"] for p in data["posts"]
-                    if p.get("lane") == "keyword" and "blob.vercel-storage" in (p.get("video") or "")}
+                    if p.get("lane") == "keyword" and storage.any_media_key(p.get("video"))}
     # idempotent: drop prior keyword-lane rows only
     data["posts"] = [p for p in data["posts"] if p.get("lane") != "keyword"]
     week = max((p.get("week", "") for p in data["posts"]), default="")

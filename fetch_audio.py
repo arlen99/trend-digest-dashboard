@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Self-host each niche sound-chart track's REAL audio on Vercel Blob so the Audio
+Self-host each niche sound-chart track's REAL audio on Cloudflare R2 so the Audio
 Trends previews play the ACTUAL track from Instagram's audio page — replacing the
 Deezer catalogue-guess previews (which sometimes matched the wrong song, and
-sometimes had no preview at all). Same durable-Blob pattern as fetch_videos.py.
+sometimes had no preview at all). Same self-hosting pattern as fetch_videos.py.
 
 Per chart track (keyed by IG audio_id):
   - Licensed/registered track: fetch_music_posts(reels/audio/<id>) → the track's
@@ -14,14 +14,14 @@ Per chart track (keyed by IG audio_id):
     representative sample reel's video (fetch_post_by_url → video_url → ffmpeg
     -vn). That's the actual sound as used, not a catalogue guess.
 
-Trim to a short preview clip, upload to Blob at a STABLE path audio/<audio_id>.m4a
-(skip if already there — Blob URLs never expire), and point the chart row's
-`preview` at it. Then PRUNE audio blobs not referenced by the current chart (it
+Trim to a short preview clip, upload to R2 at a STABLE path audio/<audio_id>.m4a
+(skip if already there — these URLs never expire), and point the chart row's
+`preview` at it. Then PRUNE audio clips not referenced by the current chart (it
 fully refreshes weekly, so old clips would just accumulate).
 
 Pure stdlib + a real ffmpeg binary (already required by the pipeline).
 Usage: set -a && . ./.env && set +a && python3 fetch_audio.py
-Env: TIKHUB_TOKEN, BLOB_READ_WRITE_TOKEN. Knobs: AUDIO_PREVIEW_SECS (default 45).
+Env: TIKHUB_TOKEN, plus the R2_* settings listed in storage.py. Knobs: AUDIO_PREVIEW_SECS (default 45).
 """
 import json
 import os
@@ -32,11 +32,11 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import storage
+
 ROOT = Path(__file__).parent
 DASH = ROOT / "dashboard"
 TIKHUB = os.environ.get("TIKHUB_TOKEN")
-BLOB = os.environ.get("BLOB_READ_WRITE_TOKEN")
-BLOB_API = "https://blob.vercel-storage.com"
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 "
       "(KHTML, like Gecko) Version/16 Safari/605.1.15")
 PREVIEW_SECS = int(os.environ.get("AUDIO_PREVIEW_SECS", "45"))
@@ -120,34 +120,11 @@ def to_preview_clip(raw_bytes):
         return Path(dst).read_bytes()
 
 
-def blob_put(pathname, data):
-    req = urllib.request.Request(f"{BLOB_API}/{pathname}", data=data, method="PUT", headers={
-        "authorization": "Bearer " + BLOB, "x-content-type": "audio/mp4",
-        "x-add-random-suffix": "0", "x-allow-overwrite": "1", "x-api-version": "7"})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        return json.loads(r.read().decode())["url"]
-
-
-def blob_list(prefix="audio/"):
-    req = urllib.request.Request(f"{BLOB_API}?prefix={prefix}&limit=1000", headers={"authorization": "Bearer " + BLOB})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode()).get("blobs", [])
-
-
-def blob_delete(urls):
-    if not urls:
-        return
-    req = urllib.request.Request(f"{BLOB_API}/delete", method="POST",
-                                 data=json.dumps({"urls": urls}).encode(),
-                                 headers={"authorization": "Bearer " + BLOB, "content-type": "application/json", "x-api-version": "7"})
-    urllib.request.urlopen(req, timeout=60).read()
-
-
 def resolve_and_host(audio_id, original, sample_url, existing):
-    """Return a durable Blob URL for this track's preview audio, or '' on failure."""
+    """Return a durable URL for this track's preview audio, or '' on failure."""
     pathname = f"audio/{audio_id}.m4a"
     if pathname in existing:
-        return existing[pathname]  # already self-hosted — Blob URLs never expire
+        return existing[pathname]  # already self-hosted — these URLs never expire
     raw = b""
     if not original:
         src = licensed_track_url(audio_id)
@@ -167,22 +144,22 @@ def resolve_and_host(audio_id, original, sample_url, existing):
     if len(clip) < 2000:
         return ""
     try:
-        return blob_put(pathname, clip)
+        return storage.put(storage.MEDIA, pathname, clip, "audio/mp4")
     except Exception as e:  # noqa: BLE001
-        print(f"  ✗ blob put {audio_id}: {str(e)[:60]}")
+        print(f"  ✗ upload {audio_id}: {str(e)[:60]}")
         return ""
 
 
 def main():
-    if not (TIKHUB and BLOB):
-        raise SystemExit("Need TIKHUB_TOKEN and BLOB_READ_WRITE_TOKEN in env.")
+    if not TIKHUB or storage.missing():
+        raise SystemExit("Missing settings: " + ", ".join((["TIKHUB_TOKEN"] if not TIKHUB else []) + storage.missing()))
     data = json.loads((DASH / "data.json").read_text())
     chart = data.get("soundChart") or []
     if not chart:
         print("No soundChart in data.json — run audio_chart_to_dashboard.py first."); return
 
-    existing = {b["pathname"]: b["url"] for b in blob_list("audio/")}
-    hosted = {}  # audio_id -> blob url
+    existing = {o["key"]: storage.public_url(o["key"]) for o in storage.listing(storage.MEDIA, "audio/")}
+    hosted = {}  # audio_id -> public url
     ok = kept = fail = 0
     for c in chart:
         aid = str(c.get("audioId") or "")
@@ -213,11 +190,10 @@ def main():
         if aid and aid in id_to_url:
             p["audioPreview"] = id_to_url[aid]
 
-    # prune audio blobs no longer referenced by the current chart
+    # prune audio clips no longer referenced by the current chart
     keep = {f"audio/{str(c.get('audioId'))}.m4a" for c in chart if c.get("audioId")}
-    stale = [b["url"] for b in blob_list("audio/") if b["pathname"] not in keep]
-    if stale:
-        blob_delete(stale)
+    stale = [o["key"] for o in storage.listing(storage.MEDIA, "audio/") if o["key"] not in keep]
+    storage.delete(storage.MEDIA, stale)
 
     (DASH / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=2))
     print(f"\nAudio previews: {ok} new, {kept} kept, {fail} unresolved. "
