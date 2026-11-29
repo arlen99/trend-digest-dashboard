@@ -1,0 +1,36 @@
+name: Copy old saved links
+
+# Daily until the old Vercel Blob store unblocks, then copies its saved links to
+# R2 once and disables itself. Prints counts only.
+on:
+  schedule:
+    - cron: "40 9 * * *"   # daily, 09:40 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  actions: write   # to disable itself when finished
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: copy
+        run: python3 links_admin.py copy-old
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_MEDIA_BUCKET: ${{ secrets.R2_MEDIA_BUCKET }}
+          R2_PRIVATE_BUCKET: ${{ secrets.R2_PRIVATE_BUCKET }}
+          R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
+
+      - name: Stop the daily schedule once done
+        if: steps.copy.outputs.done == 'true'
+        run: gh workflow disable copy-old-links.yml -R "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}

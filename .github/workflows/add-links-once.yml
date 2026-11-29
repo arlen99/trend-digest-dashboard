@@ -1,0 +1,17 @@
+name: Add saved links (one-time)
+
+# Addresses come from the LINKS_TO_ADD secret so they never appear in this
+# public repo or its logs. Delete this file and the secret after use.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 links_admin.py add
+        env:
+          EDIT_SECRET: ${{ secrets.EDIT_SECRET }}
+          LINKS_TO_ADD: ${{ secrets.LINKS_TO_ADD }}
