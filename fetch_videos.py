@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Self-host the displayed posts' videos on Vercel Blob so they play INLINE natively
+Self-host the displayed posts' videos on Cloudflare R2 so they play INLINE natively
 and never expire (IG/TikTok signed CDN URLs die in hours).
 
 Per displayed video post: fetch a FRESH source URL (IG via fetch_post_by_url, TikTok
-via fetch_one_video — the web endpoint strips it), download the MP4, upload to Blob at
+via fetch_one_video — the web endpoint strips it), download the MP4, upload to R2 at
 a STABLE pathname (videos/<platform>_<shortcode>.mp4 → stable public URL), and point
-the card's `video` field at the Blob URL.
+the card's `video` field at its public URL.
 
 Retention (see plan_prune): before uploading, every run deletes any stored video
 that nothing below still uses —
@@ -18,7 +18,7 @@ If the bookmarks or saved links can't be read, NOTHING is deleted.
 
 Pure stdlib (urllib) — runs in CI with no extra deps.
 Usage: set -a && . ./.env && set +a && python3 fetch_videos.py
-Env: TIKHUB_TOKEN, BLOB_READ_WRITE_TOKEN.
+Env: TIKHUB_TOKEN, plus the R2_* settings listed in storage.py.
 """
 import hashlib
 import json
@@ -31,11 +31,12 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import storage
+
 ROOT = Path(__file__).parent
 DASH = ROOT / "dashboard"
 TIKHUB = os.environ.get("TIKHUB_TOKEN")
-BLOB = os.environ.get("BLOB_READ_WRITE_TOKEN")
-BLOB_API = "https://blob.vercel-storage.com"
+STATE_KEY = "state/dashboard-state.json"
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 "
       "(KHTML, like Gecko) Version/16 Safari/605.1.15")
 
@@ -77,11 +78,6 @@ def video_pathname(post_url):
     plat = "tiktok" if "tiktok.com" in (post_url or "") else "instagram"
     code = tt_id(post_url) if plat == "tiktok" else ig_code(post_url)
     return f"videos/{plat}_{code}.mp4" if code else ""
-
-
-def blob_pathname(video):
-    """The stored file a `video` field points at ("" for a raw CDN URL)."""
-    return urllib.parse.urlparse(video).path.lstrip("/") if "blob.vercel-storage" in (video or "") else ""
 
 
 th_calls = 0
@@ -133,62 +129,26 @@ def download(url):
         return r.read()
 
 
-def blob_put(pathname, data, content_type="video/mp4"):
-    req = urllib.request.Request(f"{BLOB_API}/{pathname}", data=data, method="PUT", headers={
-        "authorization": "Bearer " + BLOB, "x-content-type": content_type,
-        "x-add-random-suffix": "0", "x-allow-overwrite": "1", "x-api-version": "7"})
-    with urllib.request.urlopen(req, timeout=180) as r:
-        return json.loads(r.read().decode())["url"]
+def video_list():
+    return storage.listing(storage.MEDIA, "videos/")
 
 
-def blob_list(prefix="videos/"):
-    blobs, cursor = [], ""
-    while True:
-        req = urllib.request.Request(f"{BLOB_API}?prefix={prefix}{cursor}", headers={"authorization": "Bearer " + BLOB})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            page = json.loads(r.read().decode())
-        blobs += page.get("blobs", [])
-        if not page.get("hasMore"):
-            return blobs
-        cursor = "&cursor=" + urllib.parse.quote(page["cursor"])
-
-
-def blob_delete(urls):
-    if not urls:
-        return
-    req = urllib.request.Request(f"{BLOB_API}/delete", method="POST",
-                                 data=json.dumps({"urls": urls}).encode(),
-                                 headers={"authorization": "Bearer " + BLOB, "content-type": "application/json", "x-api-version": "7"})
-    urllib.request.urlopen(req, timeout=60).read()
+def hosted(video):
+    """Already on our R2 (old Vercel Blob URLs don't count — those get re-hosted)."""
+    return bool(storage.media_key(video))
 
 
 def _load_state():
-    """Fetch the live dashboard-state.json blob (dismissed/removedVideos/saved/…).
-    NOTE: the returned state can be up to ~60s+ stale/incomplete relative to a
-    very recent write — documented elsewhere in this project, no full fix
-    without a timestamp to compare against. Harmless in real weekly-cadence
-    usage (an edit is always at least days old by the next run) and
-    self-healing regardless (every run re-reads this fresh). This retry only
-    covers outright read failures, not partial staleness.
-    Returns None when it can't be read — "unknown" must never look like
+    """The dashboard's synced state (dismissed/removedVideos/saved/…), or None if
+    it can't be read or doesn't exist yet — "unknown" must never look like
     "nothing is saved", or the prune would delete bookmarked videos."""
-    if not BLOB:
-        return None
     for attempt in range(3):
         try:
-            req = urllib.request.Request(f"{BLOB_API}?prefix=state/dashboard-state.json",
-                                         headers={"authorization": "Bearer " + BLOB})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                blobs = json.loads(r.read()).get("blobs", [])
-            match = next((b for b in blobs if b["pathname"] == "state/dashboard-state.json"), None)
-            if not match:
-                return None
-            with urllib.request.urlopen(f"{match['url']}?t={int(time.time()*1000)}", timeout=30) as r:
-                return json.loads(r.read())
+            raw = storage.get(storage.PRIVATE, STATE_KEY)
+            return None if raw is None else json.loads(raw)
         except Exception:  # noqa: BLE001
-            if attempt == 2:
-                return None
-            time.sleep(3)
+            if attempt < 2:
+                time.sleep(3)
     return None
 
 
@@ -197,16 +157,20 @@ def load_links():
     or any single row couldn't be read."""
     rows, complete = [], True
     try:
-        listed = blob_list("links/")
+        listed = storage.listing(storage.PRIVATE, "links/")
     except Exception:  # noqa: BLE001
         return rows, False
-    for b in listed:
+    for obj in listed:
         try:
-            with urllib.request.urlopen(f"{b['url']}?t={int(time.time()*1000)}", timeout=30) as r:
-                rows.append(json.loads(r.read().decode()))
+            rows.append(json.loads(storage.get(storage.PRIVATE, obj["key"])))
         except Exception:  # noqa: BLE001
             complete = False
     return rows, complete
+
+
+def save_link_row(link):
+    storage.put(storage.PRIVATE, f"links/{hashlib.md5(link['url'].encode()).hexdigest()}.json",
+                json.dumps(link, ensure_ascii=False).encode(), "application/json")
 
 
 def removed_set(state):
@@ -242,15 +206,16 @@ def plan_prune(data, state, links, blobs):
     saved = [(url, row or {}) for url, row in (state.get("saved") or {}).items()]
     saved += [(row.get("url", ""), row) for row in links]
     for url, row in saved:
-        keep |= {video_pathname(url), blob_pathname(row.get("video"))}
-    return [b for b in blobs if b["pathname"].startswith("videos/") and b["pathname"] not in keep]
+        keep |= {video_pathname(url), storage.any_media_key(row.get("video"))}
+    return [b for b in blobs if b["key"].startswith("videos/") and b["key"] not in keep]
 
 
 def scrub_missing(data, blobs):
     """Clear every `video` field (current, archived, example map) that points at
-    a file no longer stored, so the card falls back to the platform embed."""
-    stored = {b["pathname"] for b in blobs}
-    gone = lambda v: blob_pathname(v) and blob_pathname(v) not in stored
+    an R2 file no longer stored, so the card falls back to the platform embed.
+    Old Vercel Blob URLs are left alone: they're needed to copy those files over."""
+    stored = {b["key"] for b in blobs}
+    gone = lambda v: storage.media_key(v) and storage.media_key(v) not in stored
     posts = list(data.get("posts") or [])
     for wk in (data.get("weeks") or {}).values():
         posts += wk.get("posts") or []
@@ -268,16 +233,15 @@ def prune(data, state, links, links_complete):
     """Apply retention. Runs before the uploads so they have room. Returns the
     number of files deleted, or None if skipped."""
     try:
-        blobs = blob_list()
+        blobs = video_list()
         deleted = None
         if state is None or not links_complete:
             print("Cleanup SKIPPED: bookmarks/saved links couldn't be read — nothing deleted.")
         else:
             doomed = plan_prune(data, state, links, blobs)
-            for i in range(0, len(doomed), 100):
-                blob_delete([b["url"] for b in doomed[i:i + 100]])
-            names = {b["pathname"] for b in doomed}
-            blobs = [b for b in blobs if b["pathname"] not in names]
+            storage.delete(storage.MEDIA, [b["key"] for b in doomed])
+            names = {b["key"] for b in doomed}
+            blobs = [b for b in blobs if b["key"] not in names]
             deleted = len(doomed)
             print(f"Cleanup: deleted {deleted} video(s), {sum(b.get('size') or 0 for b in doomed) // 2**20}MB.")
         if blobs:  # an empty listing is more likely a bad read than an empty store
@@ -291,15 +255,15 @@ def prune(data, state, links, links_complete):
 
 
 def main():
-    if not (TIKHUB and BLOB):
-        raise SystemExit("Need TIKHUB_TOKEN and BLOB_READ_WRITE_TOKEN in env.")
+    if not TIKHUB or storage.missing():
+        raise SystemExit("Missing settings: " + ", ".join((["TIKHUB_TOKEN"] if not TIKHUB else []) + storage.missing()))
     data = json.loads((DASH / "data.json").read_text())
     state = _load_state()
     links, links_complete = load_links()
     pruned = prune(data, state, links, links_complete)
     removed = removed_set(state or {})
     if removed:
-        print(f"Skipping {len(removed)} URLs the user removed from Blob (won't be re-downloaded).")
+        print(f"Skipping {len(removed)} URLs the user removed (won't be re-downloaded).")
         # A dismiss+remove only clears the CURRENT week's copy of a post at the moment
         # it happens (client-side) — a post that's since rolled into an archived
         # weeks[] snapshot keeps its old, un-cleared video field forever, since nothing
@@ -309,7 +273,7 @@ def main():
         archived_scrubbed = 0
         for wk_posts in (data.get("weeks") or {}).values():
             for p in (wk_posts.get("posts") or []):
-                if p.get("url") in removed and "blob.vercel-storage" in (p.get("video") or ""):
+                if p.get("url") in removed and storage.any_media_key(p.get("video")):
                     p["video"] = ""; archived_scrubbed += 1
         if archived_scrubbed:
             print(f"  scrubbed {archived_scrubbed} stale video links from archived weeks.")
@@ -323,12 +287,12 @@ def main():
         if not code:
             continue
         if p["url"] in removed:
-            # user removed this from Blob via the dashboard — honour that, drop any stale blob URL
-            if "blob.vercel-storage" in (p.get("video") or ""):
+            # user removed this download via the dashboard — honour that, drop any stale URL
+            if storage.any_media_key(p.get("video")):
                 p["video"] = ""
             continue
-        # already self-hosted on Blob? keep it — Blob URLs never expire, so no re-fetch
-        if "blob.vercel-storage" in (p.get("video") or ""):
+        # already self-hosted? keep it — these URLs never expire, so no re-fetch
+        if hosted(p.get("video")):
             kept += 1
             continue
         pathname = f"videos/{plat}_{code}.mp4"
@@ -341,7 +305,7 @@ def main():
                 fail += 1; continue
             if p.get("rotate"):
                 mp4 = rotate_mp4(mp4, p["rotate"])
-            p["video"] = blob_put(pathname, mp4)
+            p["video"] = storage.put(storage.MEDIA, pathname, mp4, "video/mp4")
             ok += 1
             print(f"  ✓ {plat:9} @{p['account'][:16]:<16} {len(mp4)//1024:>5}KB")
         except Exception as e:  # noqa: BLE001
@@ -359,15 +323,15 @@ def main():
         for u in (s.get("samples") or []):
             ex_urls.add(u)
     video_map = data.get("videos", {}) or {}
-    # any URL already in the post pool? reuse its Blob URL — no re-fetch
-    by_url = {p["url"]: p.get("video", "") for p in data["posts"] if "blob.vercel-storage" in (p.get("video") or "")}
+    # any URL already in the post pool? reuse its stored video — no re-fetch
+    by_url = {p["url"]: p["video"] for p in data["posts"] if hosted(p.get("video"))}
     ex_ok = ex_kept = ex_fail = 0
     for url in ex_urls:
         if url in removed:
-            # user removed this from Blob via the dashboard — honour the choice; strip any stale mapping
+            # user removed this download via the dashboard — honour the choice; strip any stale mapping
             video_map.pop(url, None)
             continue
-        if url in video_map and "blob.vercel-storage" in video_map[url]:
+        if hosted(video_map.get(url)):
             ex_kept += 1; continue
         if url in by_url:
             video_map[url] = by_url[url]; ex_kept += 1; continue
@@ -383,7 +347,7 @@ def main():
             mp4 = download(src)
             if len(mp4) < 5000:
                 ex_fail += 1; continue
-            video_map[url] = blob_put(pathname, mp4); ex_ok += 1
+            video_map[url] = storage.put(storage.MEDIA, pathname, mp4, "video/mp4"); ex_ok += 1
             print(f"  ✓ EX {plat:9} {url.split('/')[-2][:14]:<14} {len(mp4)//1024:>5}KB")
         except Exception as e:  # noqa: BLE001
             ex_fail += 1
@@ -393,67 +357,66 @@ def main():
     data["videos"] = video_map
 
     # ---- ALSO self-host Inspiration Links (dashboard/api/save-link.js) — that feature
-    # has never been wired into Blob hosting at all, so every saved link's `video` field
+    # never self-hosted anything itself, so every saved link's `video` field
     # is whatever raw, SIGNED, hours-lived CDN URL TikHub returned at save time. Once
     # that expires the card silently falls back to the platform embed (or, if the post
     # itself is gone, the platform's own "broken link" state) — same failure mode board
     # posts had before this script existed. Reuses the SAME stable pathname scheme as
     # board posts (videos/<platform>_<code>.mp4), so a reel that's both a board post and
-    # a saved link shares one Blob file — no duplicate storage, one fetch either way.
+    # a saved link shares one stored file — no duplicate storage, one fetch either way.
     li_ok = li_kept = li_fail = 0
-    if BLOB:
-        for link in links:
-            url = link.get("url", "")
-            if link.get("type") not in ("reel", "video", "post"):  # audio pages, TikTok sounds, profiles — no single video
-                continue
-            if url in removed:  # user explicitly removed this download — honour it, don't re-fetch
-                if "blob.vercel-storage" in (link.get("video") or ""):
-                    link["video"] = ""
-                    try:
-                        blob_put(f"links/{hashlib.md5(url.encode()).hexdigest()}.json", json.dumps(link, ensure_ascii=False).encode(), content_type="application/json")
-                    except Exception:  # noqa: BLE001
-                        pass
-                continue
-            if "blob.vercel-storage" in (link.get("video") or ""):
-                li_kept += 1; continue
-            plat = "tiktok" if link.get("platform") == "tt" else "instagram"
-            code = tt_id(url) if plat == "tiktok" else ig_code(url)
-            if not code:
-                continue
-            pathname = f"videos/{plat}_{code}.mp4"
-            try:
-                blob_url = by_url.get(url) or video_map.get(url)  # already hosted as a board post or example reel? reuse it
-                if not blob_url:
-                    src = fresh_source({"platform": plat, "url": url})
-                    if not src:
-                        li_fail += 1; continue
-                    mp4 = download(src)
-                    if len(mp4) < 5000:
-                        li_fail += 1; continue
-                    blob_url = blob_put(pathname, mp4)
-                link["video"] = blob_url
-                blob_put(f"links/{hashlib.md5(url.encode()).hexdigest()}.json", json.dumps(link, ensure_ascii=False).encode(), content_type="application/json")
-                li_ok += 1
-                print(f"  ✓ LINK {plat:9} @{(link.get('account') or '')[:16]:<16} {blob_url[-24:]}")
-            except Exception as e:  # noqa: BLE001
-                li_fail += 1
-                print(f"  ✗ LINK {plat} {url[-18:]}: {str(e)[:50]}")
-            time.sleep(0.2)
+    for link in links:
+        url = link.get("url", "")
+        if link.get("type") not in ("reel", "video", "post"):  # audio pages, TikTok sounds, profiles — no single video
+            continue
+        if url in removed:  # user explicitly removed this download — honour it, don't re-fetch
+            if storage.any_media_key(link.get("video")):
+                link["video"] = ""
+                try:
+                    save_link_row(link)
+                except Exception:  # noqa: BLE001
+                    pass
+            continue
+        if hosted(link.get("video")):
+            li_kept += 1; continue
+        plat = "tiktok" if link.get("platform") == "tt" else "instagram"
+        code = tt_id(url) if plat == "tiktok" else ig_code(url)
+        if not code:
+            continue
+        pathname = f"videos/{plat}_{code}.mp4"
+        try:
+            blob_url = next((v for v in (by_url.get(url), video_map.get(url)) if hosted(v)), "")  # board post or example reel? reuse it
+            if not blob_url:
+                src = fresh_source({"platform": plat, "url": url})
+                if not src:
+                    li_fail += 1; continue
+                mp4 = download(src)
+                if len(mp4) < 5000:
+                    li_fail += 1; continue
+                blob_url = storage.put(storage.MEDIA, pathname, mp4, "video/mp4")
+            link["video"] = blob_url
+            save_link_row(link)
+            li_ok += 1
+            print(f"  ✓ LINK {plat:9} @{(link.get('account') or '')[:16]:<16} {blob_url[-24:]}")
+        except Exception as e:  # noqa: BLE001
+            li_fail += 1
+            print(f"  ✗ LINK {plat} {url[-18:]}: {str(e)[:50]}")
+        time.sleep(0.2)
 
     # This count is cosmetic for the summary line below — unlike every write above,
     # it was never wrapped, so a transient Blob failure here would crash the whole
     # pipeline after everything else already succeeded. Not worth that risk.
     try:
-        total = len(blob_list())
+        total = len(video_list())
     except Exception as e:  # noqa: BLE001
         total = -1
-        print(f"  blob_list failed (cosmetic only): {str(e)[:80]}")
+        print(f"  video count failed (cosmetic only): {str(e)[:80]}")
     (DASH / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=2))
     print(f"\nBoard posts: {ok} new, {kept} kept, {fail} failed."
           f"\nExample reels: {ex_ok} new, {ex_kept} kept, {ex_fail} failed."
           f"\nInspiration links: {li_ok} new, {li_kept} kept, {li_fail} failed."
           f"\nCleanup: {'skipped' if pruned is None else f'{pruned} video(s) deleted'} (keeps {KEEP_WEEKS} weeks + saved)."
-          f"\nBlob now holds {total if total >= 0 else 'an unknown number of'} videos.")
+          f"\nStorage now holds {total if total >= 0 else 'an unknown number of'} videos.")
     import cost_tracker
     cost_tracker.record("fetch_videos", tikhub_calls=th_calls)
 

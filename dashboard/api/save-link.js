@@ -1,7 +1,7 @@
 // Accepts a shared URL (IG post/reel/audio, TikTok video/sound) from the iOS Shortcut
 // and stores it in the Inspiration Links section of Saved.
 //
-// Each link is its own blob at links/<md5(url)>.json — NOT a read-modify-write against
+// Each link is its own object at links/<md5(url)>.json — NOT a read-modify-write against
 // a single shared state file. A prior version read the whole dashboard-state.json,
 // appended to it, and wrote it back; back-to-back saves from the Shortcut raced against
 // each other (the second write's read didn't see the first write yet) and silently
@@ -30,8 +30,8 @@
 // Auth: X-Edit-Secret header (or ?secret=), same as /api/state.
 
 const crypto = require("crypto");
+const r2 = require("../lib/r2");
 
-const BLOB = "https://blob.vercel-storage.com";
 const PREFIX = "links/";
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16 Safari/605.1.15";
 
@@ -224,80 +224,32 @@ async function fetchTtMusicMeta(url, token) {
   };
 }
 
-// Returns { items, blocked }. `blocked` is true when the store itself is refusing
-// reads (Vercel Blob plan limits — "Your store is blocked" 403, seen 2026-07) rather
-// than the links genuinely not existing: the list call above succeeds (it's a
-// management-API call, billed separately), but every individual content fetch below
-// goes through the public CDN path that gets shut off. Without this distinction the
-// client can't tell "you have zero saved links" apart from "links exist but can't be
-// read right now" — and that ambiguity is exactly what looked like an unrelated sync
-// bug before the real cause (the plan limit) was found.
-async function listLinks(token) {
-  const r = await fetch(`${BLOB}?prefix=${encodeURIComponent(PREFIX)}`, {
-    headers: { authorization: `Bearer ${token}` },
-  });
-  if (!r.ok) return { items: [], blocked: false };
-  const j = await r.json();
-  const blobs = j.blobs || [];
-  let sawBlockedStatus = false;
-  const items = await Promise.all(
-    blobs.map(async (b) => {
-      try {
-        const rr = await fetch(`${b.url}?t=${Date.now()}`, { cache: "no-store" });
-        if (!rr.ok) {
-          if (rr.status === 403) sawBlockedStatus = true;
-          return null;
-        }
-        return await rr.json();
-      } catch (e) {
-        return null;
-      }
-    })
-  );
-  const sorted = items.filter(Boolean).sort((a, b) => (b.savedAt || "").localeCompare(a.savedAt || ""));
-  // Only worth flagging if it explains a gap — blobs existed but nothing came back.
-  const blocked = sawBlockedStatus && sorted.length === 0 && blobs.length > 0;
-  return { items: sorted, blocked };
+// Returns { items, blocked }. `blocked` is true when the store is refusing us
+// (403 — bad key or a suspended account) rather than there being no links; the
+// client must be able to tell "you have none" from "can't read them right now".
+async function listLinks() {
+  let objects;
+  try {
+    objects = await r2.list(r2.priv(), PREFIX);
+  } catch (e) {
+    if (e.status === 403) return { items: [], blocked: true };
+    throw e;
+  }
+  const items = await Promise.all(objects.map((o) => r2.getJson(r2.priv(), o.key).catch(() => null)));
+  return { items: items.filter(Boolean).sort((a, b) => (b.savedAt || "").localeCompare(a.savedAt || "")), blocked: false };
 }
 
-async function readLink(token, url) {
-  const pathname = keyFor(url);
-  const r = await fetch(`${BLOB}?prefix=${encodeURIComponent(pathname)}`, {
-    headers: { authorization: `Bearer ${token}` },
-  });
-  if (!r.ok) return null;
-  const j = await r.json();
-  const b = (j.blobs || []).find((x) => x.pathname === pathname);
-  if (!b) return null;
-  const rr = await fetch(`${b.url}?t=${Date.now()}`, { cache: "no-store" });
-  return rr.ok ? await rr.json() : null;
-}
-
-async function writeLink(token, url, patch) {
-  const existing = await readLink(token, url);
+async function writeLink(url, patch) {
+  // A failed read throws (see getJson) rather than looking like a new link.
+  const existing = await r2.getJson(r2.priv(), keyFor(url));
   const { platform, type, label } = parseLink(url);
   const base = existing || { url, platform, type, label, note: "", savedAt: new Date().toISOString() };
   const merged = Object.assign({}, base, patch, { url, updatedAt: new Date().toISOString() });
-  const put = await fetch(`${BLOB}/${keyFor(url)}`, {
-    method: "PUT",
-    headers: {
-      authorization: `Bearer ${token}`,
-      "x-content-type": "application/json",
-      "x-add-random-suffix": "0",
-      "x-allow-overwrite": "1",
-      "x-api-version": "7",
-      "x-cache-control-max-age": "0",
-    },
-    body: JSON.stringify(merged),
-  });
-  // Previously unchecked — a failed PUT (e.g. the Blob store's Advanced Operations
-  // quota being exhausted, "store_suspended") was silently reported to the client
-  // as a successful save. The link vanished with no error, indistinguishable from
-  // the save just not having happened. Surface it instead, same pattern as
-  // queueAccountAdd's put.ok check below.
-  if (!put.ok) {
-    const msg = (await put.text().catch(() => "")).slice(0, 140);
-    return { ok: false, reason: `blob PUT ${put.status}: ${msg}` };
+  try {
+    await r2.putJson(r2.priv(), keyFor(url), merged);
+  } catch (e) {
+    // Surface it — a swallowed failure looks exactly like the save never happening.
+    return { ok: false, reason: String(e.message || e).slice(0, 160) };
   }
   return { ok: true, link: merged };
 }
@@ -314,48 +266,25 @@ async function writeLink(token, url, patch) {
 // accountEdits it returns so the Accounts panel shows them as pending right away.
 const ADDS_PREFIX = "account-adds/";
 
-async function queueAccountAdd(token, platform, handle) {
+async function queueAccountAdd(platform, handle) {
   const n = handle.toLowerCase();
-  const put = await fetch(`${BLOB}/${ADDS_PREFIX}${platform}_${n}.json`, {
-    method: "PUT",
-    headers: {
-      authorization: `Bearer ${token}`,
-      "x-content-type": "application/json",
-      "x-add-random-suffix": "0",
-      "x-allow-overwrite": "1",
-      "x-api-version": "7",
-      "x-cache-control-max-age": "0",
-    },
-    body: JSON.stringify({ platform, handle: n, sharedAt: new Date().toISOString() }),
-  });
-  // Surface failures instead of claiming success — e.g. a full Blob store rejects
-  // every PUT with 400 "Storage quota exceeded", which would otherwise be silent.
-  if (!put.ok) {
-    const msg = (await put.text().catch(() => "")).slice(0, 140);
-    return { queued: false, reason: `blob PUT ${put.status}: ${msg}` };
+  try {
+    await r2.putJson(r2.priv(), `${ADDS_PREFIX}${platform}_${n}.json`, { platform, handle: n, sharedAt: new Date().toISOString() });
+  } catch (e) {
+    // Surface failures instead of claiming success.
+    return { queued: false, reason: String(e.message || e).slice(0, 160) };
   }
   return { queued: true };
 }
 
-async function deleteLink(token, url) {
+async function deleteLink(url) {
   const pathname = keyFor(url);
-  const r = await fetch(`${BLOB}?prefix=${encodeURIComponent(pathname)}`, {
-    headers: { authorization: `Bearer ${token}` },
-  });
-  if (!r.ok) return false;
-  const j = await r.json();
-  const b = (j.blobs || []).find((x) => x.pathname === pathname);
-  if (!b) return false;
-  await fetch(`${BLOB}/delete`, {
-    method: "POST",
-    headers: { authorization: `Bearer ${token}`, "content-type": "application/json", "x-api-version": "7" },
-    body: JSON.stringify({ urls: [b.url] }),
-  });
+  if (!(await r2.list(r2.priv(), pathname)).some((o) => o.key === pathname)) return false;
+  await r2.del(r2.priv(), pathname);
   return true;
 }
 
 module.exports = async (req, res) => {
-  const token = process.env.BLOB_READ_WRITE_TOKEN;
   const secret = process.env.EDIT_SECRET;
   const tikhubToken = process.env.TIKHUB_TOKEN;
 
@@ -366,8 +295,8 @@ module.exports = async (req, res) => {
 
   if (req.method === "OPTIONS") { res.status(200).end(); return; }
 
-  if (!token || !secret) {
-    res.status(503).json({ error: "backend not configured (set EDIT_SECRET + BLOB_READ_WRITE_TOKEN in Vercel)" });
+  if (!r2.configured() || !secret) {
+    res.status(503).json({ error: "backend not configured (set EDIT_SECRET + the R2_* settings in Vercel)" });
     return;
   }
 
@@ -376,7 +305,7 @@ module.exports = async (req, res) => {
 
   try {
     if (req.method === "GET") {
-      const { items, blocked } = await listLinks(token);
+      const { items, blocked } = await listLinks();
       res.status(200).json({ links: items, blocked });
       return;
     }
@@ -388,7 +317,7 @@ module.exports = async (req, res) => {
       const parsed = parseLink(url);
       // Profile shares go to the Accounts watchlist queue, not Inspiration Links.
       if (parsed.type === "profile" && parsed.handle) {
-        const q = await queueAccountAdd(token, parsed.platform, parsed.handle);
+        const q = await queueAccountAdd(parsed.platform, parsed.handle);
         res.status(q.queued ? 200 : 507).json({
           ok: q.queued, action: "account-add", platform: parsed.platform,
           account: parsed.handle.toLowerCase(), queued: q.queued,
@@ -415,7 +344,7 @@ module.exports = async (req, res) => {
         } catch (e) { metrics = null; }
       }
       if (metrics) Object.assign(patch, metrics);
-      const result = await writeLink(token, url, patch);
+      const result = await writeLink(url, patch);
       if (!result.ok) {
         res.status(507).json({ ok: false, error: result.reason });
         return;
@@ -424,7 +353,7 @@ module.exports = async (req, res) => {
       return;
     }
     if (req.method === "DELETE") {
-      const found = await deleteLink(token, url);
+      const found = await deleteLink(url);
       res.status(200).json({ ok: true, found });
       return;
     }

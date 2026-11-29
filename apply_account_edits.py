@@ -3,7 +3,7 @@
 Apply queued account add/removes from the dashboard's synced state to the local
 reference pools BEFORE the weekly scrape runs.
 
-Source: `accountEdits` field on the synced state blob (state/dashboard-state.json),
+Source: `accountEdits` field on the synced state (state/dashboard-state.json),
 written by the dashboard's Accounts panel. Shape:
   { igAdd:[handle,...], igRemove:[handle,...], ttAdd:[handle,...], ttRemove:[handle,...] }
 
@@ -15,8 +15,8 @@ Snowballing (discover.py + bootstrap.py) reads accounts.json directly, so any ad
 accounts immediately become snowball seeds on the next run — no extra wiring.
 
 Usage: set -a && . ./.env && set +a && python3 apply_account_edits.py
-Env: BLOB_READ_WRITE_TOKEN. Optional STATE_BLOB_PATH (default state/dashboard-state.json).
-Safe no-op if BLOB not configured or no edits queued.
+Env: the R2_* settings listed in storage.py. Optional STATE_BLOB_PATH (default state/dashboard-state.json).
+Safe no-op if R2 isn't configured or no edits are queued.
 """
 import json
 import os
@@ -24,78 +24,45 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
+import storage
+
 ROOT = Path(__file__).parent
-BLOB = os.environ.get("BLOB_READ_WRITE_TOKEN")
-BLOB_API = "https://blob.vercel-storage.com"
 PATH = os.environ.get("STATE_BLOB_PATH", "state/dashboard-state.json")
 
 
-def blob_get_state():
-    """Returns parsed state JSON, or {} if no blob yet."""
-    if not BLOB:
-        return {}
+def read_state():
+    """Parsed state JSON, {} if none exists yet, or None if it can't be read."""
+    if not storage.configured():
+        return None
     try:
-        r = urllib.request.Request(f"{BLOB_API}?prefix={PATH}", headers={"authorization": "Bearer " + BLOB})
-        with urllib.request.urlopen(r, timeout=30) as resp:
-            blobs = json.loads(resp.read()).get("blobs", [])
-        match = next((b for b in blobs if b["pathname"] == PATH), None)
-        if not match:
-            return {}
-        with urllib.request.urlopen(match["url"], timeout=30) as resp:
-            return json.loads(resp.read())
+        raw = storage.get(storage.PRIVATE, PATH)
+        return {} if raw is None else json.loads(raw)
     except Exception as e:  # noqa: BLE001
-        print(f"  blob read failed: {str(e)[:80]}")
-        return {}
+        print(f"  state read failed: {str(e)[:80]}")
+        return None
 
 
-def blob_pending_adds():
-    """Profile URLs shared via /api/save-link are queued as their own atomic blobs
-    at account-adds/<platform>_<handle>.json (they can't be merged into the shared
-    state blob server-side — its CDN-cached reads lag writes by a minute-plus, so a
-    read-modify-write there could clobber recent dashboard state). Returns
-    ({'ig': [handles], 'tt': [handles]}, [blob urls to delete after applying])."""
-    adds, urls = {"ig": [], "tt": []}, []
-    if not BLOB:
-        return adds, urls
+def pending_adds():
+    """Profile URLs shared via /api/save-link are queued as their own objects at
+    account-adds/<platform>_<handle>.json (they can't be merged into the shared
+    state server-side without risking a lost write). Returns
+    ({'ig': [handles], 'tt': [handles]}, [keys to delete after applying])."""
+    adds, keys = {"ig": [], "tt": []}, []
+    if not storage.configured():
+        return adds, keys
     try:
-        r = urllib.request.Request(f"{BLOB_API}?prefix=account-adds/", headers={"authorization": "Bearer " + BLOB})
-        with urllib.request.urlopen(r, timeout=30) as resp:
-            blobs = json.loads(resp.read()).get("blobs", [])
-        for b in blobs:
+        for obj in storage.listing(storage.PRIVATE, "account-adds/"):
             try:
-                with urllib.request.urlopen(b["url"], timeout=30) as resp:
-                    j = json.loads(resp.read())
+                j = json.loads(storage.get(storage.PRIVATE, obj["key"]))
                 plat = "tt" if j.get("platform") == "tt" else "ig"
                 if j.get("handle"):
                     adds[plat].append(j["handle"])
-                urls.append(b["url"])
+                keys.append(obj["key"])
             except Exception as e:  # noqa: BLE001 - skip one unreadable entry, keep the rest
-                print(f"  pending-add blob unreadable ({b.get('pathname')}): {str(e)[:60]}")
+                print(f"  pending-add unreadable ({obj['key']}): {str(e)[:60]}")
     except Exception as e:  # noqa: BLE001
         print(f"  pending-adds list failed: {str(e)[:80]}")
-    return adds, urls
-
-
-def blob_delete(urls):
-    if not (BLOB and urls):
-        return
-    r = urllib.request.Request(f"{BLOB_API}/delete", method="POST",
-                               data=json.dumps({"urls": urls}).encode(),
-                               headers={"authorization": "Bearer " + BLOB,
-                                        "content-type": "application/json", "x-api-version": "7"})
-    urllib.request.urlopen(r, timeout=30).read()
-
-
-def blob_put_state(state):
-    r = urllib.request.Request(f"{BLOB_API}/{PATH}", data=json.dumps(state).encode(),
-                               method="PUT", headers={
-                                   "authorization": "Bearer " + BLOB,
-                                   "x-content-type": "application/json",
-                                   "x-add-random-suffix": "0",
-                                   "x-allow-overwrite": "1",
-                                   "x-api-version": "7",
-                                   "x-cache-control-max-age": "0"})
-    urllib.request.urlopen(r, timeout=30).read()
+    return adds, keys
 
 
 def apply_to(path: Path, add: list, remove: list) -> tuple[int, int]:
@@ -122,14 +89,14 @@ def apply_to(path: Path, add: list, remove: list) -> tuple[int, int]:
 
 
 def main():
-    state = blob_get_state()
+    state = read_state()
     edits = (state or {}).get("accountEdits") or {}
     ig_add, ig_rem = edits.get("igAdd") or [], edits.get("igRemove") or []
     tt_add, tt_rem = edits.get("ttAdd") or [], edits.get("ttRemove") or []
-    pending, pending_urls = blob_pending_adds()
+    pending, pending_keys = pending_adds()
     ig_add = ig_add + pending["ig"]
     tt_add = tt_add + pending["tt"]
-    if pending_urls:
+    if pending_keys:
         print(f"  shared-profile queue: +{len(pending['ig'])} IG / +{len(pending['tt'])} TikTok")
     if not (ig_add or ig_rem or tt_add or tt_rem):
         print("No queued account edits."); return
@@ -138,21 +105,23 @@ def main():
     ta, tr = apply_to(ROOT / "tiktok_accounts.json", tt_add, tt_rem)
     print(f"Applied IG: +{ia} / -{ir}  |  TikTok: +{ta} / -{tr}")
 
-    # consume the shared-profile blobs now they're applied (apply_to already
+    # consume the shared-profile entries now they're applied (apply_to already
     # dedupes, so a failed delete just means a harmless re-apply next run)
-    if pending_urls:
+    if pending_keys:
         try:
-            blob_delete(pending_urls); print(f"Consumed {len(pending_urls)} shared-profile blobs.")
+            storage.delete(storage.PRIVATE, pending_keys); print(f"Consumed {len(pending_keys)} shared-profile entries.")
         except Exception as e:  # noqa: BLE001
-            print(f"  could not delete shared-profile blobs (will re-apply next run): {str(e)[:80]}")
+            print(f"  could not delete shared-profile entries (will re-apply next run): {str(e)[:80]}")
 
     # clear the queue (keep the rest of the state — bookmarks, dismissals)
+    if state is None:   # unreadable: writing now would replace bookmarks with an empty file
+        return
     state["accountEdits"] = {"igAdd": [], "igRemove": [], "ttAdd": [], "ttRemove": []}
-    if BLOB:
-        try:
-            blob_put_state(state); print("Cleared account-edit queue on backend.")
-        except Exception as e:  # noqa: BLE001
-            print(f"  could not clear queue (will retry next run): {str(e)[:80]}")
+    try:
+        storage.put(storage.PRIVATE, PATH, json.dumps(state).encode(), "application/json")
+        print("Cleared account-edit queue on backend.")
+    except Exception as e:  # noqa: BLE001
+        print(f"  could not clear queue (will retry next run): {str(e)[:80]}")
 
 
 if __name__ == "__main__":
