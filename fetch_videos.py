@@ -8,14 +8,13 @@ via fetch_one_video — the web endpoint strips it), download the MP4, upload to
 a STABLE pathname (videos/<platform>_<shortcode>.mp4 → stable public URL), and point
 the card's `video` field at the Blob URL.
 
-Board posts (this week + every archived week) and Inspiration Links are kept
-PERMANENTLY — never pruned, so a saved post always plays natively, UNLESS
-dismissed: a dismissed post's download is deleted immediately if the
-dismissing tab has edit access on (dashboard/_template.html), or within
-DISMISS_GRACE_DAYS regardless, by this script (see below). Trend Radar /
-Audio chart example reels are pruned every run once they roll out of the
-current week's cards. Neither prune touches a bookmarked (★ saved) post or
-a saved Inspiration Link.
+Retention (see plan_prune): before uploading, every run deletes any stored video
+that nothing below still uses —
+  - a post on one of the last KEEP_WEEKS boards (this week + the 3 before it),
+    unless dismissed more than DISMISS_GRACE_DAYS ago
+  - an example reel on THIS week's Trend Radar / Audio chart cards
+  - a bookmarked (★ saved) post or a saved Inspiration Link (kept regardless)
+If the bookmarks or saved links can't be read, NOTHING is deleted.
 
 Pure stdlib (urllib) — runs in CI with no extra deps.
 Usage: set -a && . ./.env && set +a && python3 fetch_videos.py
@@ -47,6 +46,9 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 "
 # it already reviewed and sets post["rotate"] to the clockwise degrees needed).
 _ROTATE_FILTER = {90: "transpose=1", 180: "transpose=1,transpose=1", 270: "transpose=2"}
 
+KEEP_WEEKS = 4           # weekly boards (this one included) that keep their downloads
+DISMISS_GRACE_DAYS = 7
+
 
 def rotate_mp4(mp4_bytes, degrees):
     vf = _ROTATE_FILTER.get(degrees)
@@ -68,6 +70,18 @@ def ig_code(u):
 
 def tt_id(u):
     m = re.search(r"/video/(\d+)", u or "");  return m.group(1) if m else ""
+
+
+def video_pathname(post_url):
+    """The stored file a post's video lives at — /p/X and /reel/X share one."""
+    plat = "tiktok" if "tiktok.com" in (post_url or "") else "instagram"
+    code = tt_id(post_url) if plat == "tiktok" else ig_code(post_url)
+    return f"videos/{plat}_{code}.mp4" if code else ""
+
+
+def blob_pathname(video):
+    """The stored file a `video` field points at ("" for a raw CDN URL)."""
+    return urllib.parse.urlparse(video).path.lstrip("/") if "blob.vercel-storage" in (video or "") else ""
 
 
 th_calls = 0
@@ -128,9 +142,15 @@ def blob_put(pathname, data, content_type="video/mp4"):
 
 
 def blob_list(prefix="videos/"):
-    req = urllib.request.Request(f"{BLOB_API}?prefix={prefix}", headers={"authorization": "Bearer " + BLOB})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.loads(r.read().decode()).get("blobs", [])
+    blobs, cursor = [], ""
+    while True:
+        req = urllib.request.Request(f"{BLOB_API}?prefix={prefix}{cursor}", headers={"authorization": "Bearer " + BLOB})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            page = json.loads(r.read().decode())
+        blobs += page.get("blobs", [])
+        if not page.get("hasMore"):
+            return blobs
+        cursor = "&cursor=" + urllib.parse.quote(page["cursor"])
 
 
 def blob_delete(urls):
@@ -149,9 +169,11 @@ def _load_state():
     without a timestamp to compare against. Harmless in real weekly-cadence
     usage (an edit is always at least days old by the next run) and
     self-healing regardless (every run re-reads this fresh). This retry only
-    covers outright read failures, not partial staleness."""
+    covers outright read failures, not partial staleness.
+    Returns None when it can't be read — "unknown" must never look like
+    "nothing is saved", or the prune would delete bookmarked videos."""
     if not BLOB:
-        return {}
+        return None
     for attempt in range(3):
         try:
             req = urllib.request.Request(f"{BLOB_API}?prefix=state/dashboard-state.json",
@@ -160,14 +182,31 @@ def _load_state():
                 blobs = json.loads(r.read()).get("blobs", [])
             match = next((b for b in blobs if b["pathname"] == "state/dashboard-state.json"), None)
             if not match:
-                return {}
+                return None
             with urllib.request.urlopen(f"{match['url']}?t={int(time.time()*1000)}", timeout=30) as r:
                 return json.loads(r.read())
         except Exception:  # noqa: BLE001
             if attempt == 2:
-                return {}
+                return None
             time.sleep(3)
-    return {}
+    return None
+
+
+def load_links():
+    """(saved Inspiration Link rows, complete?) — complete is False if the list
+    or any single row couldn't be read."""
+    rows, complete = [], True
+    try:
+        listed = blob_list("links/")
+    except Exception:  # noqa: BLE001
+        return rows, False
+    for b in listed:
+        try:
+            with urllib.request.urlopen(f"{b['url']}?t={int(time.time()*1000)}", timeout=30) as r:
+                rows.append(json.loads(r.read().decode()))
+        except Exception:  # noqa: BLE001
+            complete = False
+    return rows, complete
 
 
 def removed_set(state):
@@ -183,11 +222,72 @@ def removed_set(state):
     return set(state.get("removedVideos") or []) | set(state.get("dismissed") or [])
 
 
-def saved_set(state):
-    """Bookmarked (★ saved) post URLs, from the live dashboard state — the one
-    thing that protects an example/sample reel from the rotated-out prune below
-    even after it drops out of this week's Trend Radar / Audio chart."""
-    return set((state.get("saved") or {}).keys())
+def plan_prune(data, state, links, blobs):
+    """Which stored videos to delete (pure — no network). Works on file names,
+    not post URLs, so a file shared by two places survives if either needs it."""
+    if not data.get("posts"):
+        return []  # malformed/empty board — don't read that as "keep nothing"
+    weeks = data.get("weeks") or {}
+    boards = [data["posts"]] + [weeks[w].get("posts") or [] for w in sorted(weeks, reverse=True)[:KEEP_WEEKS - 1]]
+    recent = [p.get("url", "") for board in boards for p in board]
+    recent += [u for t in data.get("trends") or [] for u in t.get("examples") or []]
+    recent += [u for s in data.get("soundChart") or [] for u in s.get("samples") or []]
+
+    dismissed_at = state.get("dismissedAt") or {}
+    cutoff_ms = (time.time() - DISMISS_GRACE_DAYS * 86400) * 1000
+    expired = set(state.get("removedVideos") or []) | {
+        u for u in state.get("dismissed") or [] if dismissed_at.get(u) and dismissed_at[u] < cutoff_ms}
+
+    keep = {video_pathname(u) for u in recent} - {video_pathname(u) for u in expired}
+    saved = [(url, row or {}) for url, row in (state.get("saved") or {}).items()]
+    saved += [(row.get("url", ""), row) for row in links]
+    for url, row in saved:
+        keep |= {video_pathname(url), blob_pathname(row.get("video"))}
+    return [b for b in blobs if b["pathname"].startswith("videos/") and b["pathname"] not in keep]
+
+
+def scrub_missing(data, blobs):
+    """Clear every `video` field (current, archived, example map) that points at
+    a file no longer stored, so the card falls back to the platform embed."""
+    stored = {b["pathname"] for b in blobs}
+    gone = lambda v: blob_pathname(v) and blob_pathname(v) not in stored
+    posts = list(data.get("posts") or [])
+    for wk in (data.get("weeks") or {}).values():
+        posts += wk.get("posts") or []
+    n = 0
+    for p in posts:
+        if gone(p.get("video")):
+            p["video"] = ""; n += 1
+    video_map = data.get("videos") or {}
+    for url in [u for u, v in video_map.items() if gone(v)]:
+        del video_map[url]; n += 1
+    return n
+
+
+def prune(data, state, links, links_complete):
+    """Apply retention. Runs before the uploads so they have room. Returns the
+    number of files deleted, or None if skipped."""
+    try:
+        blobs = blob_list()
+        deleted = None
+        if state is None or not links_complete:
+            print("Cleanup SKIPPED: bookmarks/saved links couldn't be read — nothing deleted.")
+        else:
+            doomed = plan_prune(data, state, links, blobs)
+            for i in range(0, len(doomed), 100):
+                blob_delete([b["url"] for b in doomed[i:i + 100]])
+            names = {b["pathname"] for b in doomed}
+            blobs = [b for b in blobs if b["pathname"] not in names]
+            deleted = len(doomed)
+            print(f"Cleanup: deleted {deleted} video(s), {sum(b.get('size') or 0 for b in doomed) // 2**20}MB.")
+        if blobs:  # an empty listing is more likely a bad read than an empty store
+            n = scrub_missing(data, blobs)
+            if n:
+                print(f"  cleared {n} link(s) to videos that are no longer stored.")
+        return deleted
+    except Exception as e:  # noqa: BLE001
+        print(f"  cleanup failed (non-critical): {str(e)[:80]}")
+        return None
 
 
 def main():
@@ -195,8 +295,9 @@ def main():
         raise SystemExit("Need TIKHUB_TOKEN and BLOB_READ_WRITE_TOKEN in env.")
     data = json.loads((DASH / "data.json").read_text())
     state = _load_state()
-    removed = removed_set(state)
-    saved = saved_set(state)
+    links, links_complete = load_links()
+    pruned = prune(data, state, links, links_complete)
+    removed = removed_set(state or {})
     if removed:
         print(f"Skipping {len(removed)} URLs the user removed from Blob (won't be re-downloaded).")
         # A dismiss+remove only clears the CURRENT week's copy of a post at the moment
@@ -289,87 +390,7 @@ def main():
             print(f"  ✗ EX {plat} {url[-18:]}: {str(e)[:50]}")
         time.sleep(0.2)
 
-    # ---- PRUNE example/sample reels that dropped out of THIS week's Trend Radar
-    # + Audio chart. Unlike board posts, video_map/data["videos"] is a flat,
-    # never-pruned accumulator — every week's cards pull a mostly-different
-    # sample of reels, so this was the single biggest source of Blob storage
-    # growth (649MB of the 1019MB store filling up on 2026-08-29, most of it
-    # backing rotated-out cards nothing still pointed at). Kept regardless of
-    # week: a reel still in THIS week's cards (ex_urls), one that's also a
-    # displayed board post (by_url — shares the same file, no extra cost to
-    # keep), and one whose post is bookmarked (★ saved) or saved as an
-    # Inspiration Link — those are explicit "don't touch this" signals.
-    try:
-        link_urls = set()
-        req = urllib.request.Request(f"{BLOB_API}?prefix=links/", headers={"authorization": "Bearer " + BLOB})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            for b in json.loads(r.read().decode()).get("blobs", []):
-                try:
-                    with urllib.request.urlopen(f"{b['url']}?t={int(time.time()*1000)}", timeout=30) as r2:
-                        link_urls.add(json.loads(r2.read().decode()).get("url", ""))
-                except Exception:  # noqa: BLE001
-                    pass
-        protected = ex_urls | set(by_url) | saved | link_urls
-        stale = [u for u in video_map if u not in protected]
-        stale_blob_urls = [video_map[u] for u in stale if video_map[u]]
-        if stale_blob_urls:
-            blob_delete(stale_blob_urls)
-        for u in stale:
-            del video_map[u]
-        ex_pruned = len(stale)
-    except Exception as e:  # noqa: BLE001
-        ex_pruned = 0
-        print(f"  example-reel prune failed (cosmetic, kept everything): {str(e)[:80]}")
     data["videos"] = video_map
-
-    # ---- AUTO-CLEANUP: delete a dismissed board post's download after a grace
-    # period. dismissWithConfirm() (dashboard/_template.html) already deletes it
-    # immediately when the dismissing tab has edit access (SECRET) turned on —
-    # this is the backstop for every case that doesn't cover: no edit access at
-    # dismiss time, or the live delete call racing/failing. Without this, a
-    # dismissed download just sits there forever — the exact gap blob_cleanup.py
-    # had to catch up on by hand for the pre-2026-08-29 backlog. dismissedAt
-    # (synced alongside `dismissed`) is the client's own local-clock timestamp of
-    # when each URL was dismissed — same last-write-wins staleness caveat as
-    # _load_state() above, harmless at weekly cadence. Never touches a bookmarked
-    # (★ saved) post or a saved Inspiration Link, same protection as the
-    # example-reel prune above — dismissing the board card doesn't mean giving
-    # up a copy saved through a different feature.
-    DISMISS_GRACE_DAYS = 7
-    dismissed_at = state.get("dismissedAt") or {}
-    dismissed_raw = set(state.get("dismissed") or [])
-    cutoff_ms = (time.time() - DISMISS_GRACE_DAYS * 86400) * 1000
-    expired = [u for u in dismissed_raw if u not in saved and u not in link_urls
-               and dismissed_at.get(u, 0) and dismissed_at[u] < cutoff_ms]
-    dismiss_pruned = 0
-    if expired:
-        try:
-            all_blobs = {b["pathname"]: b["url"] for b in blob_list("videos/")}
-            found = {}  # source url -> blob url, only for URLs that still have a live blob
-            for u in expired:
-                plat = "tiktok" if "tiktok.com" in u else "instagram"
-                code = tt_id(u) if plat == "tiktok" else ig_code(u)
-                if not code:
-                    continue
-                bu = all_blobs.get(f"videos/{plat}_{code}.mp4")
-                if bu:
-                    found[u] = bu
-            if found:
-                blob_delete(list(found.values()))
-                deleted_blob_urls = set(found.values())
-                for p in data.get("posts", []):
-                    if p.get("video") in deleted_blob_urls:
-                        p["video"] = ""
-                for wk in (data.get("weeks") or {}).values():
-                    for p in (wk.get("posts") or []):
-                        if p.get("video") in deleted_blob_urls:
-                            p["video"] = ""
-                for u in list(video_map):
-                    if video_map[u] in deleted_blob_urls:
-                        del video_map[u]
-                dismiss_pruned = len(found)
-        except Exception as e:  # noqa: BLE001
-            print(f"  dismissed-timeout cleanup failed (cosmetic, left downloads in place): {str(e)[:80]}")
 
     # ---- ALSO self-host Inspiration Links (dashboard/api/save-link.js) — that feature
     # has never been wired into Blob hosting at all, so every saved link's `video` field
@@ -381,18 +402,7 @@ def main():
     # a saved link shares one Blob file — no duplicate storage, one fetch either way.
     li_ok = li_kept = li_fail = 0
     if BLOB:
-        try:
-            req = urllib.request.Request(f"{BLOB_API}?prefix=links/", headers={"authorization": "Bearer " + BLOB})
-            with urllib.request.urlopen(req, timeout=30) as r:
-                link_blobs = json.loads(r.read().decode()).get("blobs", [])
-        except Exception:  # noqa: BLE001
-            link_blobs = []
-        for b in link_blobs:
-            try:
-                with urllib.request.urlopen(f"{b['url']}?t={int(time.time()*1000)}", timeout=30) as r:
-                    link = json.loads(r.read().decode())
-            except Exception:  # noqa: BLE001
-                continue
+        for link in links:
             url = link.get("url", "")
             if link.get("type") not in ("reel", "video", "post"):  # audio pages, TikTok sounds, profiles — no single video
                 continue
@@ -430,10 +440,6 @@ def main():
                 print(f"  ✗ LINK {plat} {url[-18:]}: {str(e)[:50]}")
             time.sleep(0.2)
 
-    # Board posts (this week + every archived week) and Inspiration Links are still
-    # kept PERMANENTLY so saved posts always play natively (no embed) — no pruning
-    # for those. Example/sample reels ARE pruned now, above, once they roll out of
-    # the current week's cards (unless bookmarked or otherwise still referenced).
     # This count is cosmetic for the summary line below — unlike every write above,
     # it was never wrapped, so a transient Blob failure here would crash the whole
     # pipeline after everything else already succeeded. Not worth that risk.
@@ -444,9 +450,9 @@ def main():
         print(f"  blob_list failed (cosmetic only): {str(e)[:80]}")
     (DASH / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=2))
     print(f"\nBoard posts: {ok} new, {kept} kept, {fail} failed."
-          f"\nExample reels: {ex_ok} new, {ex_kept} kept, {ex_fail} failed, {ex_pruned} pruned (rotated out, unsaved)."
+          f"\nExample reels: {ex_ok} new, {ex_kept} kept, {ex_fail} failed."
           f"\nInspiration links: {li_ok} new, {li_kept} kept, {li_fail} failed."
-          f"\nDismissed >{DISMISS_GRACE_DAYS}d: {dismiss_pruned} download(s) removed."
+          f"\nCleanup: {'skipped' if pruned is None else f'{pruned} video(s) deleted'} (keeps {KEEP_WEEKS} weeks + saved)."
           f"\nBlob now holds {total if total >= 0 else 'an unknown number of'} videos.")
     import cost_tracker
     cost_tracker.record("fetch_videos", tikhub_calls=th_calls)
