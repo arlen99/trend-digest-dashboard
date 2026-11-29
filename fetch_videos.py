@@ -10,7 +10,7 @@ the card's `video` field at the Blob URL.
 
 Retention (see plan_prune): before uploading, every run deletes any stored video
 that nothing below still uses —
-  - a post on one of the last KEEP_WEEKS boards (this week + the 3 before it),
+  - a post on one of the last KEEP_WEEKS boards (this week + the 25 before it),
     unless dismissed more than DISMISS_GRACE_DAYS ago
   - an example reel on THIS week's Trend Radar / Audio chart cards
   - a bookmarked (★ saved) post or a saved Inspiration Link (kept regardless)
@@ -46,7 +46,7 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 "
 # it already reviewed and sets post["rotate"] to the clockwise degrees needed).
 _ROTATE_FILTER = {90: "transpose=1", 180: "transpose=1,transpose=1", 270: "transpose=2"}
 
-KEEP_WEEKS = 4           # weekly boards (this one included) that keep their downloads
+KEEP_WEEKS = 26          # weekly boards (this one included) that keep their downloads
 DISMISS_GRACE_DAYS = 7
 
 

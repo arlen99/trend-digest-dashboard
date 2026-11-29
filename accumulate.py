@@ -19,7 +19,7 @@ First run (no `weekOf` yet): just stamps `weekOf` = this Monday; real archiving 
 at the next rollover.
 
 Usage: python3 accumulate.py
-Env: MAX_WEEKS_KEPT (default 12).
+Env: MAX_WEEKS_KEPT (default 25).
 """
 import json
 import os
@@ -28,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 DASH = ROOT / "dashboard"
-MAX_WEEKS = int(os.environ.get("MAX_WEEKS_KEPT", "12"))
+MAX_WEEKS = int(os.environ.get("MAX_WEEKS_KEPT", "25"))  # + this week = the 26 boards fetch_videos.KEEP_WEEKS keeps
 # "generatedHooks" = Claude-written hook VARIATIONS (Summary page suggestions).
 # "hookTrends" = hook_search.py's TikTok-search-validated REAL trending hooks
 # (Hooks page) — different thing, archived per week the same way.
