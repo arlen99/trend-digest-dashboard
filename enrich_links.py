@@ -18,6 +18,8 @@ Usage:
   set -a && . ./.env && set +a
   python3 enrich_links.py
 Env: EDIT_SECRET, DASHBOARD_URL (optional, defaults to the deployed dashboard).
+
+Prints counts only: saved links are private, and this repo's CI logs are public.
 """
 import json
 import os
@@ -88,7 +90,6 @@ def main():
         done += 1
         if text:
             got += 1
-        print(f"  {'OK' if text else '--'} {l.get('account', '?')} {l['url']} -> {text[:58]!r}")
         time.sleep(0.2)
 
     print(f"OCR'd {done} pending link(s), {got} had readable on-screen text.")

@@ -397,10 +397,10 @@ def main():
             link["video"] = blob_url
             save_link_row(link)
             li_ok += 1
-            print(f"  ✓ LINK {plat:9} @{(link.get('account') or '')[:16]:<16} {blob_url[-24:]}")
         except Exception as e:  # noqa: BLE001
             li_fail += 1
-            print(f"  ✗ LINK {plat} {url[-18:]}: {str(e)[:50]}")
+            # no address or account here: saved links are private, this log is committed publicly
+            print(f"  ✗ LINK {plat}: {type(e).__name__}")
         time.sleep(0.2)
 
     # This count is cosmetic for the summary line below — unlike every write above,
