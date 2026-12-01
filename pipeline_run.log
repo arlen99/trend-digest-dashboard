@@ -1,184 +1,190 @@
 ▶ python3 apply_account_edits.py
-Applied IG: +0 / -1  |  TikTok: +0 / -0
+Applied IG: +0 / -0  |  TikTok: +0 / -0
 Cleared account-edit queue on backend.
 ▶ python3 accumulate.py
-Archived week 2026-11-16: posts=47  soundChart=30  trends=11  tiktokSounds=20  generatedHooks=7  hookTrends=10 | retained 12 (dropped ['2026-08-03'])
-weekOf advanced → 2026-11-23
+Archived week 2026-11-23: posts=32  soundChart=30  trends=0  tiktokSounds=20  generatedHooks=7  hookTrends=10 | retained 13
+weekOf advanced → 2026-11-30
 ▶ python3 scrape.py
 Scraping 129 accounts via TikHub (8 posts each)...
   user IDs: 125/129 (0 new, 125 cached)
-Wrote output/top_posts_2026-11-23.json/.md (150 rows)
-Scraped 848 posts from 125 accounts (125 fetch calls). Next: review the .md, then build the digest.
+Wrote output/top_posts_2026-11-30.json/.md (150 rows)
+Scraped 968 posts from 125 accounts (125 fetch calls). Next: review the .md, then build the digest.
 ▶ python3 tiktok_scrape.py (non-critical)
 Scraping 25 TikTok creators (10 posts each)...
-Wrote output/top_posts_tiktok_2026-11-23.json/.md — 40 ranked (25 calls)
+Wrote output/top_posts_tiktok_2026-11-30.json/.md — 40 ranked (25 calls)
 ▶ python3 scrape_dedupe.py
-  top_posts_2026-11-23.json: 150 → 121 fresh (29 prior-week dupes removed) → top_posts_2026-11-23_fresh.json
-  top_posts_tiktok_2026-11-23.json: 40 → 21 fresh (19 prior-week dupes removed) → top_posts_tiktok_2026-11-23_fresh.json
-Prior-week curated URLs in registry: 732
+  top_posts_2026-11-30.json: 150 → 126 fresh (24 prior-week dupes removed) → top_posts_2026-11-30_fresh.json
+  top_posts_tiktok_2026-11-30.json: 40 → 22 fresh (18 prior-week dupes removed) → top_posts_tiktok_2026-11-30_fresh.json
+Prior-week curated URLs in registry: 763
 ▶ python3 keyword_posts.py (non-critical)
-  'cinematic travel': 14 kept (recent ≤21d, ≥20,000 views)
+  'cinematic travel': 12 kept (recent ≤21d, ≥20,000 views)
   'travel film': 10 kept (recent ≤21d, ≥20,000 views)
-  'cinematic photography': 14 kept (recent ≤21d, ≥20,000 views)
-  'travel filmmaker': 11 kept (recent ≤21d, ≥20,000 views)
-  'cinematic b roll': 9 kept (recent ≤21d, ≥20,000 views)
-  'travel cinematography': 2 kept (recent ≤21d, ≥20,000 views)
+  'cinematic photography': 13 kept (recent ≤21d, ≥20,000 views)
+  'travel filmmaker': 8 kept (recent ≤21d, ≥20,000 views)
+  'cinematic b roll': 8 kept (recent ≤21d, ≥20,000 views)
+  'travel cinematography': 6 kept (recent ≤21d, ≥20,000 views)
 
-Wrote output/keyword_posts_2026-11-23.json/.md — 60 trending posts (60 from off-seed accounts), 6 calls (~$0.006)
+Wrote output/keyword_posts_2026-11-30.json/.md — 57 trending posts (57 from off-seed accounts), 6 calls (~$0.006)
 ▶ python3 audio_trends.py (non-critical)
 Niche audio chart (TikHub) — 129 accounts, 20 reels each
   user IDs: 125/129 (0 new, 125 cached)
 
-Wrote output/audio_trends_2026-11-23.json/.md
+Wrote output/audio_trends_2026-11-30.json/.md
 TOTAL billable TikHub calls: 129
 ▶ python3 tiktok_trends.py (non-critical)
-Wrote output/tiktok_trends_2026-11-23.json/.md — 50 sounds, 4 cross-platform with IG niche
+Wrote output/tiktok_trends_2026-11-30.json/.md — 50 sounds, 6 cross-platform with IG niche
 ▶ python3 chart_audd.py (non-critical)
+  ♫ ritareshka's 'original audio' = Just A Lil Bit — 50 Cent
 
-AudD on chart: 0 new buckets fingerprinted, 0 identified (31 total in cache) → output/chart_audd.json
-▶ python3 hook_text.py output/top_posts_2026-11-23_fresh.json --limit 150
-OCR'd 72 new posts, 48 had readable hook text (1243 total cached) -> output/hook_texts.json
-▶ python3 fetch_thumbs.py output/top_posts_2026-11-23_fresh.json
-Fetching 121 thumbnails from top_posts_2026-11-23_fresh.json
+AudD on chart: 1 new buckets fingerprinted, 1 identified (32 total in cache) → output/chart_audd.json
+▶ python3 hook_text.py output/top_posts_2026-11-30_fresh.json --limit 150
+OCR'd 75 new posts, 41 had readable hook text (1284 total cached) -> output/hook_texts.json
+▶ python3 fetch_thumbs.py output/top_posts_2026-11-30_fresh.json
+Fetching 126 thumbnails from top_posts_2026-11-30_fresh.json
 
-  01 @michaelacarrot         -> 01_michaelacarrot.jpg
-  02 @kayo                   -> 02_kayo.jpg
-  03 @michaelacarrot         -> 03_michaelacarrot.jpg
-  04 @alexpantela            -> 04_alexpantela.jpg
-  05 @joshpkohler            -> 05_joshpkohler.jpg
-  06 @lucaepifany            -> 06_lucaepifany.jpg
-  07 @nikibsen               -> 07_nikibsen.jpg
-  08 @paulyloz               -> 08_paulyloz.jpg
-  09 @elliotmacguire         -> 09_elliotmacguire.jpg
-  10 @saxonkent              -> 10_saxonkent.jpg
+  01 @bonnyandgava           -> 01_bonnyandgava.jpg
+  02 @tyron.shi              -> 02_tyron.shi.jpg
+  03 @lawrencewalton_        -> 03_lawrencewalton_.jpg
+  04 @alvarovaliente         -> 04_alvarovaliente.jpg
+  05 @sulzie                 -> 05_sulzie.jpg
+  06 @alexpantela            -> 06_alexpantela.jpg
+  07 @bonnyandgava           -> 07_bonnyandgava.jpg
+  08 @alvarovaliente         -> 08_alvarovaliente.jpg
+  09 @jaxon_roberts          -> 09_jaxon_roberts.jpg
+  10 @danieltremsky          -> 10_danieltremsky.jpg
   11 @elliotmacguire         -> 11_elliotmacguire.jpg
-  12 @elliotmacguire         -> 12_elliotmacguire.jpg
-  13 @saxonkent              -> 13_saxonkent.jpg
-  14 @lawrencewalton_        -> 14_lawrencewalton_.jpg
-  15 @peterngynn             -> 15_peterngynn.jpg
-  16 @sam_warrren            -> 16_sam_warrren.jpg
-  17 @robinlamhj             -> 17_robinlamhj.jpg
-  18 @kielymizumoto          -> 18_kielymizumoto.jpg
-  19 @alvarovaliente         -> 19_alvarovaliente.jpg
-  20 @kayo                   -> 20_kayo.jpg
-  21 @laurastravl            -> 21_laurastravl.jpg
-  22 @hugo.visuals           -> 22_hugo.visuals.jpg
-  23 @andyescapes            -> 23_andyescapes.jpg
-  24 @juliakursten           -> 24_juliakursten.jpg
-  25 @lucaepifany            -> 25_lucaepifany.jpg
-  26 @sam_warrren            -> 26_sam_warrren.jpg
-  27 @robinlamhj             -> 27_robinlamhj.jpg
-  28 @ryannifsya             -> 28_ryannifsya.jpg
-  29 @danieltremsky          -> 29_danieltremsky.jpg
-  30 @daniescayola           -> 30_daniescayola.jpg
-  31 @danieltremsky          -> 31_danieltremsky.jpg
-  32 @jonsoriginals          -> 32_jonsoriginals.jpg
-  33 @chloesumy              -> 33_chloesumy.jpg
-  34 @alvarovaliente         -> 34_alvarovaliente.jpg
-  35 @dennisglanz            -> 35_dennisglanz.jpg
-  36 @dennisglanz            -> 36_dennisglanz.jpg
-  37 @phillippfeiffer_       -> 37_phillippfeiffer_.jpg
-  38 @ryantucreative         -> 38_ryantucreative.jpg
-  39 @paulyloz               -> 39_paulyloz.jpg
-  40 @laurastravl            -> 40_laurastravl.jpg
-  41 @alvarovaliente         -> 41_alvarovaliente.jpg
-  42 @jetlagjessy            -> 42_jetlagjessy.jpg
-  43 @henbu_                 -> 43_henbu_.jpg
-  44 @alexpantela            -> 44_alexpantela.jpg
-  45 @madiaubakirov          -> 45_madiaubakirov.jpg
-  46 @jonsoriginals          -> 46_jonsoriginals.jpg
-  47 @andres.visual          -> 47_andres.visual.jpg
-  48 @jessmelu               -> 48_jessmelu.jpg
-  49 @danieltremsky          -> 49_danieltremsky.jpg
-  50 @kirstyinmotion         -> 50_kirstyinmotion.jpg
-  51 @_nikolajgreen_         -> 51__nikolajgreen_.jpg
-  52 @sebastienclosuit       -> 52_sebastienclosuit.jpg
-  53 @jessmelu               -> 53_jessmelu.jpg
-  54 @josepostigo            -> 54_josepostigo.jpg
-  55 @andyescapes            -> 55_andyescapes.jpg
-  56 @peterngynn             -> 56_peterngynn.jpg
-  57 @lawrencewalton_        -> 57_lawrencewalton_.jpg
-  58 @jessmelu               -> 58_jessmelu.jpg
-  59 @danielzelinger         -> 59_danielzelinger.jpg
-  60 @oli.amos               -> 60_oli.amos.jpg
-  61 @jessmelu               -> 61_jessmelu.jpg
-  62 @jetlagjessy            -> 62_jetlagjessy.jpg
-  63 @alexbjorstorp          -> 63_alexbjorstorp.jpg
-  64 @danielzelinger         -> 64_danielzelinger.jpg
-  65 @alexoonnn              -> 65_alexoonnn.jpg
-  66 @juliakursten           -> 66_juliakursten.jpg
-  67 @joefii_                -> 67_joefii_.jpg
-  68 @hoehen_flug            -> 68_hoehen_flug.jpg
-  69 @tyron.shi              -> 69_tyron.shi.jpg
-  70 @perianyiez             -> 70_perianyiez.jpg
-  71 @tom_webster5           -> 71_tom_webster5.jpg
-  72 @hoehen_flug            -> 72_hoehen_flug.jpg
-  73 @juliakursten           -> 73_juliakursten.jpg
-  74 @ryannifsya             -> 74_ryannifsya.jpg
-  75 @inizi.studio           -> 75_inizi.studio.jpg
-  76 @isabelledvictoria      -> 76_isabelledvictoria.jpg
-  77 @tom_webster5           -> 77_tom_webster5.jpg
-  78 @shane_dk               -> 78_shane_dk.jpg
-  79 @realbatiwutschi        -> 79_realbatiwutschi.jpg
-  80 @joshpkohler            -> 80_joshpkohler.jpg
-  81 @maor.benezri           -> 81_maor.benezri.jpg
-  82 @andres.visual          -> 82_andres.visual.jpg
-  83 @dennisglanz            -> 83_dennisglanz.jpg
-  84 @jaxon_roberts          -> 84_jaxon_roberts.jpg
-  85 @peterngynn             -> 85_peterngynn.jpg
-  86 @kayo                   -> 86_kayo.jpg
-  87 @nilenriquezz           -> 87_nilenriquezz.jpg
-  88 @elliotmacguire         -> 88_elliotmacguire.jpg
-  89 @niklas.christl         -> 89_niklas.christl.jpg
-  90 @keonilachhar           -> 90_keonilachhar.jpg
-  91 @phillippfeiffer_       -> 91_phillippfeiffer_.jpg
-  92 @_nikolajgreen_         -> 92__nikolajgreen_.jpg
-  93 @alexpantela            -> 93_alexpantela.jpg
-  94 @hugo.visuals           -> 94_hugo.visuals.jpg
-  95 @kobajourney            -> 95_kobajourney.jpg
-  96 @daniescayola           -> 96_daniescayola.jpg
-  97 @joshpkohler            -> 97_joshpkohler.jpg
-  98 @apple                  -> 98_apple.jpg
-  99 @lawrencewalton_        -> 99_lawrencewalton_.jpg
-  100 @kielymizumoto          -> 100_kielymizumoto.jpg
-  101 @cam_snaps              -> 101_cam_snaps.jpg
-  102 @danielillescas         -> 102_danielillescas.jpg
-  103 @danielillescas         -> 103_danielillescas.jpg
-  104 @leonlabu               -> 104_leonlabu.jpg
-  105 @tom_webster5           -> 105_tom_webster5.jpg
-  106 @lukebergg              -> 106_lukebergg.jpg
-  107 @chloesumy              -> 107_chloesumy.jpg
-  108 @michaelacarrot         -> 108_michaelacarrot.jpg
-  109 @sebastienclosuit       -> 109_sebastienclosuit.jpg
-  110 @keankburke             -> 110_keankburke.jpg
-  111 @qmike                  -> 111_qmike.jpg
-  112 @jonsoriginals          -> 112_jonsoriginals.jpg
-  113 @ferrufilms             -> 113_ferrufilms.jpg
-  114 @shane_dk               -> 114_shane_dk.jpg
-  115 @darren_ha              -> 115_darren_ha.jpg
-  116 @hugo.visuals           -> 116_hugo.visuals.jpg
-  117 @jetlagjessy            -> 117_jetlagjessy.jpg
-  118 @niklas.christl         -> 118_niklas.christl.jpg
-  119 @nikibsen               -> 119_nikibsen.jpg
-  120 @josepostigo            -> 120_josepostigo.jpg
-  121 @agnesnicolee           -> 121_agnesnicolee.jpg
+  12 @michaelacarrot         -> 12_michaelacarrot.jpg
+  13 @elliotmacguire         -> 13_elliotmacguire.jpg
+  14 @alvarovaliente         -> 14_alvarovaliente.jpg
+  15 @sebastienclosuit       -> 15_sebastienclosuit.jpg
+  16 @bxnmxclean             -> 16_bxnmxclean.jpg
+  17 @saxonkent              -> 17_saxonkent.jpg
+  18 @mikelspirit            -> 18_mikelspirit.jpg
+  19 @sulzie                 -> 19_sulzie.jpg
+  20 @sebastienclosuit       -> 20_sebastienclosuit.jpg
+  21 @chloesumy              -> 21_chloesumy.jpg
+  22 @tom_webster5           -> 22_tom_webster5.jpg
+  23 @danieltremsky          -> 23_danieltremsky.jpg
+  24 @zacfreuden             -> 24_zacfreuden.jpg
+  25 @isabelledvictoria      -> 25_isabelledvictoria.jpg
+  26 @ryannifsya             -> 26_ryannifsya.jpg
+  27 @lawrencewalton_        -> 27_lawrencewalton_.jpg
+  28 @jessmelu               -> 28_jessmelu.jpg
+  29 @kielymizumoto          -> 29_kielymizumoto.jpg
+  30 @isabelledvictoria      -> 30_isabelledvictoria.jpg
+  31 @lukas_pousset          -> 31_lukas_pousset.jpg
+  32 @michaelacarrot         -> 32_michaelacarrot.jpg
+  33 @daniescayola           -> 33_daniescayola.jpg
+  34 @phillippfeiffer_       -> 34_phillippfeiffer_.jpg
+  35 @andyescapes            -> 35_andyescapes.jpg
+  36 @ru.visions             -> 36_ru.visions.jpg
+  37 @kayo                   -> 37_kayo.jpg
+  38 @jakerichtravels        -> 38_jakerichtravels.jpg
+  39 @saxonkent              -> 39_saxonkent.jpg
+  40 @lucaepifany            -> 40_lucaepifany.jpg
+  41 @danielillescas         -> 41_danielillescas.jpg
+  42 @tom_webster5           -> 42_tom_webster5.jpg
+  43 @keankburke             -> 43_keankburke.jpg
+  44 @ryantucreative         -> 44_ryantucreative.jpg
+  45 @robinlamhj             -> 45_robinlamhj.jpg
+  46 @henbu_                 -> 46_henbu_.jpg
+  47 @nilenriquezz           -> 47_nilenriquezz.jpg
+  48 @niklas.christl         -> 48_niklas.christl.jpg
+  49 @michaelacarrot         -> 49_michaelacarrot.jpg
+  50 @niklas.christl         -> 50_niklas.christl.jpg
+  51 @shane_dk               -> 51_shane_dk.jpg
+  52 @andyescapes            -> 52_andyescapes.jpg
+  53 @julievalentina         -> 53_julievalentina.jpg
+  54 @agnesnicolee           -> 54_agnesnicolee.jpg
+  55 @mikelspirit            -> 55_mikelspirit.jpg
+  56 @keegan.greene          -> 56_keegan.greene.jpg
+  57 @nilenriquezz           -> 57_nilenriquezz.jpg
+  58 @dennisglanz            -> 58_dennisglanz.jpg
+  59 @michaelacarrot         -> 59_michaelacarrot.jpg
+  60 @lukas_pousset          -> 60_lukas_pousset.jpg
+  61 @sam_warrren            -> 61_sam_warrren.jpg
+  62 @joefii_                -> 62_joefii_.jpg
+  63 @shane_dk               -> 63_shane_dk.jpg
+  64 @andres.visual          -> 64_andres.visual.jpg
+  65 @kayo                   -> 65_kayo.jpg
+  66 @jonsoriginals          -> 66_jonsoriginals.jpg
+  67 @madiaubakirov          -> 67_madiaubakirov.jpg
+  68 @joshpkohler            -> 68_joshpkohler.jpg
+  69 @laurastravl            -> 69_laurastravl.jpg
+  70 @robinlamhj             -> 70_robinlamhj.jpg
+  71 @juliakursten           -> 71_juliakursten.jpg
+  72 @ru.visions             -> 72_ru.visions.jpg
+  73 @andyescapes            -> 73_andyescapes.jpg
+  74 @jetlagjessy            -> 74_jetlagjessy.jpg
+  75 @peterngynn             -> 75_peterngynn.jpg
+  76 @perianyiez             -> 76_perianyiez.jpg
+  77 @danielzelinger         -> 77_danielzelinger.jpg
+  78 @tobin.yates            -> 78_tobin.yates.jpg
+  79 @kayo                   -> 79_kayo.jpg
+  80 @chloesumy              -> 80_chloesumy.jpg
+  81 @_nikolajgreen_         -> ERROR <urlopen error [Errno 101] Network is unreachable>
+  82 @josepostigo            -> 82_josepostigo.jpg
+  83 @alexpantela            -> 83_alexpantela.jpg
+  84 @alexbjorstorp          -> 84_alexbjorstorp.jpg
+  85 @keankburke             -> 85_keankburke.jpg
+  86 @elliotmacguire         -> 86_elliotmacguire.jpg
+  87 @lucaepifany            -> 87_lucaepifany.jpg
+  88 @alexpantela            -> 88_alexpantela.jpg
+  89 @danielzelinger         -> 89_danielzelinger.jpg
+  90 @thesunnilife           -> 90_thesunnilife.jpg
+  91 @anthonyg.xdr           -> 91_anthonyg.xdr.jpg
+  92 @laurastravl            -> 92_laurastravl.jpg
+  93 @paulyloz               -> 93_paulyloz.jpg
+  94 @perianyiez             -> 94_perianyiez.jpg
+  95 @bxnmxclean             -> 95_bxnmxclean.jpg
+  96 @ryannifsya             -> 96_ryannifsya.jpg
+  97 @niklas.christl         -> 97_niklas.christl.jpg
+  98 @lukas_pousset          -> 98_lukas_pousset.jpg
+  99 @juliakursten           -> 99_juliakursten.jpg
+  100 @jetlagjessy            -> 100_jetlagjessy.jpg
+  101 @josepostigo            -> 101_josepostigo.jpg
+  102 @jessmelu               -> 102_jessmelu.jpg
+  103 @phillippfeiffer_       -> 103_phillippfeiffer_.jpg
+  104 @jessmelu               -> 104_jessmelu.jpg
+  105 @jessmelu               -> 105_jessmelu.jpg
+  106 @peterngynn             -> 106_peterngynn.jpg
+  107 @david_zamut            -> 107_david_zamut.jpg
+  108 @joshpkohler            -> 108_joshpkohler.jpg
+  109 @danielillescas         -> 109_danielillescas.jpg
+  110 @hugo.visuals           -> 110_hugo.visuals.jpg
+  111 @ryannifsya             -> 111_ryannifsya.jpg
+  112 @alvarovaliente         -> 112_alvarovaliente.jpg
+  113 @4umedia.de             -> 113_4umedia.de.jpg
+  114 @kayo                   -> 114_kayo.jpg
+  115 @javipostigo            -> 115_javipostigo.jpg
+  116 @zacfreuden             -> 116_zacfreuden.jpg
+  117 @dennisglanz            -> 117_dennisglanz.jpg
+  118 @jonsoriginals          -> 118_jonsoriginals.jpg
+  119 @dario.explore          -> 119_dario.explore.jpg
+  120 @tom_webster5           -> 120_tom_webster5.jpg
+  121 @elliotmacguire         -> 121_elliotmacguire.jpg
+  122 @jaxon_roberts          -> 122_jaxon_roberts.jpg
+  123 @henbu_                 -> 123_henbu_.jpg
+  124 @realbatiwutschi        -> 124_realbatiwutschi.jpg
+  125 @lawrencewalton_        -> 125_lawrencewalton_.jpg
+  126 @isabelledvictoria      -> 126_isabelledvictoria.jpg
 
 Saved to /home/runner/work/trend-digest-dashboard/trend-digest-dashboard/output/thumbs/ — a Claude session can now Read these and tag Visual Style.
-▶ python3 fetch_carousels.py output/top_posts_2026-11-23_fresh.json
-Fetching images for 0 carousel posts from top_posts_2026-11-23_fresh.json
+▶ python3 fetch_carousels.py output/top_posts_2026-11-30_fresh.json
+Fetching images for 0 carousel posts from top_posts_2026-11-30_fresh.json
 
 
-Saved 0 images to /home/runner/work/trend-digest-dashboard/trend-digest-dashboard/output/carousels/ — carousel_paths written back into top_posts_2026-11-23_fresh.json.
+Saved 0 images to /home/runner/work/trend-digest-dashboard/trend-digest-dashboard/output/carousels/ — carousel_paths written back into top_posts_2026-11-30_fresh.json.
 ▶ python3 trends.py
-Trend candidates -> output/trends_2026-11-23.json
-  AUDIO-anchored (>=3 creators): 16
-    [cooling] 9cr  STORM II — GENER8ION, Yung Lean
-    [ rising] 8cr  Original audio — aliciadjurovic_
-    [ rising] 5cr  Sign of the Times — Harry Styles
+Trend candidates -> output/trends_2026-11-30.json
+  AUDIO-anchored (>=3 creators): 12
+    [ steady] 9cr  STORM II — GENER8ION, Yung Lean
+    [cooling] 7cr  Original audio — aliciadjurovic_
+    [ steady] 5cr  Sign of the Times — Harry Styles
+    [ rising] 5cr  Purple Rain (2015 Paisley Park Remaster) — Pri
+    [ rising] 4cr  The One — Jorja Smith
     [ steady] 4cr  back to friends — sombr
-    [ rising] 4cr  You Were Bigger Than Life — Shook
-    [ rising] 3cr  No Church In The Wild (feat. Frank Ocean, The-
-  HOOK-anchored  (>=2 creators): 11
+  HOOK-anchored  (>=2 creators): 12
     3cr  'girl to girl: enjoy your twenties. treat yourself with your '
     2cr  'inl You should visit Switzerland one day...—'
     2cr  'What do you dream about? DP)'
@@ -186,349 +192,323 @@ Trend candidates -> output/trends_2026-11-23.json
     2cr  'THE POWER OF COLORGRADING'
     2cr  'What if we just... - ca'
 ▶ python3 hook_search.py (non-critical)
-Stage 0: 575 OCR'd hooks -> 20 canonical candidates (6 used by >=2 of our own creators)
+Stage 0: 590 OCR'd hooks -> 20 canonical candidates (6 used by >=2 of our own creators)
 Stage 1: OCR'ing the latest keyword-scan corpus...
-  58 independently-sourced texts OCR'd
+  54 independently-sourced texts OCR'd
   [unconfirmed    ] "it's the moment becomes nothing something"  (internal=2, template=1, niche=0)
-  [unconfirmed    ] 'What do you dream about? DP)'  (internal=2, template=8, niche=1)
-  [unconfirmed    ] 'What if we just... - ca'  (internal=2, template=2, niche=0)
-  [targeted_search] 'risk is better than regret'  (internal=2, template=5, niche=2)
-  [targeted_search] 'The Art of Colourgrading'  (internal=2, template=3, niche=3)
-  [unconfirmed    ] 'What humans used to build'  (internal=2, template=6, niche=1)
+  [unconfirmed    ] 'What do you dream about? DP)'  (internal=2, template=5, niche=1)
+  [unconfirmed    ] 'What if we just... - ca'  (internal=2, template=4, niche=0)
+  [unconfirmed    ] 'risk is better than regret'  (internal=2, template=3, niche=1)
+  [targeted_search] 'The Art of Colourgrading'  (internal=2, template=2, niche=2)
+  [unconfirmed    ] 'What humans used to build'  (internal=2, template=4, niche=0)
   [unconfirmed    ] 'ne, Abb Bahay. te) Be il fa. ose,'  (internal=1, template=0, niche=0)
-  [unconfirmed    ] 'the art of friendship ‘ XY,'  (internal=1, template=2, niche=0)
+  [unconfirmed    ] 'the art of friendship ‘ XY,'  (internal=1, template=2, niche=1)
   [unconfirmed    ] 'Progression is real ‘+ ——e'  (internal=1, template=1, niche=0)
-  [unconfirmed    ] '% Higgsfield Vlaliiaalixsxemelate (oxy _ ™ T'  (internal=1, template=3, niche=1)
-  [unconfirmed    ] 'The only camera you need..'  (internal=1, template=3, niche=1)
-  [unconfirmed    ] 'internal NDs Bu'  (internal=1, template=1, niche=0)
-  [unconfirmed    ] 'inl You should visit Switzerland one day...—'  (internal=1, template=1, niche=1)
-  [unconfirmed    ] 'ICA stafion is Antarctica.'  (internal=1, template=0, niche=0)
-  [unconfirmed    ] 'f === “Women bs eelcomplicated What women ac'  (internal=1, template=7, niche=0)
-  [unconfirmed    ] 'wtf is vertical i & Fe Nath Oe, “<d'  (internal=1, template=2, niche=0)
-  [unconfirmed    ] "yy & «’ »' 6 NO HAY RESPETO por los animales"  (internal=1, template=1, niche=0)
+  [unconfirmed    ] '% Higgsfield Vlaliiaalixsxemelate (oxy _ ™ T'  (internal=1, template=0, niche=0)
+  [targeted_search] 'The only camera you need..'  (internal=1, template=4, niche=2)
+  [targeted_search] 'internal NDs Bu'  (internal=1, template=3, niche=3)
+  [targeted_search] 'inl You should visit Switzerland one day...—'  (internal=1, template=5, niche=5)
+  [unconfirmed    ] 'ICA stafion is Antarctica.'  (internal=1, template=2, niche=0)
+  [unconfirmed    ] 'f === “Women bs eelcomplicated What women ac'  (internal=1, template=4, niche=0)
+  [unconfirmed    ] 'wtf is vertical i & Fe Nath Oe, “<d'  (internal=1, template=1, niche=0)
+  [unconfirmed    ] "yy & «’ »' 6 NO HAY RESPETO por los animales"  (internal=1, template=2, niche=0)
   [unconfirmed    ] 'POV: the northern lights stata up for your n'  (internal=1, template=4, niche=0)
-  [unconfirmed    ] '—~ a s “== go soi -you feel si nee'  (internal=1, template=1, niche=0)
-  [unconfirmed    ] 'is officially replacing me.'  (internal=1, template=7, niche=1)
+  [unconfirmed    ] '—~ a s “== go soi -you feel si nee'  (internal=1, template=2, niche=0)
+  [unconfirmed    ] 'is officially replacing me.'  (internal=1, template=5, niche=1)
 
-2 confirmed hook trends (0 via keyword-scan, 2 via targeted-search fallback); writing 10 rows (min-rows=10) -> output/hook_trends_2026-11-23.json
-▶ python3 curate_posts.py output/top_posts_2026-11-23_fresh.json
-  01 @michaelacarrot -> included: 
-  02 @kayo -> included: 
-  03 @michaelacarrot -> included: 
-  04 @alexpantela -> no image available, skipping
-  05 @joshpkohler -> included: 
-  06 @lucaepifany -> no image available, skipping
-  07 @nikibsen -> included: 
-  08 @paulyloz -> excluded (Monetization bait - requires commenting 'Golden' to get LUT link, rather than standalone cinematic content to study.)
-  09 @elliotmacguire -> no image available, skipping
-  10 @saxonkent -> no image available, skipping
-  11 @elliotmacguire -> no image available, skipping
-  12 @elliotmacguire -> no image available, skipping
-  13 @saxonkent -> included: 
-  14 @lawrencewalton_ -> included: 
-  15 @peterngynn -> included: 
-  16 @sam_warrren -> included: 
-  17 @robinlamhj -> no image available, skipping
-  18 @kielymizumoto -> no image available, skipping
-  19 @alvarovaliente -> no image available, skipping
-  20 @kayo -> excluded (AI-generation tutorial (Dreamina AI tool promo) rather than genuine travel/cinematic filmmaking content.)
-  21 @laurastravl -> included: 
-  22 @hugo.visuals -> no image available, skipping
-  23 @andyescapes -> no image available, skipping
-  24 @juliakursten -> no image available, skipping
-  25 @lucaepifany -> no image available, skipping
-  26 @sam_warrren -> included: 
-  27 @robinlamhj -> no image available, skipping
-  28 @ryannifsya -> no image available, skipping
-  29 @danieltremsky -> excluded (Sponsored/branded content (Samsung partner ad promoting Galaxy Tab S12 Ultra), not organic travel/cinematic content.)
-  30 @daniescayola -> no image available, skipping
-  31 @danieltremsky -> included: 
-  32 @jonsoriginals -> API error: HTTP Error 400: Bad Request
-  33 @chloesumy -> API error: HTTP Error 400: Bad Request
-  34 @alvarovaliente -> API error: HTTP Error 400: Bad Request
-  35 @dennisglanz -> API error: HTTP Error 400: Bad Request
-  36 @dennisglanz -> no image available, skipping
-  37 @phillippfeiffer_ -> no image available, skipping
-  38 @ryantucreative -> no image available, skipping
-  39 @paulyloz -> no image available, skipping
-  40 @laurastravl -> API error: HTTP Error 400: Bad Request
-  41 @alvarovaliente -> API error: HTTP Error 400: Bad Request
-  42 @jetlagjessy -> no image available, skipping
-  43 @henbu_ -> API error: HTTP Error 400: Bad Request
-  44 @alexpantela -> no image available, skipping
-  45 @madiaubakirov -> API error: HTTP Error 400: Bad Request
-  46 @jonsoriginals -> API error: HTTP Error 400: Bad Request
-  47 @andres.visual -> API error: HTTP Error 400: Bad Request
-  48 @jessmelu -> API error: HTTP Error 400: Bad Request
-  49 @danieltremsky -> API error: HTTP Error 400: Bad Request
-  50 @kirstyinmotion -> no image available, skipping
-  51 @_nikolajgreen_ -> no image available, skipping
-  52 @sebastienclosuit -> API error: HTTP Error 400: Bad Request
-  53 @jessmelu -> API error: HTTP Error 400: Bad Request
-  54 @josepostigo -> no image available, skipping
-  55 @andyescapes -> no image available, skipping
-  56 @peterngynn -> no image available, skipping
-  57 @lawrencewalton_ -> API error: HTTP Error 400: Bad Request
-  58 @jessmelu -> API error: HTTP Error 400: Bad Request
-  59 @danielzelinger -> no image available, skipping
-  60 @oli.amos -> API error: HTTP Error 400: Bad Request
-  61 @jessmelu -> API error: HTTP Error 400: Bad Request
-  62 @jetlagjessy -> no image available, skipping
-  63 @alexbjorstorp -> no image available, skipping
-  64 @danielzelinger -> no image available, skipping
-  65 @alexoonnn -> API error: HTTP Error 400: Bad Request
-  66 @juliakursten -> API error: HTTP Error 400: Bad Request
-  67 @joefii_ -> no image available, skipping
-  68 @hoehen_flug -> API error: HTTP Error 400: Bad Request
-  69 @tyron.shi -> no image available, skipping
-  70 @perianyiez -> API error: HTTP Error 400: Bad Request
+4 confirmed hook trends (0 via keyword-scan, 4 via targeted-search fallback); writing 10 rows (min-rows=10) -> output/hook_trends_2026-11-30.json
+▶ python3 curate_posts.py output/top_posts_2026-11-30_fresh.json
+  01 @bonnyandgava -> no image available, skipping
+  02 @tyron.shi -> no image available, skipping
+  03 @lawrencewalton_ -> included: 
+  04 @alvarovaliente -> no image available, skipping
+  05 @sulzie -> no image available, skipping
+  06 @alexpantela -> no image available, skipping
+  07 @bonnyandgava -> no image available, skipping
+  08 @alvarovaliente -> excluded (Tech/product unboxing content (MacBook Pro), not travel or cinematic filmmaking content.)
+  09 @jaxon_roberts -> included: 
+  10 @danieltremsky -> included: 
+  11 @elliotmacguire -> included: 
+  12 @michaelacarrot -> included: 
+  13 @elliotmacguire -> included: 
+  14 @alvarovaliente -> no image available, skipping
+  15 @sebastienclosuit -> excluded (Fitness/motivation content with a tagged gym brand (@obsidian.bali) — not travel or cinematic filmmaking subject matter, more of a personal brand/fitness post with motion-blur effect.)
+  16 @bxnmxclean -> no image available, skipping
+  17 @saxonkent -> no image available, skipping
+  18 @mikelspirit -> no image available, skipping
+  19 @sulzie -> included: 
+  20 @sebastienclosuit -> no image available, skipping
+  21 @chloesumy -> included: 
+  22 @tom_webster5 -> no image available, skipping
+  23 @danieltremsky -> included: 
+  24 @zacfreuden -> no image available, skipping
+  25 @isabelledvictoria -> included: 
+  26 @ryannifsya -> no image available, skipping
+  27 @lawrencewalton_ -> included: 
+  28 @jessmelu -> included: 
+  29 @kielymizumoto -> included: 
+  30 @isabelledvictoria -> excluded (Sponsored/branded ad content promoting a contest, not genuine travel/cinematic content to study for hooks or visual style.)
+  31 @lukas_pousset -> no image available, skipping
+  32 @michaelacarrot -> included: 
+  33 @daniescayola -> no image available, skipping
+  34 @phillippfeiffer_ -> no image available, skipping
+  35 @andyescapes -> no image available, skipping
+  36 @ru.visions -> included: 
+  37 @kayo -> excluded (Monetization/course bait - caption pushes a paid prompt breakdown and "comment GTA for prompts" funnel, AI-generated gimmick content rather than genuine travel/cinematic filmmaking craft.)
+  38 @jakerichtravels -> no image available, skipping
+  39 @saxonkent -> no image available, skipping
+  40 @lucaepifany -> no image available, skipping
+  41 @danielillescas -> included: 
+  42 @tom_webster5 -> no image available, skipping
+  43 @keankburke -> included: 
+  44 @ryantucreative -> no image available, skipping
+  45 @robinlamhj -> no image available, skipping
+  46 @henbu_ -> excluded (Monetization bait - promoting paid LUT pack/Black Friday deal rather than being presented purely as travel/cinematic content to study.)
+  47 @nilenriquezz -> included: 
+  48 @niklas.christl -> excluded (Business/entrepreneurship launch content (party celebration) with YouTube funnel bait, not travel or cinematic filmmaking content.)
+  49 @michaelacarrot -> included: 
+  50 @niklas.christl -> no image available, skipping
+  51 @shane_dk -> excluded (Talking-head business/lifestyle vlog (leasing a lake/swimming spot) with no travel or cinematic filmmaking content.)
+  52 @andyescapes -> no image available, skipping
+  53 @julievalentina -> no image available, skipping
+  54 @agnesnicolee -> included: 
+  55 @mikelspirit -> excluded (Community-building/DM-to-join-group bait rather than a genuine travel/cinematic content example; the caption is engagement-farming, not filmmaking craft.)
+  56 @keegan.greene -> no image available, skipping
+  57 @nilenriquezz -> no image available, skipping
+  58 @dennisglanz -> no image available, skipping
+  59 @michaelacarrot -> excluded (Sponsored content promoting iPhone 18 Pro (branded/ad post), not a genuine travel/cinematic technique showcase.)
+  60 @lukas_pousset -> no image available, skipping
+  61 @sam_warrren -> included: 
+  62 @joefii_ -> no image available, skipping
+  63 @shane_dk -> no image available, skipping
+  64 @andres.visual -> excluded (Sponsored/branded product launch content (DJI Osmo 360 housing campaign) rather than organic travel/cinematic storytelling.)
+  65 @kayo -> excluded (AI-generated fashion content promoting a paid AI tool (Higgsfield) with monetization/comment-bait CTA ("Comment RUNWAY") and a sponsored discount push - not genuine travel/cinematic filmmaking content.)
+  66 @jonsoriginals -> included: 
+  67 @madiaubakirov -> excluded (Sponsored/invited content (@visitseychelles), family-vlog style moment rather than genuine travel/cinematic technique to study.)
+  68 @joshpkohler -> no image available, skipping
+  69 @laurastravl -> included: 
+  70 @robinlamhj -> no image available, skipping
 
-12/70 candidates included (fresh this run).
-Wrote 12 curated IG posts + kept 20 TikTok/keyword posts into dashboard/data.json.
-▶ python3 curate_trends.py output/trends_2026-11-23.json output/hook_trends_2026-11-23.json
-  [audio] STORM II — GENER8ION, Yung Lean -> API error: HTTP Error 400: Bad Request
-  [audio] Original audio — aliciadjurovic_ -> API error: HTTP Error 400: Bad Request
-  [audio] Sign of the Times — Harry Styles -> API error: HTTP Error 400: Bad Request
-  [audio] back to friends — sombr -> API error: HTTP Error 400: Bad Request
-  [audio] You Were Bigger Than Life — Shook -> API error: HTTP Error 400: Bad Request
-  [audio] No Church In The Wild (feat. Frank Ocean -> API error: HTTP Error 400: Bad Request
-  [audio] Hipnotique — Suleymer -> API error: HTTP Error 400: Bad Request
-  [audio] Sand Drawing — Judah Earl -> API error: HTTP Error 400: Bad Request
-  [audio] Jacob and the Stone — Emile Mosseri -> API error: HTTP Error 400: Bad Request
-  [audio] The One — Jorja Smith -> API error: HTTP Error 400: Bad Request
-  [hook] The Art of Colourgrading -> API error: HTTP Error 400: Bad Request
-  [hook] risk is better than regret -> API error: HTTP Error 400: Bad Request
+23/70 candidates included (fresh this run).
+Wrote 23 curated IG posts + kept 20 TikTok/keyword posts into dashboard/data.json.
+▶ python3 curate_trends.py output/trends_2026-11-30.json output/hook_trends_2026-11-30.json
+  [audio] STORM II — GENER8ION, Yung Lean -> Silhouette Awe Montage
+  [audio] Original audio — aliciadjurovic_ -> Same Recipe, Different View
+  [audio] Sign of the Times — Harry Styles -> Cinematic Aerial-to-Portrait Montage
+  [audio] Purple Rain (2015 Paisley Park Remaster) -> Purple Rain Cinematic Travel Montage
+  [audio] The One — Jorja Smith -> "Grandma Tell Me a Story" Swim Pose
+  [audio] back to friends — sombr -> Silhouette Arms-Out Sunset Pose
+  [audio] Golden Brown (Slowed Down Version) — The -> Golden Brown Travel Touch
+  [audio] No Church In The Wild (feat. Frank Ocean -> Epic Landscape Reveal to "No Church in the Wild"
+  [audio] Sand Drawing — Judah Earl -> Underwater Whale Close-Up
+  [audio] DANCE... — Slayyyter -> skipped (The two sample images (a silhouetted yacht sunset shot and a POV ice-gear testing clip) show no shared visual template beyond being travel/outdoor content set to the same trending song — not a repeatable format.)
+  [hook] inl You should visit Switzerland one day -> "We Should Visit... One Day" Switzerland Hook
+  [hook] internal NDs Bu -> skipped (Hook text ("internal NDs Bu") is OCR garble/fragment, not a coherent repeatable phrase, and the two sample images show unrelated content (lens compatibility demo vs. behind-the-scenes photoshoot) rather than a consistent visual template.)
+  [hook] The Art of Colourgrading -> "The Art of Colourgrading" Reveal
+  [hook] The only camera you need.. -> "The Only Camera You Need" Hook
 
-0/12 evidence packs became cards.
-Wrote 0 Trend Radar cards into dashboard/data.json.
+12/14 evidence packs became cards.
+Wrote 12 Trend Radar cards into dashboard/data.json.
 ▶ python3 hooks_to_dashboard.py
 Wrote 10 validated hook trends into dashboard/data.json (hookTrends).
 ▶ python3 audio_chart_to_dashboard.py
-Injected soundChart (30 of 1111 named, from 1121 consolidated; 4 AudD-identified original audio; previews filled next by fetch_audio.py) + tiktokSounds (20, 4 cross-platform) into data.json.
+Injected soundChart (30 of 1159 named, from 1170 consolidated; 7 AudD-identified original audio; previews filled next by fetch_audio.py) + tiktokSounds (20, 6 cross-platform) into data.json.
 ▶ python3 tiktok_to_dashboard.py --top 10
-Merged 10 TikTok posts (fresh this run; 10 covers freshly downloaded, 0 reused) + 12 Instagram. data.json now 32 posts.
+Merged 10 TikTok posts (fresh this run; 10 covers freshly downloaded, 0 reused) + 23 Instagram. data.json now 43 posts.
 ▶ python3 keyword_posts_to_dashboard.py --top 10
-Merged 10 keyword-lane posts (fresh this run; 10 off-seed ⚡, 9 freshly downloaded, 1 reused). data.json now 32 posts.
+Merged 10 keyword-lane posts (fresh this run; 10 off-seed ⚡, 6 freshly downloaded, 4 reused). data.json now 43 posts.
 ▶ python3 tiktok_videotext.py (non-critical)
-  @sedyyfilms         acct     -> 'eal fF,'
-  @oui.photo          acct     -> 'Lad ih ——$——$— —<—<—<——— Pear ppeeeye —————, = S - SE thi '
-  @oui.photo          acct     -> 'Sf ae \\ i Mn ek book Nobody is. g ody,is going g to Wo) af'
-  @pierluigibarcaa    acct     -> 'w Pr poh Zz ~ wae'
-  @pierluigibarcaa    acct     -> 'rey on te abd States 2 O$ \\ 7 Wy, Ane'
-  @cinematictravelsa  acct     -> 'AAA “fy Lei Uy; Jy ME apie'
-  @dillonfilms_       acct     -> '\\ : has teeters: ———— ——< ——— ANY 4'
-  @dillonfilms_       acct     -> '——— — — new camera bag'
-  @cinematictravelsa  acct     -> 're) A | ory js Pp ISe! ————— mens: > ee en ed posh pat oe '
-  @sedyyfilms         acct     -> '_——.. —=— —__'
-  @lorenzo_m.n        keyword  -> 'JS, vate, 4/7 4 hy'
-  @peter.crapsey      keyword  -> '_——=_ ai:'
-  @jakexplrs          keyword  -> ". / cause life doesn't happen to you sil bi]"
-  @liamscinema        keyword  -> 'ae \\\\ ————'
-  @hudsonfilms__      keyword  -> '1%, hy: Us, My, nae'
+  @filmtravels        acct     -> 'THE ODYSSEY FILMING LOCATIONS — os “ng - <a — a — ——— — it'
+  @pierluigibarcaa    acct     -> '“ee 4nd 4 = F ray. am | Asx'
+  @pierluigibarcaa    acct     -> 'aon? 7 \\ 1a0oNno Lf - 7) FX) =. / Maid my he Wet mig'
+  @hawk330i           acct     -> 'eae ae HYPERMA ——— —_ <a Van ere'
+  @hawk330i           acct     -> ''
+  @oui.photo          acct     -> 'was <~) “ee ——ss POV: YOU ARE CAMERA _—SHY-COUPLE & YOU WA'
+  @sedyyfilms         acct     -> 'r,s - mm as Aad'
+  @cinematictravelsa  acct     -> '™”~ bes ~*~ 7 + SUNS SP, ——- — es 2 > ‘ge fl FAs Fe, te > '
+  @oui.photo          acct     -> '—s=& Site ST tn, ee ned ~ j= Fe | = ost Ul i SSsa! iy OP R'
+  @oui.photo          acct     -> 'POV: YOU ARE CAMERA SHY COUPLE & YOU WANTED YOUR PHOTOS FE'
   @ramossivv          keyword  -> 'bail +4,'
+  @jakexplrs          keyword  -> ". / cause life doesn't happen to you sil bi]"
+  @busra.doga         keyword  -> 'ate age “ie ose — ='
+  @carriescameralens  keyword  -> '‘ “3 nog <Saeng Pea'
+  @abby.ccrawford     keyword  -> "“hey kids I'm your dad” sae Pes ets ree - 4 aca"
   @hudsonfilms__      keyword  -> '| \\ me ¢ - ———- cea MY; He rsN> pas yw teu'
-  @asilcinematicfilme keyword  -> 'Thane L—}'
-  @liamscinema        keyword  -> '=e = S—S'
-  @jakexplrs          keyword  -> 'a + PTY |'
+  @random.by.m1       keyword  -> ''
+  @hudsonfilms__      keyword  -> '1%, hy: Us, My, nae'
+  @owenkfilms         keyword  -> ''
+  @owenkfilms         keyword  -> '(fle —_ -'
 
-videoText set on 20/20 TikTok posts
+videoText set on 17/20 TikTok posts
 ▶ python3 fetch_videos.py (non-critical)
-Skipping 126 URLs the user removed from Blob (won't be re-downloaded).
-  ✓ instagram @michaelacarrot    3821KB
-  ✓ instagram @kayo              1663KB
-  ✓ instagram @michaelacarrot   13379KB
-  ✓ instagram @joshpkohler       1115KB
-  ✓ instagram @nikibsen          2626KB
-  ✓ instagram @saxonkent         3033KB
-  ✓ instagram @lawrencewalton_   4913KB
-  ✓ instagram @peterngynn        2636KB
-  ✓ instagram @sam_warrren       1771KB
-  ✓ instagram @laurastravl       3605KB
-  ✓ instagram @sam_warrren       2122KB
-  ✓ instagram @danieltremsky     1892KB
-  ✓ tiktok    @sedyyfilms        1343KB
-  ✓ tiktok    @oui.photo         1337KB
-  ✓ tiktok    @oui.photo          634KB
-  ✗ tiktok @pierluigibarcaa: HTTP Error 400: Bad Request
-  ✗ tiktok @pierluigibarcaa: HTTP Error 400: Bad Request
-  ✗ tiktok @cinematictravelsa: HTTP Error 400: Bad Request
-  ✗ tiktok @dillonfilms_: HTTP Error 400: Bad Request
-  ✗ tiktok @dillonfilms_: HTTP Error 400: Bad Request
-  ✗ tiktok @cinematictravelsa: HTTP Error 400: Bad Request
-  ✗ tiktok @sedyyfilms: HTTP Error 400: Bad Request
-  ✗ tiktok @lorenzo_m.n: HTTP Error 400: Bad Request
-  ✗ tiktok @peter.crapsey: HTTP Error 400: Bad Request
-  ✗ tiktok @jakexplrs: HTTP Error 400: Bad Request
-  ✗ tiktok @liamscinema: HTTP Error 400: Bad Request
-  ✗ tiktok @hudsonfilms__: HTTP Error 400: Bad Request
-  ✗ tiktok @ramossivv: HTTP Error 400: Bad Request
-  ✗ tiktok @hudsonfilms__: HTTP Error 400: Bad Request
-  ✗ tiktok @asilcinematicfilmes: HTTP Error 400: Bad Request
-  ✗ tiktok @liamscinema: HTTP Error 400: Bad Request
-  ✗ tiktok @jakexplrs: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DeuSU5eJona/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Df-DhoOBC4r/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Df_zfRUOZDF/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Df_sqHsvTtn/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DgB1lBKPqwX/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/C4sV5rLOGWp/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DZ99FatsA-X/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Dc0Hq9bRxIi/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DfvkymXzwxL/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DfNDwvqS4Vc/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Df_x-uahiGE/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DfMgO7PR_mN/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DfTy_unzysD/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DToWxl2k2r4/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DcsbXyyxwW2/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Df2sdXQsnYk/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Df22z5ENEyG/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DfsHRVLs4nW/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DerbmWzy7z7/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/C5DL-MnKSvA/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DGnoJZ_snfn/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DgFtcjkoCjZ/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DgA2M_lPkC6/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DgFj8vUgQEW/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Df0AjuINq31/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DfnCN3aOM_p/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DbYNHBosiln/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DbapLzbvdXd/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DfVYZMkRDZL/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/De6-uwJq0tH/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DbApylNs8gE/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Df_zAJ3ul8N/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DfeYHrlKBgc/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DLjGyLxzNUA/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Ddulyf1zebS/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DgAanCTR-Ml/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DgA8uJ6upgx/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DgDaxXdOQcb/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Dfy3pWUqT9K/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Dfn6Nq9x9QF/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Dft2Zb8TG5x/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DgAYQAbvsqV/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Db-MdALIm7c/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DfUFZ7MSYqj/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DgAtNg5zHFu/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Dew0eOUJKzj/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DeEPDfsojgg/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DNQeD1UIM0G/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Db_qCF-ot6x/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DfwHM7gOHtZ/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DgA-WHkudnU/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DgBPOnVO0U_/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DW58g9ggQGs/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DZaWV2vCPZp/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DfOj_E7yI6s/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Dfzy7hhsYmq/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DYtkEZ_Noxf/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DgBZCE_hM3U/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Denkc_qP8YX/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/De7-EzXPfgJ/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DeckrZpBkFt/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/C-VBCFqNWmU/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Df2qsEsMR3R/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Ddu0wLWJIOx/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DgEDCuRguzn/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DgA-tD2uhmB/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DPXy8raE0RX/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/C4inAzYsla-/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DewFxo8NfMd/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DdSFfn9y9nD/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DgCqhlGvNfD/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DfKbkSxTQsy/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DfOW8uXPRfT/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Dd8FjTGvify/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DeJflEWIABH/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DdD-5Uhs45b/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DXJmTu5kvwC/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DgA896Bu7wX/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Dcu_AHZxhX9/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Dd0k6YmzvIF/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DexhVB-TvXi/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Db-6LyRqBtI/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Df8sRBoJp76/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DfoZM5gCc9y/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DeV8YfqRcNZ/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Ddt_ugDNniW/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Da-aP2NsP-_/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Ddt57ooO14U/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DXOJ_txElUY/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DfjpE9VKLsc/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/Dfz7lGLNhM0/: HTTP Error 400: Bad Request
-  ✗ EX instagram /reel/DfbhSDxTWjb/: HTTP Error 400: Bad Request
+Cleanup: deleted 0 video(s), 0MB.
+Skipping 126 URLs the user removed (won't be re-downloaded).
+  ✓ instagram @lawrencewalton_   8998KB
+  ✓ instagram @jaxon_roberts     9009KB
+  ✓ instagram @danieltremsky     1180KB
+  ✓ instagram @elliotmacguire    8138KB
+  ✓ instagram @michaelacarrot    5907KB
+  ✓ instagram @elliotmacguire    2727KB
+  ✓ instagram @sulzie            1643KB
+  ✓ instagram @chloesumy         2209KB
+  ✓ instagram @danieltremsky    11613KB
+  ✓ instagram @isabelledvictori  1180KB
+  ✓ instagram @lawrencewalton_   6179KB
+  ✓ instagram @jessmelu          8770KB
+  ✓ instagram @kielymizumoto     3366KB
+  ✓ instagram @michaelacarrot    4995KB
+  ✓ instagram @ru.visions        1397KB
+  ✓ instagram @danielillescas    9721KB
+  ✓ instagram @keankburke       10437KB
+  ✓ instagram @nilenriquezz      1905KB
+  ✓ instagram @michaelacarrot   17895KB
+  ✓ instagram @agnesnicolee      2560KB
+  ✓ instagram @sam_warrren       1968KB
+  ✓ instagram @jonsoriginals     5426KB
+  ✓ instagram @laurastravl       7134KB
+  ✓ tiktok    @filmtravels       3860KB
+  ✓ tiktok    @pierluigibarcaa   6490KB
+  ✓ tiktok    @pierluigibarcaa   5316KB
+  ✓ tiktok    @hawk330i          1955KB
+  ✓ tiktok    @oui.photo         1815KB
+  ✓ tiktok    @sedyyfilms         708KB
+  ✓ tiktok    @cinematictravels   719KB
+  ✓ tiktok    @oui.photo         1679KB
+  ✓ tiktok    @oui.photo         1155KB
+  ✓ tiktok    @ramossivv         3907KB
+  ✓ tiktok    @jakexplrs         2292KB
+  ✓ tiktok    @busra.doga        6600KB
+  ✓ tiktok    @carriescameralen  8481KB
+  ✓ tiktok    @abby.ccrawford    1449KB
+  ✓ tiktok    @hudsonfilms__     6582KB
+  ✓ tiktok    @random.by.m1      3824KB
+  ✓ tiktok    @hudsonfilms__     3528KB
+  ✓ tiktok    @owenkfilms        4028KB
+  ✓ tiktok    @owenkfilms        4981KB
+  ✓ EX instagram DfCIswupQLV     3980KB
+  ✓ EX instagram DUYMSE0jUXH     2174KB
+  ✓ EX instagram DfMgO7PR_mN     1674KB
+  ✓ EX instagram Dft2Zb8TG5x     7264KB
+  ✓ EX instagram DWA_YYViHUa     2725KB
+  ✓ EX instagram DgNnfCRvZ6v     6617KB
+  ✓ EX instagram DNiuK2XoDdc     1802KB
+  ✓ EX instagram DfnCN3aOM_p     3673KB
+  ✓ EX instagram DToWxl2k2r4     3680KB
+  ✓ EX instagram Dc0g_DgzKwZ     4809KB
+  ✓ EX instagram Da-aP2NsP-_     3510KB
+  ✓ EX instagram C4inAzYsla-     3451KB
+  ✓ EX instagram Dfy3pWUqT9K     4196KB
+  ✓ EX instagram DgNREAoTVtq     2643KB
+  ✓ EX instagram DgHitjDos-2      859KB
+  ✓ EX instagram DfPuqX5OR-P     7648KB
+  ✓ EX instagram DfsUKHMBxoS     4379KB
+  ✓ EX instagram Df-DhoOBC4r     2931KB
+  ✓ EX instagram DfOj_E7yI6s     3649KB
+  ✓ EX instagram DgLwWmogulf     2382KB
+  ✓ EX instagram DgXb4rFRrku     9271KB
+  ✓ EX instagram DW58g9ggQGs     8445KB
+  ✓ EX instagram DaUbs7NzqAg      599KB
+  ✓ EX instagram DNQeD1UIM0G     3216KB
+  ✓ EX instagram DclsvKpILG_     3030KB
+  ✓ EX instagram DgJUwoBz2cS     1902KB
+  ✓ EX instagram Df-C-iuxcyx     4599KB
+  ✓ EX instagram Df_zfRUOZDF     1743KB
+  ✓ EX instagram DZhcLRRz2AM     3167KB
+  ✓ EX instagram Dew0eOUJKzj     7454KB
+  ✓ EX instagram DgNw7NTPUYz     3172KB
+  ✓ EX instagram Dc0Hq9bRxIi     2778KB
+  ✓ EX instagram Df8sRBoJp76     1476KB
+  ✓ EX instagram C-K-FynSY68     2306KB
+  ✓ EX instagram DgPMEwet4ih     1271KB
+  ✓ EX instagram C5DL-MnKSvA     6178KB
+  ✓ EX instagram DbapLzbvdXd    11041KB
+  ✓ EX instagram DgINEkMI3Kc     1057KB
+  ✓ EX instagram DgA896Bu7wX     1072KB
+  ✓ EX instagram DdUoOqjM2_H     1241KB
+  ✓ EX instagram DgPwh2hPE7M     6562KB
+  ✓ EX instagram DfCKBdhJk-l     3209KB
+  ✓ EX instagram DgA8uJ6upgx     1060KB
+  ✓ EX instagram DgH-yUbolR1     2177KB
+  ✓ EX instagram Ddu0wLWJIOx     1469KB
+  ✓ EX instagram DZJ3Xpxs2SC     2808KB
+  ✓ EX instagram C9918AeRzBy     1988KB
+  ✓ EX instagram Dfn6Nq9x9QF     2797KB
+  ✓ EX instagram DeuSU5eJona     5267KB
+  ✓ EX instagram C-VBCFqNWmU      969KB
+  ✓ EX instagram DgB1lBKPqwX     1325KB
+  ✓ EX instagram DNknp00oFP7     4672KB
+  ✓ EX instagram DgCqhlGvNfD     7791KB
+  ✓ EX instagram DgBZCE_hM3U     2751KB
+  ✓ EX instagram DeV8YfqRcNZ     6132KB
+  ✓ EX instagram DgFtcjkoCjZ     2484KB
+  ✓ EX instagram DgPwF3QPGN6     2959KB
+  ✓ EX instagram C4sV5rLOGWp     6142KB
+  ✓ EX instagram DeeVK-jsYkE     1469KB
+  ✓ EX instagram DeD4fuNx0Rb     2523KB
+  ✓ EX tiktok    video          25219KB
+  ✓ EX instagram DZ3qi63PPmf     1146KB
+  ✓ EX instagram Dcvkf-dN3hz     2303KB
+  ✓ EX instagram DdOJ0kszCI_     3774KB
+  ✓ EX instagram DQovRE-E7lA     2883KB
+  ✓ EX instagram DYtkEZ_Noxf     2462KB
+  ✓ EX instagram DLjGyLxzNUA     9981KB
+  ✓ EX instagram DgMgmGJv-df     3738KB
+  ✓ EX instagram DgOILTZhzHa     3370KB
+  ✓ EX instagram DcsbXyyxwW2     2170KB
+  ✓ EX instagram DXOJ_txElUY     2273KB
+  ✓ EX instagram DdD-5Uhs45b     3607KB
+  ✓ EX instagram DgC-4nXTxqs     5337KB
+  ✓ EX tiktok    video           7982KB
+  ✓ EX instagram Ddt57ooO14U     1857KB
+  ✓ EX instagram DgAanCTR-Ml     2696KB
+  ✓ EX instagram Da_fwD3M9jp     2158KB
+  ✓ EX tiktok    video            682KB
+  ✓ EX tiktok    video            731KB
 
-Board posts: 15 new, 0 kept, 17 failed.
-Example reels: 0 new, 2 kept, 92 failed, 0 pruned (rotated out, unsaved).
-Inspiration links: 0 new, 4 kept, 1 failed.
-Dismissed >7d: 0 download(s) removed.
-Blob now holds 171 videos.
+Board posts: 42 new, 0 kept, 1 failed.
+Example reels: 79 new, 1 kept, 20 failed.
+Inspiration links: 0 new, 0 kept, 9 failed.
+Cleanup: 0 video(s) deleted (keeps 26 weeks + saved).
+Storage now holds 125 videos.
 ▶ python3 fetch_audio.py (non-critical)
-  ✗ blob put 1670624957467949: HTTP Error 400: Bad Request
   ✗ STORM II                             (no audio resolved)
-  ✗ blob put 27880502174911861: HTTP Error 400: Bad Request
   ✗ Original audio                       (no audio resolved)
-  ✗ blob put 608309751564097: HTTP Error 400: Bad Request
-  ✗ back to friends                      (no audio resolved)
-  ✗ blob put 2068591689851875: HTTP Error 400: Bad Request
-  ✗ You Were Bigger Than Life            (no audio resolved)
-  ✗ blob put 1266344670180120: HTTP Error 400: Bad Request
-  ✗ No Church In The Wild (feat. Frank   (no audio resolved)
-  ✗ blob put 1388796695752095: HTTP Error 400: Bad Request
-  ✗ Hipnotique                           (no audio resolved)
-  ✗ blob put 1046582691329703: HTTP Error 400: Bad Request
-  ✗ Sand Drawing                         (no audio resolved)
-  ✗ blob put 1493841240817470: HTTP Error 400: Bad Request
-  ✗ Jacob and the Stone                  (no audio resolved)
-  ✗ blob put 228911041274871: HTTP Error 400: Bad Request
-  ✗ The One                              (no audio resolved)
-  ✗ blob put 710544585226373: HTTP Error 400: Bad Request
-  ✗ Papaoutai (Afro Soul)                (no audio resolved)
-  ✗ blob put 1137843618817511: HTTP Error 400: Bad Request
-  ✗ biting bullets                       (no audio resolved)
-  ✗ blob put 2195704350892729: HTTP Error 400: Bad Request
-  ✗ Golden Brown (Slowed Down Version)   (no audio resolved)
-  ✗ blob put 465464160552571: HTTP Error 400: Bad Request
-  ✗ People Help the People               (no audio resolved)
-  ✗ blob put 1506657994163412: HTTP Error 400: Bad Request
-  ✗ Staying Still                        (no audio resolved)
-  ✗ blob put 4523782494553167: HTTP Error 400: Bad Request
-  ✗ Innerbloom XI                        (no audio resolved)
-  ✗ blob put 313719035085727: HTTP Error 400: Bad Request
-  ✗ misses                               (no audio resolved)
-  ✗ blob put 519475238450721: HTTP Error 400: Bad Request
-  ✗ Fade Into You                        (no audio resolved)
-  ✗ blob put 920168753783501: HTTP Error 400: Bad Request
-  ✗ Mrs Magic (orchestral-version)       (no audio resolved)
-  ✗ blob put 712456295295826: HTTP Error 400: Bad Request
-  ✗ oh yeah?                             (no audio resolved)
-  ✗ blob put 1580044977205163: HTTP Error 400: Bad Request
-  ✗ two faced                            (no audio resolved)
-  ✗ blob put 1094285778571973: HTTP Error 400: Bad Request
-  ✗ i feel lost - Aaron Hibell           (no audio resolved)
-  ✗ blob put 1235801320642148: HTTP Error 400: Bad Request
-  ✗ Sweet Heat Lightning                 (no audio resolved)
-  ✗ blob put 1664989511654648: HTTP Error 400: Bad Request
-  ✗ Ithaca                               (no audio resolved)
-  ✗ blob put 197707719917488: HTTP Error 400: Bad Request
-  ✗ Can You Hear The Music               (no audio resolved)
-  ✗ blob put 1593082542329967: HTTP Error 400: Bad Request
-  ✗ BbY WOW                              (no audio resolved)
-  ✗ blob put 681011926995400: HTTP Error 400: Bad Request
-  ✗ JVKE - this is what autumn feels l   (no audio resolved)
-  ✗ blob put 37142047035439385: HTTP Error 400: Bad Request
-  ✗ Original audio                       (no audio resolved)
-  ✗ blob put 1575072853324158: HTTP Error 400: Bad Request
-  ✗ Dreaming of the Stars                (no audio resolved)
+  ✗ Sign of the Times                    (no audio resolved)
+  ✓ Purple Rain (2015 Paisley Park Rem   audio/1987814091509403.m4a
+  ✓ The One                              audio/228911041274871.m4a
+  ✓ back to friends                      audio/608309751564097.m4a
+  ✓ Golden Brown (Slowed Down Version)   audio/2195704350892729.m4a
+  ✓ No Church In The Wild (feat. Frank   audio/1266344670180120.m4a
+  ✓ Sand Drawing                         audio/1046582691329703.m4a
+  ✓ DANCE...                             audio/1648322256423011.m4a
+  ✓ Papaoutai (Afro Soul)                audio/710544585226373.m4a
+  ✓ biting bullets                       audio/1137843618817511.m4a
+  ✓ two faced                            audio/1580044977205163.m4a
+  ✓ misses                               audio/313719035085727.m4a
+  ✓ Dreaming of the Stars                audio/1575072853324158.m4a
+  ✓ Jacob and the Stone                  audio/1493841240817470.m4a
+  ✓ It's a Man's World                   audio/454726935005549.m4a
+  ✓ Original audio                       audio/36738297289151831.m4a
+  ✓ i feel lost - Aaron Hibell           audio/1094285778571973.m4a
+  ✓ Everything In Its Right Place        audio/353969452860923.m4a
+  ✓ Sweet Heat Lightning                 audio/1235801320642148.m4a
+  ✓ Hipnotique                           audio/1388796695752095.m4a
+  ✓ Do I Clench My Fists?                audio/1463535748786955.m4a
+  ✓ Chasing Cities                       audio/1094697858263101.m4a
+  ✓ You Were Bigger Than Life            audio/2068591689851875.m4a
+  ✓ Original audio                       audio/26824831013876308.m4a
+  ✓ Original audio                       audio/35643417348605542.m4a
+  ✓ Original audio                       audio/37142047035439385.m4a
+  ✓ Orient (Original)                    audio/520846535124627.m4a
+  ✓ M83 Outro                            audio/1557001441730708.m4a
 
-Audio previews: 0 new, 2 kept, 28 unresolved. Pruned 0 stale clips. Chart now self-hosts real audio (Deezer deprecated).
+Audio previews: 27 new, 0 kept, 3 unresolved. Pruned 0 stale clips. Chart now self-hosts real audio (Deezer deprecated).
 ▶ python3 discover.py (non-critical)
 Resolving user_ids for 129 seeds...
   125/129 resolved (cached + fresh)
 Expanding related-profiles for 125 seeds...
 Fetching follower counts for 0 surfaced candidates...
-Wrote output/discovered_2026-11-23.json/.md — 0 candidates (related to >= 3 seeds).
+Wrote output/discovered_2026-11-30.json/.md — 0 candidates (related to >= 3 seeds).
 Next: python3 discovery_posts.py && python3 discovery_to_dashboard.py — surfaces each candidate's actual posts on the dashboard (⚡ new find). Nothing is added to accounts.json until you save one of those posts and confirm 'add to watchlist?' — no bulk/blind merge.
 ▶ python3 discovery_posts.py (non-critical)
 IG: no untracked candidates (run discover.py / bootstrap.py first, or everyone's already tracked).
@@ -538,12 +518,13 @@ No candidate posts fetched. Nothing to write.
 No output/discovery_candidates_*.json — run discovery_posts.py first.
 ▶ python3 general_corpus.py --pages 5 --explore 900 (non-critical)
   US billboard: 100 kept (100 fetched, 5 page(s))
-    WARNING: wanted 900, got 686 after 85 calls (max_calls=85) — feed may be exhausted or survival rate lower than expected
-  explore: 686 kept (686 fetched)
+    (5 consecutive empty responses — stopping, possible sustained rate-limit or outage)
+    WARNING: wanted 900, got 294 after 38 calls (max_calls=85) — feed may be exhausted or survival rate lower than expected
+  explore: 294 kept (294 fetched)
 
-Wrote 786 general trending videos -> output/general_corpus_2026-11-23.json
-  by source: {'top_contents': 100, 'explore': 686}   regions: US
-  90 TikHub calls (~$0.090)
+Wrote 394 general trending videos -> output/general_corpus_2026-11-30.json
+  by source: {'top_contents': 100, 'explore': 294}   regions: US
+  43 TikHub calls (~$0.043)
 ▶ python3 general_hooks.py --limit 1000 --verify 25 (non-critical)
 ⚠ FAILED (non-critical, continuing): python3 general_hooks.py --limit 1000 --verify 25
 ▶ python3 general_hooks_to_dashboard.py (non-critical)
@@ -552,7 +533,7 @@ No general hook templates in this run's output — keeping 20 committed row(s) r
 No output/general_hook_trends_*.json — run general_hooks.py first.
 ⚠ FAILED (non-critical, continuing): python3 build_general_dashboard.py
 ▶ python3 provenance.py
-Injected provenance: {"igAccounts": 129, "igResolved": 125, "igSeed": 129, "igDiscovered": 0, "igBootstrap": 0, "igDiscMinSeeds": 3, "igDiscCandidates": 0, "igDiscSeedCoverage": [0, 125], "igDiscReviewed": null, "igDiscPostsPerCandidate": 5, "igDiscCap": 10, "tiktokCreators": 25, "postsPerIg": 8, "postsPerTt": 10, "daysBack": 30, "dedupeRegistry": 732, "dedupeScraped": 190, "dedupeExcluded": 48, "igCurated": 12, "tiktokCurated": 10, "keywordFinds": 10, "keywordScanned": 60, "boardAccounts": 22, "igCarryover": 0, "tiktokCarryover": 0, "keywordCarryover": 0, "discFresh": 0, "discCarryover": 0, "audioAccounts": 125, "audioReelsPer": 20, "audioTracks": 1121, "audioMulti": 47, "audioShown": 30, "ttSounds": 50, "ttXplatform": 4, "ttShown": 20, "audioReels": 2500, "hooksOcrd": 1424, "hooksReadable": 1243, "hooksGibberish": 98, "hooksStable": 211, "hooksStableChecked": 535, "hookValidated": 2, "hookPlats": ["Instagram"], "hookMinNiche": 2, "hookSearchPool": 8, "hookShown": 10, "nicheSignals": {"Travel & destinations": ["travel", "adventure", "wander", "landscape", "roadtrip", "backpack", "nomad", "explor", "bali", "iceland", "dolomit"], "Filmmaking & camera": ["cinematic", "cinematograph", "filmmak", "drone", "fpv", "b-roll", "broll", "color grading", "colour grading", "colorgrading", "davinci", "gimbal", "shot on", "fx3", "fx6", "a7s", "bmpcc"], "Underwater": ["underwater", "freedive", "freediving", "scuba", "snorkel", "dive", "diving"]}, "keywordScanKeywords": ["cinematic travel", "travel film", "cinematic photography", "travel filmmaker", "cinematic b roll", "travel cinematography"], "keywords": ["cinematic travel", "travel film", "cinematic photography", "travel filmmaker", "cinematic b roll", "travel cinematography"], "trendsAudio": 0, "trendsHook": 0, "costTikhubCalls": 821, "costClaudeCalls": 39, "costAuddCalls": 14, "auddAuthDead": true, "costAcrcloudCalls": 7, "costTikhub": 0.821, "costClaude": 0.301, "costTotal": 1.122, "igExcluded": 3, "igEvaluated": 15, "igExcludeReasons": [["Monetization bait - requires commenting 'Golden' to get LUT link, rather than standalone cinematic content to study.", 1], ["AI-generation tutorial (Dreamina AI tool promo) rather than genuine travel/cinematic filmmaking content.", 1], ["Sponsored/branded content (Samsung partner ad promoting Galaxy Tab S12 Ultra), not organic travel/cinematic content.", 1]]}
+Injected provenance: {"igAccounts": 129, "igResolved": 125, "igSeed": 129, "igDiscovered": 0, "igBootstrap": 0, "igDiscMinSeeds": 3, "igDiscCandidates": 0, "igDiscSeedCoverage": [0, 125], "igDiscReviewed": null, "igDiscPostsPerCandidate": 5, "igDiscCap": 10, "tiktokCreators": 25, "postsPerIg": 8, "postsPerTt": 10, "daysBack": 30, "dedupeRegistry": 763, "dedupeScraped": 190, "dedupeExcluded": 42, "igCurated": 23, "tiktokCurated": 10, "keywordFinds": 10, "keywordScanned": 57, "boardAccounts": 32, "igCarryover": 0, "tiktokCarryover": 0, "keywordCarryover": 0, "discFresh": 0, "discCarryover": 0, "audioAccounts": 125, "audioReelsPer": 20, "audioTracks": 1170, "audioMulti": 51, "audioShown": 30, "ttSounds": 50, "ttXplatform": 6, "ttShown": 20, "audioReels": 2500, "hooksOcrd": 1499, "hooksReadable": 1284, "hooksGibberish": 100, "hooksStable": 229, "hooksStableChecked": 576, "hookValidated": 4, "hookPlats": ["Instagram"], "hookMinNiche": 2, "hookSearchPool": 8, "hookShown": 10, "nicheSignals": {"Travel & destinations": ["travel", "adventure", "wander", "landscape", "roadtrip", "backpack", "nomad", "explor", "bali", "iceland", "dolomit"], "Filmmaking & camera": ["cinematic", "cinematograph", "filmmak", "drone", "fpv", "b-roll", "broll", "color grading", "colour grading", "colorgrading", "davinci", "gimbal", "shot on", "fx3", "fx6", "a7s", "bmpcc"], "Underwater": ["underwater", "freedive", "freediving", "scuba", "snorkel", "dive", "diving"]}, "keywordScanKeywords": ["cinematic travel", "travel film", "cinematic photography", "travel filmmaker", "cinematic b roll", "travel cinematography"], "keywords": ["cinematic travel", "travel film", "cinematic photography", "travel filmmaker", "cinematic b roll", "travel cinematography"], "trendsAudio": 9, "trendsHook": 3, "costTikhubCalls": 957, "costClaudeCalls": 73, "costAuddCalls": 16, "auddAuthDead": true, "costAcrcloudCalls": 8, "costTikhub": 0.957, "costClaude": 0.536, "costTotal": 1.493, "igExcluded": 12, "igEvaluated": 35, "igExcludeReasons": [["Tech/product unboxing content (MacBook Pro), not travel or cinematic filmmaking content.", 1], ["Fitness/motivation content with a tagged gym brand (@obsidian.bali) \u2014 not travel or cinematic filmmaking subject matter, more of a personal brand/fitness post with motion-blur effect.", 1], ["Sponsored/branded ad content promoting a contest, not genuine travel/cinematic content to study for hooks or visual style.", 1], ["Monetization/course bait - caption pushes a paid prompt breakdown and \"comment GTA for prompts\" funnel, AI-generated gimmick content rather than genuine travel/cinematic filmmaking craft.", 1], ["Monetization bait - promoting paid LUT pack/Black Friday deal rather than being presented purely as travel/cinematic content to study.", 1]]}
 ▶ python3 build_dashboard.py
-Copied 9 new thumbnail(s) into dashboard/thumbs.
-Built dashboard/index.html — 32 posts, 2045 KB.
+Copied 20 new thumbnail(s) into dashboard/thumbs.
+Built dashboard/index.html — 43 posts, 2140 KB.
