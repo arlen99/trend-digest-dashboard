@@ -1,0 +1,32 @@
+name: Niche check test (one-time)
+
+# Runs niche_check.py for real on last week's board reels (already public on the
+# dashboard). Delete after use.
+on:
+  workflow_dispatch: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install anthropic==2.11.0
+      - run: |
+          python3 - <<'PY'
+          import glob, json, pathlib, niche_check
+          niche_check.CACHE = pathlib.Path("/tmp/verdicts.json")      # judge everything fresh
+          posts = json.load(open(sorted(glob.glob("output/top_posts_2*[0-9].json"))[-1]))
+          reels = [{"code": p["code"], "account": p["account"], "caption": p.get("caption", "")} for p in posts if p.get("format") == "Reel"]
+          v = niche_check.judge(reels)
+          print(f"judged {sum(x is not None for x in v.values())}/{len(reels)} | niche {sum(x is True for x in v.values())} | off-niche {sum(x is False for x in v.values())}")
+          print("usage:", niche_check.usage)
+          for r in reels:
+              if v[r["code"]] is False:
+                  print("  OFF:", r["account"], "|", (r["caption"] or "")[:70].replace("\n", " "))
+          PY
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

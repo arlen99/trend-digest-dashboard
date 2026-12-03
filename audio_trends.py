@@ -8,6 +8,11 @@ TikTok with one key). Each IG reel carries `music_canonical_id` (Instagram's own
 "same song across all audio IDs" key), so consolidation is direct: group by
 canonical_id, falling back to normalized title+artist.
 
+What counts as a use (2026-12): a reel with more than MIN_VIEWS views that
+niche_check.py judges niche-relevant, and each account counts ONCE per track — one
+creator posting the same sound three times is one use, not three. So "uses" and
+"creators" are now the same number; both keys stay for the scripts that read them.
+
 Cost control:
   - username→IG-id cached in output/user_ids.json (IG ids are universal & never
     change — the cache built under HikerAPI carries over). Repeat runs skip lookups.
@@ -17,7 +22,9 @@ Usage:
   set -a && . ./.env && set +a
   python3 audio_trends.py --pilot 20
   python3 audio_trends.py
-Env: TIKHUB_TOKEN required.
+Env: TIKHUB_TOKEN required. ANTHROPIC_API_KEY for the niche check (without it,
+every reel over the view limit counts, and the run says so). AUDIO_MIN_VIEWS
+(default 10000).
 """
 import argparse
 import json
@@ -31,6 +38,8 @@ from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
+import niche_check
+
 ROOT = Path(__file__).parent
 OUT = ROOT / "output"
 OUT.mkdir(exist_ok=True)
@@ -39,6 +48,7 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 "
       "(KHTML, like Gecko) Version/16 Safari/605.1.15")
 BASE = "https://api.tikhub.io"
 CLIPS_PER_ACCOUNT = int(os.environ.get("CLIPS_PER_ACCOUNT", "12"))
+MIN_VIEWS = int(os.environ.get("AUDIO_MIN_VIEWS", "10000"))
 ID_CACHE = OUT / "user_ids.json"
 calls = 0
 
@@ -146,9 +156,8 @@ def main():
     print(f"Niche audio chart (TikHub) — {len(accounts)} accounts, {CLIPS_PER_ACCOUNT} reels each")
     ids = resolve_ids(accounts)
 
-    groups = defaultdict(lambda: {"title": "", "artist": "", "uses": 0, "accts": set(),
-                                  "audio_ids": set(), "canonical": None, "original": False, "samples": []})
-    scanned = 0
+    # ---- 1. every reel with a sound, as one row
+    rows, scanned = [], 0
     for u, pk in ids.items():
         for media in reels_of(pk):
             s = sound_of(media)
@@ -160,40 +169,67 @@ def main():
                 key = canon_key(s["title"], s["artist"])
             else:
                 key = f"orig:{s['audio_id']}"
-            g = groups[key]
-            g["title"] = g["title"] or (s["title"] or "")
-            g["artist"] = g["artist"] or (s["artist"] or "")
-            g["canonical"] = g["canonical"] or s["canonical"]
-            g["original"] = g["original"] or s["original"]
-            g["uses"] += 1; g["accts"].add(u)
-            if s["audio_id"]:
-                g["audio_ids"].add(str(s["audio_id"]))
-            code = media.get("code")
-            if code and len(g["samples"]) < 4:
-                g["samples"].append(f"https://www.instagram.com/reel/{code}/")
+            cap = media.get("caption")
+            rows.append({"key": key, "sound": s, "account": u, "code": media.get("code") or "",
+                         "views": media.get("play_count") or media.get("ig_play_count") or 0,
+                         "caption": (cap.get("text") if isinstance(cap, dict) else "") or ""})
         scanned += 1
         time.sleep(0.15)
 
-    ranked = sorted(groups.values(), key=lambda g: (len(g["accts"]), g["uses"]), reverse=True)
+    # ---- 2. only reels with real reach that are about the niche
+    popular = [r for r in rows if r["views"] > MIN_VIEWS and r["code"]]
+    verdicts = niche_check.judge(popular)
+    unjudged = sum(v is None for v in verdicts.values())
+    counted = [r for r in popular if verdicts.get(r["code"]) is not False]   # unjudged still count; reported below
+
+    # ---- 3. group by track, one use per account (its most-viewed reel)
+    groups = defaultdict(lambda: {"title": "", "artist": "", "best": {}, "audio_ids": set(),
+                                  "canonical": None, "original": False, "seen": 0})
+    for r in rows:
+        groups[r["key"]]["seen"] += 1
+    for r in counted:
+        g, s = groups[r["key"]], r["sound"]
+        g["title"] = g["title"] or (s["title"] or "")
+        g["artist"] = g["artist"] or (s["artist"] or "")
+        g["canonical"] = g["canonical"] or s["canonical"]
+        g["original"] = g["original"] or s["original"]
+        if s["audio_id"]:
+            g["audio_ids"].add(str(s["audio_id"]))
+        if r["views"] > g["best"].get(r["account"], {}).get("views", -1):
+            g["best"][r["account"]] = r
+
+    ranked = sorted((g for g in groups.values() if g["best"]),
+                    key=lambda g: (len(g["best"]), sum(r["views"] for r in g["best"].values())), reverse=True)
     stamp = datetime.now().strftime("%Y-%m-%d")
-    payload = [{"title": g["title"], "artist": g["artist"], "niche_creators": len(g["accts"]),
-                "niche_uses": g["uses"], "canonical_id": g["canonical"], "audio_ids": sorted(g["audio_ids"]),
-                "original": g["original"], "accounts": sorted(g["accts"]), "samples": g["samples"]}
-               for g in ranked]
+    payload = []
+    for g in ranked:
+        reels = sorted(g["best"].values(), key=lambda r: r["views"], reverse=True)
+        payload.append({"title": g["title"], "artist": g["artist"],
+                        "niche_creators": len(reels), "niche_uses": len(reels),
+                        "reels_seen": g["seen"], "canonical_id": g["canonical"], "audio_ids": sorted(g["audio_ids"]),
+                        "original": g["original"], "accounts": sorted(g["best"]),
+                        "samples": [f"https://www.instagram.com/reel/{r['code']}/" for r in reels[:4]],
+                        "reels": [{"account": r["account"], "code": r["code"], "views": r["views"]} for r in reels]})
     (OUT / f"audio_trends_{stamp}.json").write_text(json.dumps(payload, indent=2))
-    multi = sum(1 for g in ranked if len(g["accts"]) >= 2)
+    multi = sum(1 for g in ranked if len(g["best"]) >= 2)
     lines = [f"# Niche audio chart — {stamp} (TikHub)",
-             f"_{scanned} accounts · {len(ranked)} distinct tracks · {multi} used by ≥2 creators · {calls} API calls_\n",
-             "| # | Track | Artist | Niche creators | Niche uses | Audio IDs merged |",
+             f"_{scanned} accounts · {len(rows)} reels with a sound · {len(popular)} over {MIN_VIEWS:,} views · "
+             f"{len(counted)} niche-relevant ({unjudged} unjudged) · {len(ranked)} distinct tracks · "
+             f"{multi} used by ≥2 creators · {calls} API calls_\n",
+             "| # | Track | Artist | Niche creators | Reels seen | Audio IDs merged |",
              "|--|--|--|--|--|--|"]
-    for i, g in enumerate(r for r in ranked if len(r["accts"]) >= 2):
+    for i, g in enumerate(r for r in ranked if len(r["best"]) >= 2):
         lines.append(f"| {i+1} | {g['title'] or '(original)'} | {g['artist'] or '—'} | "
-                     f"{len(g['accts'])} | {g['uses']} | {len(g['audio_ids'])} |")
+                     f"{len(g['best'])} | {g['seen']} | {len(g['audio_ids'])} |")
     (OUT / f"audio_trends_{stamp}.md").write_text("\n".join(lines))
-    print(f"\nWrote output/audio_trends_{stamp}.json/.md")
+    print(f"\nReels with a sound: {len(rows)} | over {MIN_VIEWS:,} views: {len(popular)} | "
+          f"niche-relevant: {len(counted)} ({unjudged} could not be judged and were counted)")
+    print(f"Wrote output/audio_trends_{stamp}.json/.md — {len(ranked)} tracks, {multi} used by ≥2 creators")
     print(f"TOTAL billable TikHub calls: {calls}")
     import cost_tracker
-    cost_tracker.record("audio_trends", tikhub_calls=calls)
+    cost_tracker.record("audio_trends", tikhub_calls=calls, claude_calls=niche_check.usage["calls"],
+                        claude_input_tokens=niche_check.usage["input_tokens"],
+                        claude_output_tokens=niche_check.usage["output_tokens"])
 
 
 if __name__ == "__main__":

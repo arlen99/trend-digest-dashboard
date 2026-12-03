@@ -117,6 +117,12 @@ def main():
     m = re.search(r"_(\d+) accounts", md_header("audio_trends_*.json"))
     audio_accounts = int(m.group(1)) if m else len({a for t in audio for a in (t.get("accounts") or [])})
     audio_multi = sum(1 for t in audio if t.get("niche_creators", 0) >= 2)
+    head = md_header("audio_trends_*.json")
+    num = lambda rx: int(m.group(1).replace(",", "")) if (m := re.search(rx, head)) else None
+    audio_sound = num(r"([\d,]+) reels with a sound")
+    audio_popular = num(r"([\d,]+) over [\d,]+ views")
+    audio_min_views = num(r"over ([\d,]+) views")
+    audio_niche = num(r"([\d,]+) niche-relevant")
 
     tt_sounds = jload(latest("tiktok_trends_*.json"), []) or []
     kw_scanned = len(jload(latest("keyword_posts_*.json"), []) or [])
@@ -211,7 +217,9 @@ def main():
         "igCarryover": ig_carryover, "tiktokCarryover": tt_carryover, "keywordCarryover": kw_carryover,
         "discFresh": disc_fresh_n, "discCarryover": disc_carryover,
         "audioAccounts": audio_accounts, "audioReelsPer": int(os.environ.get("CLIPS_PER_ACCOUNT", 20)),
-        "audioTracks": len(audio), "audioMulti": audio_multi, "audioShown": len(data.get("soundChart", [])),
+        "audioTracks": len(audio), "audioMulti": audio_multi,
+        "audioReelsSound": audio_sound, "audioReelsPopular": audio_popular, "audioReelsNiche": audio_niche,
+        "audioMinViews": audio_min_views or int(os.environ.get("AUDIO_MIN_VIEWS", 10000)), "audioShown": len(data.get("soundChart", [])),
         "ttSounds": len(tt_sounds), "ttXplatform": sum(1 for s in tt_sounds if s.get("also_in_ig_niche")),
         "ttShown": len(data.get("tiktokSounds", [])),
         # pipeline-diagram fields

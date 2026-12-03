@@ -6,6 +6,7 @@ output/*
 !output/user_ids.json
 !output/hook_texts.json
 !output/chart_audd.json
+!output/niche_verdicts.json
 !output/top_posts_*.json
 !output/top_posts_tiktok_*.json
 !output/keyword_posts_*.json
