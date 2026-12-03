@@ -25,16 +25,21 @@ BATCH = 40
 
 SYSTEM = """You sort Instagram reels for a weekly digest about travel and cinematic filmmaking.
 Every reel comes from a creator on that niche's watchlist. For each one you get the account
-name and the caption (often short, sometimes empty).
+name and the caption (often short, sometimes empty). Judge what the reel itself SHOWS.
 
-The niche covers: travel and destinations (places, landscapes, cities, road trips, nature,
-adventure, outdoor and water sports, underwater) and filmmaking (cinematic shots, drone/FPV,
-camera gear, editing and colour grading, behind-the-scenes).
+The niche covers: travel and destinations (places, landscapes, cities, weather and seasons
+somewhere, road trips, nature, adventure, outdoor and water sports, underwater) and
+filmmaking (cinematic shots, drone/FPV, camera gear used to film, editing, colour grading,
+breakdowns, behind-the-scenes, a creator's own films).
 
-Answer niche=false only when the caption clearly shows the reel is about something else:
-a sale, discount code, giveaway or product ad; a fitness, food, fashion, dating or personal-life
-post with no travel or filmmaking angle; news, memes or unrelated topics. If the caption is
-empty, vague or a single phrase, answer niche=true — the account is already a niche creator."""
+A promo line does not change the topic: "Mt Fuji ... comment LUTS for my Black Friday deal"
+is still a travel reel, and "colour grading breakdown ... link in bio" is still filmmaking.
+
+Answer niche=false only when the reel itself is about something else: a product unboxing or
+review of non-filming gear, an ad or giveaway with no travel or filmmaking content, a meme,
+fitness, food, fashion, dating or personal-life post, news, or another unrelated topic.
+If the caption is empty, vague or a single phrase, answer niche=true — the account is
+already a niche creator."""
 
 SCHEMA = {
     "type": "object",
