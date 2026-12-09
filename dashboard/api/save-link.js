@@ -35,6 +35,27 @@ const r2 = require("../lib/r2");
 const PREFIX = "links/";
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16 Safari/605.1.15";
 
+// One address per post: drop tracking tails (?igsh=, ?stkn=, utm_…) and spelling
+// variants, so sharing the same post twice updates one link instead of adding a
+// copy. Keep in step with canonical_url() in links_admin.py.
+function canonicalUrl(raw) {
+  try {
+    const u = new URL(raw);
+    const host = u.hostname.toLowerCase().replace(/^www\./, "");
+    const path = u.pathname.replace(/\/{2,}/g, "/");
+    let m;
+    if (host === "instagram.com") {
+      if ((m = path.match(/^\/reels?\/audio\/(\d+)/))) return `https://www.instagram.com/reels/audio/${m[1]}/`;
+      if ((m = path.match(/^\/(reel|reels|p|tv)\/([A-Za-z0-9_-]+)/))) return `https://www.instagram.com/${m[1] === "reels" ? "reel" : m[1]}/${m[2]}/`;
+    }
+    if (host === "tiktok.com") {
+      if ((m = path.match(/^\/(@[^/]+)\/video\/(\d+)/))) return `https://www.tiktok.com/${m[1]}/video/${m[2]}`;
+      if ((m = path.match(/^\/music\/([^/]+)/))) return `https://www.tiktok.com/music/${m[1]}`;
+    }
+  } catch (e) { /* not a URL: keep as given */ }
+  return raw;
+}
+
 function keyFor(url) {
   return PREFIX + crypto.createHash("md5").update(url).digest("hex") + ".json";
 }
@@ -310,7 +331,7 @@ module.exports = async (req, res) => {
       return;
     }
     const body = typeof req.body === "string" ? JSON.parse(req.body || "{}") : (req.body || {});
-    const url = (body.url || "").trim();
+    const url = canonicalUrl((body.url || "").trim());
     if (!url) { res.status(400).json({ error: "url required" }); return; }
 
     if (req.method === "POST") {
@@ -330,7 +351,9 @@ module.exports = async (req, res) => {
       let metrics = null;
       // videoText (on-screen OCR from enrich_links.py) is passed straight through in
       // `patch` alongside note — writeLink merges rather than replaces.
-      const patch = { note: (body.note || "").trim() };
+      const patch = {};
+      // only when sent: a re-share (or the OCR job) must not erase a note already there
+      if (typeof body.note === "string") patch.note = body.note.trim();
       if (body.videoText !== undefined) patch.videoText = body.videoText;
       // Distinguishes a link typed into a paste box (this dashboard) from one that
       // arrived via the iOS Shortcut share sheet — surfaced as a badge on audio rows
@@ -362,3 +385,5 @@ module.exports = async (req, res) => {
     res.status(500).json({ error: String(e).slice(0, 120) });
   }
 };
+
+module.exports.canonicalUrl = canonicalUrl;
