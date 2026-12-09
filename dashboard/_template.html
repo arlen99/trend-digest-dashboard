@@ -1109,7 +1109,13 @@ document.getElementById('trendgrid').addEventListener('click',e=>{
 });
 // pull immediately when the tab regains focus (so the moment you switch back from another device, it's fresh)
 document.addEventListener('visibilitychange',()=>{if(SECRET&&document.visibilityState==='visible')pullState();});
-function setupSync(){const p=prompt('Sync passphrase (the EDIT_SECRET you set in Vercel) — syncs bookmarks & accounts across your devices:',SECRET);if(p===null)return;SECRET=p.trim();localStorage.setItem('td_secret',SECRET);pullState();}
+// The box opens EMPTY: pre-filling it with the saved passphrase meant a wrong saved
+// value plus a fresh paste were sent together. Invisible characters that notes apps
+// and copy-paste add are dropped; a refusal says how many characters were sent, so
+// a stray character can be spotted without showing the passphrase.
+async function setupSync(){const p=prompt('Sync passphrase (the EDIT_SECRET value in Vercel → Settings → Environment Variables) — syncs bookmarks & accounts across your devices:','');if(p===null)return;
+  SECRET=p.replace(/[\u200B-\u200D\u2060\uFEFF]/g,'').trim();localStorage.setItem('td_secret',SECRET);await pullState();
+  if(SECRET&&($('#syncstat')||{}).textContent==='wrong passphrase')alert(`The server did not accept that passphrase (${SECRET.length} characters sent). Check capital letters, spaces and auto-correct, and compare it with EDIT_SECRET in Vercel.`);}
 function toggleSave(u){
   if(savedData[u]){delete savedData[u];}
   else{const p=posts.find(x=>x.url===u);savedData[u]=p?JSON.parse(JSON.stringify(p)):{url:u};}
