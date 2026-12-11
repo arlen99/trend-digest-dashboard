@@ -8,10 +8,18 @@ via fetch_one_video — the web endpoint strips it), download the MP4, upload to
 a STABLE pathname (videos/<platform>_<shortcode>.mp4 → stable public URL), and point
 the card's `video` field at its public URL.
 
+Instagram streams (2026-12): most Instagram reels are not stored at all. Their
+public embed page (ig_embed.py) gives a direct video link that plays from
+Instagram's own servers; the link lasts ~32-36h and api/refresh-video.js fetches a
+fresh one when it expires. A copy is still downloaded for: TikTok, bookmarked
+(★ saved) posts, saved Inspiration Links, posts with a rotation fix, and posts
+Instagram plays only on its own site ("Watch on Instagram") or not at all. Older
+weeks move over STREAM_BACKFILL posts per run.
+
 Retention (see plan_prune): before uploading, every run deletes any stored video
 that nothing below still uses —
   - a post on one of the last KEEP_WEEKS boards (this week + the 25 before it),
-    unless dismissed more than DISMISS_GRACE_DAYS ago
+    unless dismissed more than DISMISS_GRACE_DAYS ago, or it now streams
   - an example reel on THIS week's Trend Radar / Audio chart cards
   - a bookmarked (★ saved) post or a saved Inspiration Link (kept regardless)
 If the bookmarks or saved links can't be read, NOTHING is deleted.
@@ -31,6 +39,7 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import ig_embed
 import storage
 
 ROOT = Path(__file__).parent
@@ -49,6 +58,8 @@ _ROTATE_FILTER = {90: "transpose=1", 180: "transpose=1,transpose=1", 270: "trans
 
 KEEP_WEEKS = 26          # weekly boards (this one included) that keep their downloads
 DISMISS_GRACE_DAYS = 7
+STREAM_BACKFILL = int(os.environ.get("STREAM_BACKFILL", "100"))   # archived posts moved to streams per run
+BOOKMARK_COPIES = 20      # bookmarked posts downloaded per run, at most
 
 
 def rotate_mp4(mp4_bytes, degrees):
@@ -186,6 +197,25 @@ def removed_set(state):
     return set(state.get("removedVideos") or []) | set(state.get("dismissed") or [])
 
 
+class EmbedCheck:
+    """Instagram embed-page lookups for one run. After 5 failed fetches in a row it
+    stops asking (Instagram blocking or changed) and posts are downloaded as before."""
+
+    def __init__(self):
+        self.calls = self.fails = 0
+
+    def __call__(self, url):
+        code = ig_code(url)
+        if not code or self.fails >= 5:
+            return None
+        if self.calls:
+            time.sleep(1.0)
+        info = ig_embed.fetch(code)
+        self.calls += 1
+        self.fails = self.fails + 1 if info["status"] == "fetch_failed" else 0
+        return info
+
+
 def plan_prune(data, state, links, blobs):
     """Which stored videos to delete (pure — no network). Works on file names,
     not post URLs, so a file shared by two places survives if either needs it."""
@@ -193,16 +223,18 @@ def plan_prune(data, state, links, blobs):
         return []  # malformed/empty board — don't read that as "keep nothing"
     weeks = data.get("weeks") or {}
     boards = [data["posts"]] + [weeks[w].get("posts") or [] for w in sorted(weeks, reverse=True)[:KEEP_WEEKS - 1]]
-    recent = [p.get("url", "") for board in boards for p in board]
-    recent += [u for t in data.get("trends") or [] for u in t.get("examples") or []]
-    recent += [u for s in data.get("soundChart") or [] for u in s.get("samples") or []]
+    vmap = data.get("videos") or {}
+    recent = [(p.get("url", ""), p.get("video")) for board in boards for p in board]
+    recent += [(u, vmap.get(u)) for t in data.get("trends") or [] for u in t.get("examples") or []]
+    recent += [(u, vmap.get(u)) for s in data.get("soundChart") or [] for u in s.get("samples") or []]
 
     dismissed_at = state.get("dismissedAt") or {}
     cutoff_ms = (time.time() - DISMISS_GRACE_DAYS * 86400) * 1000
     expired = set(state.get("removedVideos") or []) | {
         u for u in state.get("dismissed") or [] if dismissed_at.get(u) and dismissed_at[u] < cutoff_ms}
 
-    keep = {video_pathname(u) for u in recent} - {video_pathname(u) for u in expired}
+    # a post that plays from Instagram's own link needs no file (unless saved, below)
+    keep = {video_pathname(u) for u, video in recent if not ig_embed.is_stream(video)} - {video_pathname(u) for u in expired}
     saved = [(url, row or {}) for url, row in (state.get("saved") or {}).items()]
     saved += [(row.get("url", ""), row) for row in links]
     for url, row in saved:
@@ -280,7 +312,10 @@ def main():
     # displayed posts that are single videos (skip carousels/photos)
     vids = [p for p in data["posts"] if p.get("platform") == "tiktok"
             or (p.get("format") == "Reel" and not p.get("carousel"))]
-    ok, fail, kept = 0, 0, 0
+    saved_urls = set(((state or {}).get("saved") or {}).keys())
+    embed = EmbedCheck()
+    streamable = lambda p: p.get("platform", "instagram") == "instagram" and p["url"] not in saved_urls and not p.get("rotate")
+    ok, fail, kept, streamed = 0, 0, 0, 0
     for p in vids:
         plat = p.get("platform", "instagram")
         code = tt_id(p["url"]) if plat == "tiktok" else ig_code(p["url"])
@@ -291,6 +326,14 @@ def main():
             if storage.any_media_key(p.get("video")):
                 p["video"] = ""
             continue
+        if streamable(p):
+            info = embed(p["url"])
+            if info:
+                p["igEmbed"] = info["status"]
+            if info and info["video_url"]:
+                p["video"] = info["video_url"]      # plays from Instagram; any old copy is cleaned up next run
+                streamed += 1
+                continue
         # already self-hosted? keep it — these URLs never expire, so no re-fetch
         if hosted(p.get("video")):
             kept += 1
@@ -326,11 +369,18 @@ def main():
     # any URL already in the post pool? reuse its stored video — no re-fetch
     by_url = {p["url"]: p["video"] for p in data["posts"] if hosted(p.get("video"))}
     ex_ok = ex_kept = ex_fail = 0
+    ex_streamed = 0
     for url in ex_urls:
         if url in removed:
             # user removed this download via the dashboard — honour the choice; strip any stale mapping
             video_map.pop(url, None)
             continue
+        if "instagram.com" in url and url not in saved_urls:
+            info = embed(url)
+            if info and info["video_url"]:
+                video_map[url] = info["video_url"]
+                ex_streamed += 1
+                continue
         if hosted(video_map.get(url)):
             ex_kept += 1; continue
         if url in by_url:
@@ -355,6 +405,56 @@ def main():
         time.sleep(0.2)
 
     data["videos"] = video_map
+
+    # ---- bookmarked (★ saved) posts always keep a copy. The page plays it via
+    # data["videos"][url], which it prefers over the post's own (stream) link.
+    bk_new = bk_have = 0
+    try:
+        stored = {b["key"] for b in video_list()}
+    except Exception:  # noqa: BLE001
+        stored = None
+    for url, row in ((state or {}).get("saved") or {}).items():
+        row = row or {}
+        is_video = "tiktok.com" in url or (row.get("format") == "Reel" and not row.get("carousel"))
+        pathname = video_pathname(url)
+        if stored is None or not is_video or not pathname or url in removed:
+            continue
+        if pathname in stored:
+            video_map[url] = storage.public_url(pathname); bk_have += 1
+            continue
+        if bk_new >= BOOKMARK_COPIES:
+            continue
+        try:
+            plat = "tiktok" if "tiktok.com" in url else "instagram"
+            src = fresh_source({"platform": plat, "url": url})
+            mp4 = download(src) if src else b""
+            if len(mp4) >= 5000:
+                video_map[url] = storage.put(storage.MEDIA, pathname, mp4, "video/mp4"); bk_new += 1
+        except Exception as e:  # noqa: BLE001
+            print(f"  ✗ bookmark copy {plat}: {type(e).__name__}")
+        time.sleep(0.2)
+
+    # ---- older weeks: move stored Instagram reels to streams, a batch per run
+    seen, backfilled = set(), 0
+    weeks = data.get("weeks") or {}
+    for w in sorted(weeks, reverse=True)[:KEEP_WEEKS - 1]:
+        for p in weeks[w].get("posts") or []:
+            url = p.get("url", "")
+            if (len(seen) >= STREAM_BACKFILL or url in seen or url in removed or p.get("format") != "Reel"
+                    or p.get("carousel") or not streamable(p) or ig_embed.is_stream(p.get("video"))
+                    or p.get("igEmbed") in ("watch_on_instagram", "unavailable", "image")):
+                continue
+            seen.add(url)
+            info = embed(url)
+            if not info:
+                continue
+            for wk in weeks.values():                # same post can sit in several weeks
+                for q in wk.get("posts") or []:
+                    if q.get("url") == url:
+                        q["igEmbed"] = info["status"]
+                        if info["video_url"]:
+                            q["video"] = info["video_url"]
+            backfilled += bool(info["video_url"])
 
     # ---- ALSO self-host Inspiration Links (dashboard/api/save-link.js) — that feature
     # never self-hosted anything itself, so every saved link's `video` field
@@ -412,8 +512,11 @@ def main():
         total = -1
         print(f"  video count failed (cosmetic only): {str(e)[:80]}")
     (DASH / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=2))
-    print(f"\nBoard posts: {ok} new, {kept} kept, {fail} failed."
-          f"\nExample reels: {ex_ok} new, {ex_kept} kept, {ex_fail} failed."
+    print(f"\nBoard posts: {ok} new, {kept} kept, {fail} failed, {streamed} streamed from Instagram"
+          f" ({embed.calls} embed checks{', stopped after repeated failures' if embed.fails >= 5 else ''})."
+          f"\nExample reels: {ex_ok} new, {ex_kept} kept, {ex_fail} failed, {ex_streamed} streamed from Instagram."
+          f"\nBookmarks: {bk_new} new copies, {bk_have} already stored."
+          f"\nOlder weeks: {backfilled} of {len(seen)} checked moved to streams."
           f"\nInspiration links: {li_ok} new, {li_kept} kept, {li_fail} failed."
           f"\nCleanup: {'skipped' if pruned is None else f'{pruned} video(s) deleted'} (keeps {KEEP_WEEKS} weeks + saved)."
           f"\nStorage now holds {total if total >= 0 else 'an unknown number of'} videos.")

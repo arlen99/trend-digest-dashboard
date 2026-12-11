@@ -22,9 +22,15 @@
 // (~$0.001/call, TikHub's own rate) and cached a few minutes so repeat page loads for
 // the same post don't multiply calls.
 //
+// Instagram (2026-12): tries the post's public embed page first (../lib/igembed.js) —
+// free, and it is how most board reels now play ("stream" in fetch_videos.py: nothing
+// stored, the link refreshed here). TikHub stays as the backup, and for TikTok.
+//
 //   GET /api/refresh-video?url=<post_url>&platform=ig|tiktok
 //   → { ok: true, video: <fresh_url>, thumbnail: <fresh_url> }
 //   → { ok: false, reason: ... }
+
+const igembed = require("../lib/igembed");
 
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16 Safari/605.1.15";
 const TH = "https://api.tikhub.io";
@@ -75,13 +81,23 @@ async function tikhub(path, token) {
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=120");
   const token = process.env.TIKHUB_TOKEN;
-  if (!token) { res.status(503).json({ ok: false, reason: "backend not configured (set TIKHUB_TOKEN in Vercel)" }); return; }
   const url = (req.query && req.query.url) || "";
   const platform = (req.query && req.query.platform) || "instagram";
   if (!url || !/^https:\/\/(www\.)?(instagram\.com|tiktok\.com)\//.test(url)) {
     res.status(400).json({ ok: false, reason: "bad_url" }); return;
   }
   try {
+    const code = platform !== "tiktok" && (url.match(/\/(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/) || [])[1];
+    if (code) {
+      const e = await igembed.fetchEmbed(code).catch(() => null);
+      if (e && e.videoUrl) {
+        // links last ~32-36h: let Vercel's edge reuse one for an hour
+        res.setHeader("Cache-Control", "public, max-age=600, s-maxage=3600, stale-while-revalidate=600");
+        res.status(200).json({ ok: true, video: e.videoUrl, thumbnail: e.thumbUrl || undefined, source: "embed" });
+        return;
+      }
+    }
+    if (!token) { res.status(503).json({ ok: false, reason: "backend not configured (set TIKHUB_TOKEN in Vercel)" }); return; }
     let fresh = "", thumb = "";
     if (platform === "tiktok") {
       const id = ttId(url);

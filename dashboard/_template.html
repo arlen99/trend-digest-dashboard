@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="same-origin"><!-- Instagram video links refuse requests that carry another site's referrer -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Trend Digest — Travel & Cinematic Swipe File</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -1209,11 +1210,20 @@ async function dismissWithConfirm(p){
   const yes=await appConfirm({title:'Dismissed.',body:`Also REMOVE @${p.account} from your ${plat==='tt'?'TikTok':'Instagram'} watchlist? It won't be scraped on future runs.`,yes:'Remove from watchlist',no:'Just dismiss'});
   if(yes)removeAccount(plat,p.account);
 }
+// Best video source for a post: our stored copy (bookmarks, TikTok, posts Instagram only
+// plays on its own site) wins over a direct Instagram link, which expires after ~32-36h
+// and is refreshed by videoErrorFallback -> /api/refresh-video when it does.
+// Instagram's video servers refuse a video request that names another site's page
+// (seen 2026-12-11: ERR_BLOCKED_BY_RESPONSE.NotSameOrigin with a referrer, plays
+// without one). <video> has no per-element referrer setting, so the page-wide
+// <meta name="referrer" content="same-origin"> in <head> is what makes streams play.
+function isStreamLink(v){return /\/\/[^/]*(cdninstagram\.com|fbcdn\.net)\//.test(v||'');}
+function vidFor(p){const a=(DATA.videos||{})[p.url],b=p.video,own=v=>/\/videos\/(instagram|tiktok)_[\w-]+\.mp4/.test(v||'');return own(a)?a:own(b)?b:(b||a||'');}
 function card(p){
   const car=p.carousel&&p.carousel.length?p.carousel:null;
   const chips=[...p.hookTypes,...p.triggers,...p.visualStyles].map(t=>`<span class="chip" style="color:${col(t)};border-color:${col(t)}55">${t}</span>`).join('');
   const er=p.engRate==null?'':`<div class="m er"><b>${p.engRate}%</b>ER</div>`;
-  return `<article class="card${saved.has(p.url)?' saved':''}" data-url="${p.url}" data-platform="${p.platform||'instagram'}" data-video="${p.video||''}" data-thumb="${p.thumb}"${car?` data-carousel='${JSON.stringify(car)}'`:''}>
+  return `<article class="card${saved.has(p.url)?' saved':''}" data-url="${p.url}" data-platform="${p.platform||'instagram'}" data-video="${vidFor(p)}" data-thumb="${p.thumb}"${car?` data-carousel='${JSON.stringify(car)}'`:''}>
     <div class="media">
       ${p.newFind?`<div class="badge alt">${p.trendScore}% <span>ENG RATE</span></div>`:`<div class="badge">${p.outlier}× <span>OUTLIER</span></div>`}
       <div class="savedot">${ICON.saved}</div>
@@ -1335,7 +1345,7 @@ function play(card){
   const url=card.dataset.url, plat=card.dataset.platform||'instagram', v=card.dataset.video;
   if(v){
     const vid=document.createElement('video');vid.className='vid';vid.controls=true;vid.playsInline=true;
-    vid.preload='metadata';vid.poster=card.dataset.thumb||'';vid.src=v;
+    vid.preload=isStreamLink(v)?'none':'metadata';vid.poster=card.dataset.thumb||'';vid.src=v;
     vid.addEventListener('error',()=>videoErrorFallback(vid,url,()=>{vid.remove();media.classList.remove('playing');embedFor(media,url,plat);}));
     media.appendChild(vid);media.classList.add('playing');vid.play().catch(()=>{});
     return;
@@ -1349,7 +1359,7 @@ function openPost(url){
   const er=p.engRate==null?'':`<div class="m er"><b>${p.engRate}%</b>ER</div>`;
   const ttv=p.platform==='tiktok'?ttId(p.url):'', igc=p.platform!=='tiktok'?igCode(p.url):'';
   const m=(p.carousel&&p.carousel.length)?`<div class="gallery" id="m-gal"></div>`
-    :p.video?`<video id="modal-vid" controls autoplay playsinline poster="${p.thumb}" src="${p.video}"></video>`
+    :vidFor(p)?`<video id="modal-vid" controls autoplay playsinline poster="${p.thumb}" src="${vidFor(p)}"></video>`
     :ttv?`<iframe class="embed-frame" src="https://www.tiktok.com/embed/v2/${ttv}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no"></iframe>`
     :igc?`<iframe class="embed-frame" src="https://www.instagram.com/reel/${igc}/embed/" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no"></iframe>`
     :`<img src="${p.thumb}" alt="@${p.account}">`;
@@ -1434,7 +1444,7 @@ function openMethod(kind){
     ])}<p style="margin-top:14px">That's it — <b>nothing is added to the watchlist automatically</b> at any step. An account only joins once you save one of its posts and confirm the add.</p></div>`
     +(v.igEvaluated?`<div class="msec"><h4>Why posts get excluded</h4><p>Claude reviews <b>${n(v.igEvaluated)}</b> IG candidates each run and keeps only the ones worth studying — <b>${n(v.igExcluded)}</b> got excluded this run (${v.igEvaluated?Math.round(v.igExcluded/v.igEvaluated*100):0}%). Being on the tracked-accounts list only means the <i>account</i> is niche-relevant — individual posts still get excluded for monetization bait ("DM me to learn how"), sponsored/branded/ad content, giveaways, or content that isn't actually travel/cinematic, since even a strong creator occasionally posts something that isn't worth using as a technique reference.${v.igExcludeReasons&&v.igExcludeReasons.length?'<br><br>Most common reasons this run:<br>'+v.igExcludeReasons.map(function(r){return '&bull; '+r[1]+'&times; — '+r[0];}).join('<br>'):''}</p></div>`:'')
     +(v.costTotal!=null?`<div class="msec"><h4>Rough weekly cost</h4><p>~<b>$${Number(v.costTotal).toFixed(2)}</b> this run — <b>$${Number(v.costTikhub||0).toFixed(3)}</b> TikHub (${n(v.costTikhubCalls)} calls × $0.001) + <b>$${Number(v.costClaude||0).toFixed(2)}</b> Claude (${n(v.costClaudeCalls)} vision calls)${v.costAcrcloudCalls?` + ${n(v.costAcrcloudCalls)} ACRCloud fingerprints (free plan, 100/mo cap)`:''}${v.costAuddCalls?` + ${n(v.costAuddCalls)} AudD calls (fallback, free tier)`:''}. This is a <b>rough estimate</b> from call counts and public list pricing, not a billing-accurate figure — check console.anthropic.com and your TikHub dashboard for exact spend.${v.auddAuthDead?' <span style="color:var(--orange)">&#9888; AudD (the fallback fingerprinter) rejected AUDD_TOKEN this run (trial/subscription likely expired) — fell back to its free tier (rate-limited, ~10 requests/day). ACRCloud is unaffected since it\'s the primary path and doesn\'t use AUDD_TOKEN at all.</span>':''}</p></div>`:'')
-    +`<div class="msec"><h4>What relies on Cloudflare R2</h4><p>Every video/audio file and every piece of synced state (saves, dismisses, watchlist edits, Inspiration Links) lives in Cloudflare R2 storage, separate from this board's data. If that plan's limit is ever reached, specifically: <b>native video/audio playback</b> falls back to the platform embed (posts stay visible either way), and <b>saving, dismissing, watchlist changes, and Inspiration Links stop syncing across devices</b> — the dashboard will show "⚠ storage plan limit reached" instead of "● synced" when this happens, rather than silently failing. Browsing, filtering, and this week's curation are unaffected either way — none of that touches storage.</p></div>`
+    +`<div class="msec"><h4>What relies on Cloudflare R2</h4><p>Most Instagram reels play straight from Instagram (the link is refreshed when it expires), so nothing is stored for them. Downloaded videos — TikTok, your bookmarks, Inspiration Links, and posts Instagram only plays on its own site — plus the audio clips and every piece of synced state (saves, dismisses, watchlist edits, Inspiration Links) live in Cloudflare R2 storage, separate from this board's data. If that plan's limit is ever reached, specifically: <b>native video/audio playback</b> falls back to the platform embed (posts stay visible either way), and <b>saving, dismissing, watchlist changes, and Inspiration Links stop syncing across devices</b> — the dashboard will show "⚠ storage plan limit reached" instead of "● synced" when this happens, rather than silently failing. Browsing, filtering, and this week's curation are unaffected either way — none of that touches storage.</p></div>`
     +`<div class="msec"><h4>The stack</h4>${stack}</div>`;
   } else if(kind==='audio'){
     title='How the niche sound chart is built'; sub='What the niche is actually scoring to — measured across thousands of reels, not guessed.';
@@ -1519,7 +1529,7 @@ async function openProfile(plat,h){
   if(SECRET){v=await verifyHandle(plat,h);}
   const platLabel=plat==='tt'?'TikTok':'Instagram';
   const head=v.ok?`<div class="pp-head">
-      ${v.avatar?`<img class="pp-av" src="${v.avatar}" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none'">`:`<div class="pp-av"></div>`}
+      ${v.avatar?`<img class="pp-av" src="${v.avatar}" alt="" onerror="this.style.display='none'">`:`<div class="pp-av"></div>`}
       <div><h3 class="pp-name">${v.displayName||'@'+h}${v.verified?' ✓':''}</h3>
         <p class="pp-handle">@${h} · ${platLabel}</p>
         ${v.followers!=null?`<p class="pp-stats"><b>${Number(v.followers).toLocaleString()}</b> followers</p>`:''}</div></div>
@@ -2003,7 +2013,8 @@ window.addEventListener('resize',function(){
 // Media HTML for a post: native Blob <video>, carousel gallery, or platform embed.
 function swMediaHTML(p,opt){opt=opt||{};
   if(p.carousel&&p.carousel.length)return '<div class="gallery" data-gal="'+encodeURIComponent(JSON.stringify(p.carousel))+'"></div>';
-  if(p.video)return '<video class="rv" controls playsinline '+(opt.autoplay?'autoplay ':'')+(opt.muted?'muted ':'')+'preload="metadata" poster="'+(p.thumb||'')+'" src="'+p.video+'"></video>';
+  const v=vidFor(p);
+  if(v)return '<video class="rv" controls playsinline '+(opt.autoplay?'autoplay ':'')+(opt.muted?'muted ':'')+'preload="'+(isStreamLink(v)?'none':'metadata')+'" poster="'+(p.thumb||'')+'" src="'+v+'"></video>';
   const istt=(p.platform==='tiktok'),tid=istt?ttId(p.url):'',code=igCode(p.url);
   const src=istt&&tid?('https://www.tiktok.com/embed/v2/'+tid):code?('https://www.instagram.com/reel/'+code+'/embed/'):'';
   return src?'<iframe src="'+src+'" allow="autoplay;encrypted-media;fullscreen" allowfullscreen scrolling="no"></iframe>':'<img class="rposter" src="'+(p.thumb||'')+'">';
