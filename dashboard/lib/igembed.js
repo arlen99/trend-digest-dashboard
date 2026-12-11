@@ -3,6 +3,8 @@
 // api/refresh-video.js before falling back to TikHub. Lives outside api/ so Vercel
 // doesn't turn it into a function.
 
+const https = require("https");
+
 const HEADERS = {
   "user-agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36",
   accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
@@ -44,9 +46,29 @@ function parse(text) {
   return out;
 }
 
+// Not fetch(): Node's fetch rewrites sec-fetch-mode to "cors", and Instagram then
+// answers with a generic page instead of the embed (checked 2026-12-11). https.get
+// sends the headers exactly as given.
+function get(url, redirects = 3) {
+  return new Promise((resolve, reject) => {
+    const req = https.get(url, { headers: HEADERS, timeout: 20000 }, (res) => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && redirects > 0) {
+        res.resume();
+        resolve(get(new URL(res.headers.location, url).toString(), redirects - 1));
+        return;
+      }
+      let body = "";
+      res.setEncoding("utf8");
+      res.on("data", (c) => { body += c; });
+      res.on("end", () => resolve(body));
+    });
+    req.on("timeout", () => req.destroy(new Error("timeout")));
+    req.on("error", reject);
+  });
+}
+
 async function fetchEmbed(code) {
-  const r = await fetch(`https://www.instagram.com/reel/${encodeURIComponent(code)}/embed/`, { headers: HEADERS });
-  return parse(await r.text());
+  return parse(await get(`https://www.instagram.com/reel/${encodeURIComponent(code)}/embed/`));
 }
 
 module.exports = { parse, fetchEmbed };
