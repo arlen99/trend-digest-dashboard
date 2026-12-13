@@ -1,4 +1,5 @@
 /* FYP shortlist, hook compilation, and popular audio.
+   Popular and emerging tracks render inside the Audio Trends tab.
    Weekly update: replace the JSON files in fyp/ (shortlist.json, hooks.json,
    audio.json, embeds.json, manifest.json). Playback never uses the local
    videos/ paths in those files — those only exist on the machine that built
@@ -431,8 +432,6 @@
 
     const pop = audioMerged.filter((t) => Number(t.unique_accounts) >= 3);
     const emerging = audioMerged.filter((t) => Number(t.unique_accounts) === 2);
-    const navA = $id('nav-popular');
-    if (navA) navA.textContent = String(pop.length);
     const am = $id('popular-meta');
     if (am) {
       am.textContent = audioDoc
@@ -677,7 +676,7 @@
   if (fypGrid) fypGrid.addEventListener('click', onCardClick);
   if (discGrid) discGrid.addEventListener('click', onCardClick);
   const hookView = $id('v-hooks');
-  const audioView = $id('v-popular');
+  const audioView = $id('sec-fyp-audio');
   if (hookView) hookView.addEventListener('click', onChipClick);
   if (audioView) audioView.addEventListener('click', onChipClick);
 
@@ -701,7 +700,8 @@
   document.querySelectorAll('.navbtn').forEach((b) => {
     b.addEventListener('click', () => {
       const v = b.dataset.view;
-      if (v === 'fyp' || v === 'discarded' || v === 'hooks' || v === 'popular') renderFypViews();
+      if (b.classList.contains('nav-retired')) return;
+      if (v === 'fyp' || v === 'hooks' || v === 'audio') renderFypViews();
     });
   });
 

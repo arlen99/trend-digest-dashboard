@@ -51,6 +51,8 @@ a{color:inherit;text-decoration:none}
 .navbtn:hover{color:var(--ink);background:rgba(255,255,255,.04)}
 .navbtn.on{color:var(--ink);background:rgba(76,199,182,.12);box-shadow:inset 2px 0 0 var(--teal)}
 .navbtn .ic{font-size:13px;opacity:.8}
+.navbtn.nav-retired{display:none !important}
+.view.view-retired{display:none !important}
 
 .filters{display:flex;flex-direction:column;gap:9px}
 .pf-toggle{display:flex;gap:3px;background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:3px;margin-bottom:3px}
@@ -504,14 +506,13 @@ select:hover{border-color:var(--teal)}
     <nav class="nav">
       <button class="navbtn on" data-view="swipe"><span class="ic">▦</span> Swipe File</button>
       <button class="navbtn" data-view="fyp"><span class="ic">▶</span> FYP <span class="ct" id="nav-fyp"></span></button>
-      <button class="navbtn" data-view="trends"><span class="ic">◎</span> Trend Radar</button>
-      <button class="navbtn" data-view="summary"><span class="ic">▤</span> Summary</button>
+      <button class="navbtn nav-retired" data-view="trends"><span class="ic">◎</span> Trend Radar</button>
+      <button class="navbtn nav-retired" data-view="summary"><span class="ic">▤</span> Summary</button>
       <button class="navbtn" data-view="hooks"><span class="ic">✎</span> Hooks <span class="ct" id="nav-hooks"></span></button>
       <button class="navbtn" data-view="audio"><span class="ic">♪</span> Audio Trends</button>
-      <button class="navbtn" data-view="popular"><span class="ic">♫</span> Popular Audio <span class="ct" id="nav-popular"></span></button>
       <button class="navbtn" data-view="accounts"><span class="ic">@</span> Accounts</button>
       <button class="navbtn" data-view="bookmarks"><span class="ic">★</span> Saved</button>
-      <button class="navbtn" data-view="discarded"><span class="ic">✕</span> Discarded <span class="ct" id="nav-discarded"></span></button>
+      <button class="navbtn nav-retired" data-view="discarded"><span class="ic">✕</span> Discarded <span class="ct" id="nav-discarded"></span></button>
     </nav>
     <div class="fld side-week"><select id="f-week"></select></div>
     <div class="filters" id="filters">
@@ -555,7 +556,7 @@ select:hover{border-color:var(--teal)}
       <div class="reelscroll" id="swscroll" style="display:none"></div>
     </section>
     <!-- TREND RADAR -->
-    <section class="view hidden" id="v-trends">
+    <section class="view hidden view-retired" id="v-trends">
       <div class="vhead"><h1>Trend <em>Radar</em></h1>
         <p class="sub">Repeatable <b>templates</b> the niche is copying — recurring sounds and on-screen hooks, with momentum, so you can ride a format instead of guessing.</p>
         <p class="prov" id="prov-trends"></p></div>
@@ -569,7 +570,7 @@ select:hover{border-color:var(--teal)}
       <div class="trendgrid" id="trendgrid"></div>
     </section>
     <!-- SUMMARY -->
-    <section class="view hidden" id="v-summary">
+    <section class="view hidden view-retired" id="v-summary">
       <div class="vhead"><h1>What's <em>Winning</em></h1>
         <p class="sub">Patterns across this week's top performers — the hooks, triggers, grades and formats driving outlier reach.</p></div>
       <div class="sec"><div class="breakdowns" id="breakdowns"></div></div>
@@ -597,8 +598,19 @@ select:hover{border-color:var(--teal)}
     <!-- AUDIO -->
     <section class="view hidden" id="v-audio">
       <div class="vhead"><h1>Audio <em>Trends</em></h1>
-        <p class="sub">What the niche is scoring to — the sounds its creators actually use, the same song consolidated across all its audio IDs, plus what's trending on TikTok.</p>
+        <p class="sub">What the niche is scoring to — the sounds its creators actually use, the same song consolidated across all its audio IDs, plus what's trending on TikTok. Popular and emerging tracks from the FYP scan are part of this page.</p>
         <p class="prov" id="prov-audio"></p></div>
+      <div class="sec" id="sec-fyp-audio">
+        <h2>Popular audio</h2>
+        <p class="lead">Tracks heard on the shortlist and taste reference, accumulated across weeks (cumulative-v1). A track is listed here once it shows up on at least three different accounts. Matches use Instagram's label and an audio fingerprint, so a repost marked "Original audio" still counts. Click an @handle to play the reel.</p>
+        <p class="showing" id="popular-meta"></p>
+        <ul class="digest-list" id="popular-list"></ul>
+        <div class="emerging" id="popular-emerging" hidden>
+          <h2>Emerging</h2>
+          <p class="lead">Two different accounts so far. Below the three-account line, kept separate from the list above. A track moves up on its own once a third account uses it.</p>
+          <ul class="digest-list" id="popular-emerging-list"></ul>
+        </div>
+      </div>
       <div class="sec" id="sec-saved-audio"><h2>Saved</h2>
         <p class="lead">Audio pages you've shared to the digest (or pasted below) — each is kept (★ Saved). Download the real track with Get audio, or Dismiss to hide it (Dismiss is recoverable — it never deletes the link).</p>
         <div class="paste-audio-bar">
@@ -657,22 +669,8 @@ select:hover{border-color:var(--teal)}
       </div>
       <div class="grid" id="fyp-grid"></div>
     </section>
-    <!-- Popular audio (fyp/audio.json) -->
-    <section class="view hidden" id="v-popular">
-      <div class="vhead">
-        <h1>Popular <em>audio</em></h1>
-        <p class="sub">Tracks heard on the shortlist and taste reference. A track is listed here once it shows up on at least three different accounts. Matches use Instagram's label and an audio fingerprint, so a repost marked "Original audio" still counts.</p>
-        <p class="showing" id="popular-meta"></p>
-      </div>
-      <ul class="digest-list" id="popular-list"></ul>
-      <div class="emerging" id="popular-emerging" hidden>
-        <h2>Emerging</h2>
-        <p class="lead">Two different accounts so far. Below the three-account line, kept separate from the list above.</p>
-        <ul class="digest-list" id="popular-emerging-list"></ul>
-      </div>
-    </section>
-    <!-- FYP discards -->
-    <section class="view hidden" id="v-discarded">
+    <!-- FYP discards (tab hidden; Discard on a card still writes this state) -->
+    <section class="view hidden view-retired" id="v-discarded">
       <div class="vhead">
         <h1><em>Discarded</em></h1>
         <p class="sub">Posts you discarded from the FYP. They stay off that list. Restore puts one back. This pile is saved with your other dashboard state.</p>
@@ -766,15 +764,27 @@ $('#genstamp').textContent='Generated '+DATA.generated;
 
 /* ---- nav ---- */
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>{
+  if(b.classList.contains('nav-retired'))return;
+  const v=b.dataset.view;
+  const panel=$('#v-'+v);
+  if(!panel||panel.classList.contains('view-retired'))return;
   document.querySelectorAll('.navbtn').forEach(x=>x.classList.remove('on'));
   b.classList.add('on');
-  const v=b.dataset.view;
   stopAllMedia();document.querySelectorAll('.view').forEach(s=>s.classList.add('hidden'));
-  $('#v-'+v).classList.remove('hidden');
+  panel.classList.remove('hidden');
   $('#filters').style.display = v==='swipe' ? '' : 'none';
   if(v==='bookmarks'){pullLinks().then(renderBookmarks);renderBookmarks();}
   if(v==='audio'){pullLinks().then(renderSavedAudio);renderSavedAudio();}
 }));
+// Page load must land on a tab that is still in the nav. Summary, Trend Radar,
+// and Discarded are hidden; Swipe File is the first visible posts tab.
+(function(){
+  const cur=document.querySelector('.navbtn.on');
+  const curPanel=cur&&document.getElementById('v-'+cur.dataset.view);
+  if(cur&&!cur.classList.contains('nav-retired')&&curPanel&&!curPanel.classList.contains('view-retired'))return;
+  const first=[...document.querySelectorAll('.navbtn')].find(b=>!b.classList.contains('nav-retired'));
+  if(first)first.click();
+})();
 
 /* ---- platform toggle (IG / TikTok) ---- */
 $('#pf-toggle').addEventListener('click',e=>{
@@ -940,6 +950,87 @@ let removedVideos=LS.get('td_removed_videos');
 window.fypDiscardedData={};window.fypWatched={};
 try{const d=JSON.parse(localStorage.getItem('td_fyp_discarded')||'{}');if(d&&typeof d==='object'&&!Array.isArray(d))window.fypDiscardedData=d;}catch(e){}
 try{const w=JSON.parse(localStorage.getItem('td_fyp_watched')||'{}');if(w&&typeof w==='object'&&!Array.isArray(w))window.fypWatched=w;}catch(e){}
+// One-time carryover of Arlen's local FYP Saved / Discarded / Watched marks.
+// Applied once per state document (fypCarryoverApplied). Missing keys are filled
+// in; keys already stored on this browser or on R2 are left untouched. Removing
+// one of these posts records a skip, so a later load cannot put it back.
+const FYP_CARRYOVER_ID='arlen-fyp-2026-12-13';
+const FYP_CARRYOVER_SAVED=[
+  {url:'https://www.instagram.com/reel/Dg2nawHztnI/',creator:'alexoonnn',at:'2026-12-13T14:31:47+08:00',verdict:'maybe',hook:'Moody sunset water macro with a short, understated caption.',foundVia:'training account Reels feed, 2026-12-13'}
+];
+const FYP_CARRYOVER_DISCARDED=[
+  {url:'https://www.instagram.com/reel/DggbQjioS20/',creator:'regicruz',at:'2026-12-13T11:18:05+08:00',verdict:'maybe',hook:'Davao, Philippines market scene with a human, documentary feel; vertical letterboxed clip.',foundVia:'training account Reels feed, 2026-12-13'},
+  {url:'https://www.instagram.com/p/De6RzgTtGZP/',creator:'mohd.zaheeem',at:'2026-12-13T14:35:57+08:00',verdict:'maybe',hook:'"Chasing moments in the Nilgiris" visual-storytelling piece (India); mild camera/grading credit in caption.',foundVia:'training account Explore, 2026-12-13'}
+];
+const FYP_CARRYOVER_WATCHED=[
+  {url:'https://www.instagram.com/reel/Dftx7HxPBZB/',at:'2026-12-13T14:31:34+08:00',seconds:3.1},
+  {url:'https://www.instagram.com/p/De6RzgTtGZP/',at:'2026-12-13T14:35:53+08:00',seconds:3.1},
+  {url:'https://www.instagram.com/p/DgFtNLKMCNE/',at:'2026-12-13T14:36:02+08:00',seconds:3.3},
+  {url:'https://www.instagram.com/reel/Dc1N3spPGrt/',at:'2026-12-13T14:36:08+08:00',seconds:3.2},
+  {url:'https://www.instagram.com/reel/DgqRP2QCMfc/',at:'2026-12-13T14:37:07+08:00',seconds:3.1},
+  {url:'https://www.instagram.com/reel/DZ2KjKjoMbE/',at:'2026-12-13T14:37:13+08:00',seconds:3.1},
+  {url:'https://www.instagram.com/p/DfIqb94BBmw/',at:'2026-12-13T14:38:13+08:00',seconds:3.1},
+  {url:'https://www.instagram.com/reel/DgXYBSGthPf/',at:'2026-12-13T14:44:43+08:00',seconds:3.1}
+];
+const FYP_CARRYOVER_URLS=new Set([].concat(FYP_CARRYOVER_SAVED,FYP_CARRYOVER_DISCARDED,FYP_CARRYOVER_WATCHED).map(e=>e.url));
+window.fypCarryoverApplied={};window.fypCarryoverSkipped={};
+try{const a=JSON.parse(localStorage.getItem('td_fyp_carryover')||'{}');if(a&&typeof a==='object'&&!Array.isArray(a))window.fypCarryoverApplied=a;}catch(e){}
+try{const k=JSON.parse(localStorage.getItem('td_fyp_carryover_skipped')||'{}');if(k&&typeof k==='object'&&!Array.isArray(k))window.fypCarryoverSkipped=k;}catch(e){}
+function fypCarryoverPost(entry,kind){
+  const reel=/\/reel\//.test(entry.url);
+  const snap={
+    account:entry.creator,creator:entry.creator,url:entry.url,hook:entry.hook||'',reason:entry.hook||'',
+    format:reel?'Reel':'Post',views:0,likes:0,comments:0,engRate:null,outlier:0,
+    hookTypes:[],triggers:[],visualStyles:[],audio:'',notes:'',
+    date:(entry.at||'').slice(0,10),week:'2026-12-07',video:'',thumb:'',
+    platform:'instagram',videoText:'',fyp:true,verdict:entry.verdict||'',foundVia:entry.foundVia||''
+  };
+  if(kind==='saved')snap.savedAt=entry.at;
+  if(kind==='discarded')snap.discardedAt=entry.at;
+  return snap;
+}
+function carryoverBucketSkipped(url,bucket){
+  const s=window.fypCarryoverSkipped;
+  return !!(s&&s[url]&&s[url][bucket]);
+}
+function unionFypCarryoverSkipped(remote){
+  const base=(window.fypCarryoverSkipped&&typeof window.fypCarryoverSkipped==='object'&&!Array.isArray(window.fypCarryoverSkipped))?window.fypCarryoverSkipped:{};
+  const out=JSON.parse(JSON.stringify(base));
+  if(remote&&typeof remote==='object'&&!Array.isArray(remote)){
+    Object.keys(remote).forEach(u=>{
+      if(remote[u]&&typeof remote[u]==='object'&&!Array.isArray(remote[u]))out[u]=Object.assign({},out[u],remote[u]);
+    });
+  }
+  window.fypCarryoverSkipped=out;
+}
+function noteFypCarryoverRemoval(url,bucket){
+  if(!url||!bucket||!FYP_CARRYOVER_URLS.has(url))return;
+  if(!window.fypCarryoverSkipped||typeof window.fypCarryoverSkipped!=='object'||Array.isArray(window.fypCarryoverSkipped))window.fypCarryoverSkipped={};
+  window.fypCarryoverSkipped[url]=Object.assign({},window.fypCarryoverSkipped[url],{[bucket]:true});
+}
+window.noteFypCarryoverRemoval=noteFypCarryoverRemoval;
+// Returns true when the migration marker (or any missing post) still needed a write.
+function applyFypCarryover(){
+  if(!window.fypCarryoverApplied||typeof window.fypCarryoverApplied!=='object'||Array.isArray(window.fypCarryoverApplied))window.fypCarryoverApplied={};
+  if(window.fypCarryoverApplied[FYP_CARRYOVER_ID])return false;
+  FYP_CARRYOVER_SAVED.forEach(entry=>{
+    if(savedData[entry.url]||carryoverBucketSkipped(entry.url,'saved'))return;
+    savedData[entry.url]=fypCarryoverPost(entry,'saved');
+  });
+  saved=new Set(Object.keys(savedData));
+  if(!window.fypDiscardedData||typeof window.fypDiscardedData!=='object'||Array.isArray(window.fypDiscardedData))window.fypDiscardedData={};
+  FYP_CARRYOVER_DISCARDED.forEach(entry=>{
+    if(window.fypDiscardedData[entry.url]||carryoverBucketSkipped(entry.url,'discarded'))return;
+    window.fypDiscardedData[entry.url]=fypCarryoverPost(entry,'discarded');
+  });
+  if(!window.fypWatched||typeof window.fypWatched!=='object'||Array.isArray(window.fypWatched))window.fypWatched={};
+  FYP_CARRYOVER_WATCHED.forEach(entry=>{
+    if(window.fypWatched[entry.url]||carryoverBucketSkipped(entry.url,'watched'))return;
+    window.fypWatched[entry.url]={at:entry.at,seconds:entry.seconds};
+  });
+  window.fypCarryoverApplied[FYP_CARRYOVER_ID]=true;
+  return true;
+}
 // accountEdits is declared earlier (before the Accounts panel block) to avoid a TDZ; nothing else to init here
 /* ---- cross-device sync: single-user, passphrase-gated /api/state (Vercel Blob). Falls back to localStorage. ---- */
 let SECRET=localStorage.getItem('td_secret')||'';
@@ -950,10 +1041,10 @@ let SECRET=localStorage.getItem('td_secret')||'';
 // POST can also be mid-flight on reload — either way the read comes back stale, and
 // without this guard it would clobber the change we just made.
 let localTs=+(localStorage.getItem('td_state_ts')||0);
-function saveLocal(){localStorage.setItem('td_saved_v2',JSON.stringify(savedData));LS.set('td_dismissed',dismissed);localStorage.setItem('td_dismissed_at',JSON.stringify(dismissedAt));localStorage.setItem('td_account_edits',JSON.stringify(accountEdits));LS.set('td_saved_trends',savedTrends);LS.set('td_dis_trends',dismissedTrends);LS.set('td_saved_sounds',savedSounds);LS.set('td_dis_sounds',dismissedSounds);LS.set('td_dis_audiolinks',dismissedAudioLinks);LS.set('td_removed_videos',removedVideos);localStorage.setItem('td_fyp_discarded',JSON.stringify(window.fypDiscardedData||{}));localStorage.setItem('td_fyp_watched',JSON.stringify(window.fypWatched||{}));}
+function saveLocal(){localStorage.setItem('td_saved_v2',JSON.stringify(savedData));LS.set('td_dismissed',dismissed);localStorage.setItem('td_dismissed_at',JSON.stringify(dismissedAt));localStorage.setItem('td_account_edits',JSON.stringify(accountEdits));LS.set('td_saved_trends',savedTrends);LS.set('td_dis_trends',dismissedTrends);LS.set('td_saved_sounds',savedSounds);LS.set('td_dis_sounds',dismissedSounds);LS.set('td_dis_audiolinks',dismissedAudioLinks);LS.set('td_removed_videos',removedVideos);localStorage.setItem('td_fyp_discarded',JSON.stringify(window.fypDiscardedData||{}));localStorage.setItem('td_fyp_watched',JSON.stringify(window.fypWatched||{}));localStorage.setItem('td_fyp_carryover',JSON.stringify(window.fypCarryoverApplied||{}));localStorage.setItem('td_fyp_carryover_skipped',JSON.stringify(window.fypCarryoverSkipped||{}));}
 function setSync(st){const el=$('#syncstat');if(el){el.textContent={on:'● synced',saving:'saving…',saved:'✓ saved',off:'sync off',err:'sync error',blocked:'⚠ storage plan limit reached',bad:'wrong passphrase',checking:'verifying…'}[st]||st;el.title=st==='blocked'?"The storage plan's limit has been reached — nothing is being read or saved right now. It'll resume once the plan resets or is upgraded.":'';}}
 let _pushT, _pendingWrite=false;
-function stateBody(){return JSON.stringify({saved:savedData,dismissed:[...dismissed],dismissedAt,accountEdits,savedTrends:[...savedTrends],dismissedTrends:[...dismissedTrends],savedSounds:[...savedSounds],dismissedSounds:[...dismissedSounds],dismissedAudioLinks:[...dismissedAudioLinks],removedVideos:[...removedVideos],fypDiscarded:window.fypDiscardedData||{},fypWatched:window.fypWatched||{},updatedAt:localTs});}
+function stateBody(){return JSON.stringify({saved:savedData,dismissed:[...dismissed],dismissedAt,accountEdits,savedTrends:[...savedTrends],dismissedTrends:[...dismissedTrends],savedSounds:[...savedSounds],dismissedSounds:[...dismissedSounds],dismissedAudioLinks:[...dismissedAudioLinks],removedVideos:[...removedVideos],fypDiscarded:window.fypDiscardedData||{},fypWatched:window.fypWatched||{},fypCarryoverApplied:window.fypCarryoverApplied||{},fypCarryoverSkipped:window.fypCarryoverSkipped||{},updatedAt:localTs});}
 // Debounced backend save WITHOUT re-rendering — used by the Reels scroll mode so a
 // save/dismiss updates just the tapped button in place instead of tearing down and
 // rebuilding the scroll stack (which would reset scroll position & restart the video).
@@ -967,35 +1058,45 @@ function persistState(){if(!SECRET)return;
 // dismiss then immediately refresh), flush it with keepalive so it isn't dropped.
 window.addEventListener('pagehide',()=>{if(SECRET&&_pendingWrite){try{fetch('/api/state',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json','X-Edit-Secret':SECRET},body:stateBody()});}catch(e){}}});
 function pushState(){saveLocal();apply();persistState();}
+function showCarryoverLocal(){
+  if(!applyFypCarryover())return;
+  saveLocal();
+  if(typeof apply==='function')apply();
+  if(typeof renderFypViews==='function')renderFypViews();
+}
 async function pullState(){if(!SECRET){setSync('off');return;}
   try{const r=await fetch('/api/state',{headers:{'X-Edit-Secret':SECRET},cache:'no-store'});
-    if(r.status===401){setSync('bad');return;}if(!r.ok){setSync('err');return;}
+    if(r.status===401){setSync('bad');showCarryoverLocal();return;}if(!r.ok){setSync('err');showCarryoverLocal();return;}
     const s=await r.json();
     // The store itself can be rejecting reads (Advanced Operations quota exhausted)
     // while still answering with 200 {blocked:true} — don't treat that as "state is
     // genuinely empty" and don't let persistState() below race a write against a
     // store that's actively failing; just say so and stop.
-    if(s&&s.blocked){setSync('blocked');return;}
+    if(s&&s.blocked){setSync('blocked');showCarryoverLocal();return;}
     const remoteTs=(s&&typeof s.updatedAt==='number')?s.updatedAt:0;
     if(remoteTs<localTs){
       // This read is OLDER than our last local edit — it's stale (CDN lag) or predates
       // an in-flight write. Adopting it would revert the change we just made (the
       // "dismissed post reappears on refresh" bug). Keep local, and re-assert it so the
       // backend converges. Genuinely newer edits from another device have remoteTs>=localTs.
+      // Carryover only adds keys this state does not already have, then the same
+      // re-assert writes the whole local document.
+      applyFypCarryover();saveLocal();
       setSync('on');persistState();return;
     }
     // One-time safety copy of this browser's own saves before a newer server copy
     // replaces them (the storage move starts from an empty server: whichever
     // device syncs first seeds it, and the others adopt that).
     try{if(localTs&&!localStorage.getItem('td_backup_pre_r2'))localStorage.setItem('td_backup_pre_r2',stateBody());}catch(e){}
-    if(s&&typeof s==='object'){if(s.saved&&typeof s.saved==='object')savedData=s.saved;if(Array.isArray(s.dismissed))dismissed=new Set(s.dismissed);if(s.dismissedAt&&typeof s.dismissedAt==='object')dismissedAt=s.dismissedAt;if(s.accountEdits)accountEdits=s.accountEdits;saved=new Set(Object.keys(savedData));if(Array.isArray(s.savedTrends))savedTrends=new Set(s.savedTrends);if(Array.isArray(s.dismissedTrends))dismissedTrends=new Set(s.dismissedTrends);if(Array.isArray(s.savedSounds))savedSounds=new Set(s.savedSounds);if(Array.isArray(s.dismissedSounds))dismissedSounds=new Set(s.dismissedSounds);if(Array.isArray(s.dismissedAudioLinks))dismissedAudioLinks=new Set(s.dismissedAudioLinks);if(s.fypDiscarded&&typeof s.fypDiscarded==='object'&&!Array.isArray(s.fypDiscarded))window.fypDiscardedData=s.fypDiscarded;if(s.fypWatched&&typeof s.fypWatched==='object'&&!Array.isArray(s.fypWatched))window.fypWatched=s.fypWatched;saveLocal();
+    if(s&&typeof s==='object'){if(s.saved&&typeof s.saved==='object')savedData=s.saved;if(Array.isArray(s.dismissed))dismissed=new Set(s.dismissed);if(s.dismissedAt&&typeof s.dismissedAt==='object')dismissedAt=s.dismissedAt;if(s.accountEdits)accountEdits=s.accountEdits;saved=new Set(Object.keys(savedData));if(Array.isArray(s.savedTrends))savedTrends=new Set(s.savedTrends);if(Array.isArray(s.dismissedTrends))dismissedTrends=new Set(s.dismissedTrends);if(Array.isArray(s.savedSounds))savedSounds=new Set(s.savedSounds);if(Array.isArray(s.dismissedSounds))dismissedSounds=new Set(s.dismissedSounds);if(Array.isArray(s.dismissedAudioLinks))dismissedAudioLinks=new Set(s.dismissedAudioLinks);if(s.fypDiscarded&&typeof s.fypDiscarded==='object'&&!Array.isArray(s.fypDiscarded))window.fypDiscardedData=s.fypDiscarded;if(s.fypWatched&&typeof s.fypWatched==='object'&&!Array.isArray(s.fypWatched))window.fypWatched=s.fypWatched;if(s.fypCarryoverApplied&&typeof s.fypCarryoverApplied==='object'&&!Array.isArray(s.fypCarryoverApplied))window.fypCarryoverApplied=s.fypCarryoverApplied;else window.fypCarryoverApplied={};unionFypCarryoverSkipped(s.fypCarryoverSkipped);var fypCarryoverChanged=applyFypCarryover();saveLocal();
       localTs=remoteTs;localStorage.setItem('td_state_ts',String(remoteTs));  // adopt the backend's clock so our next read compares correctly
       // hydrate removedVideos (not just consume it) so our OWN next write round-trips
       // it instead of silently dropping it — and strip them from DATA.videos so
       // popups fall back to the embed for any removed on another device.
       if(Array.isArray(s.removedVideos)){removedVideos=new Set(s.removedVideos);if(DATA.videos)s.removedVideos.forEach(u=>{delete DATA.videos[u];});}}
     setSync('on');apply();if(typeof renderAccounts==='function')renderAccounts();if(typeof renderTrendRadar==='function')renderTrendRadar();if(typeof renderSoundChart==='function')renderSoundChart();if(typeof renderFypViews==='function')renderFypViews();
-  }catch(e){setSync('err');}}
+    if(fypCarryoverChanged)persistState();
+  }catch(e){setSync('err');showCarryoverLocal();}}
 async function pullLinks(){if(!SECRET)return;
   try{const r=await fetch('/api/save-link',{headers:{'X-Edit-Secret':SECRET},cache:'no-store'});
     if(!r.ok)return;const j=await r.json();
@@ -1199,7 +1300,7 @@ async function setupSync(){const p=prompt('Sync passphrase (the EDIT_SECRET valu
   SECRET=p.replace(/[\u200B-\u200D\u2060\uFEFF]/g,'').trim();localStorage.setItem('td_secret',SECRET);await pullState();
   if(SECRET&&($('#syncstat')||{}).textContent==='wrong passphrase')alert(`The server did not accept that passphrase (${SECRET.length} characters sent). Check capital letters, spaces and auto-correct, and compare it with EDIT_SECRET in Vercel.`);}
 function toggleSave(u){
-  if(savedData[u]){delete savedData[u];}
+  if(savedData[u]){noteFypCarryoverRemoval(u,'saved');delete savedData[u];}
   else{const p=posts.find(x=>x.url===u);savedData[u]=p?JSON.parse(JSON.stringify(p)):{url:u};}
   saved=new Set(Object.keys(savedData));pushState();
   if(typeof renderFypViews==='function')renderFypViews();
@@ -1820,6 +1921,10 @@ $('#grid').addEventListener('click',e=>{
 $('#f-week').addEventListener('change',()=>{renderSoundChart();renderTrendRadar();renderHooks();if(typeof renderFypViews==='function')renderFypViews();});
 $('#f-search').addEventListener('input',apply);
 $('#reset').addEventListener('click',()=>{['#f-week','#f-format','#f-hook','#f-trigger','#f-style'].forEach(s=>$(s).value='');$('#f-show').value='active';$('#f-sort').value='outlier';$('#f-from').value='';$('#f-to').value='';$('#f-search').value='';apply();});
+// No passphrase: this browser is the store, so merge the carryover before the first paint.
+// With a passphrase, pullState merges it onto the R2 document after that read lands
+// and only then writes back — a local copy never replaces what Vercel already has.
+if(!SECRET){applyFypCarryover();saveLocal();}
 apply();
 pullState();  // hydrate bookmarks/dismissals from the backend (cross-device); no-op if no passphrase set
 
@@ -2230,7 +2335,7 @@ function renderSwipeScroll(rows){
     if(e.target.closest('[data-get-audio]')||e.target.closest('a'))return;
     const act=e.target.closest('[data-swact]');
     if(act){e.stopPropagation();
-      if(act.dataset.swact==='save'){if(savedData[p.url])delete savedData[p.url];else savedData[p.url]=JSON.parse(JSON.stringify(p));saved=new Set(Object.keys(savedData));act.classList.toggle('on',saved.has(p.url));saveLocal();persistState();}
+      if(act.dataset.swact==='save'){if(savedData[p.url]){noteFypCarryoverRemoval(p.url,'saved');delete savedData[p.url];}else savedData[p.url]=JSON.parse(JSON.stringify(p));saved=new Set(Object.keys(savedData));act.classList.toggle('on',saved.has(p.url));saveLocal();persistState();}
       else{dismissWithConfirm(p);act.classList.toggle('on',dismissed.has(p.url));}
       return;}
     const frame=e.target.closest('.reelframe');
@@ -2328,26 +2433,27 @@ window.fypCommit=function(){
   if(bk&&!bk.classList.contains('hidden'))renderBookmarks();
 };
 window.fypSave=function(url,snapshot){
-  if(saved.has(url))delete savedData[url];
+  if(saved.has(url)){noteFypCarryoverRemoval(url,'saved');delete savedData[url];}
   else{
     var live=posts.find(function(x){return x.url===url;});
     savedData[url]=live?JSON.parse(JSON.stringify(live)):snapshot;
   }
   saved=new Set(Object.keys(savedData));
-  if(saved.has(url)&&window.fypDiscardedData)delete window.fypDiscardedData[url];
+  if(saved.has(url)&&window.fypDiscardedData&&window.fypDiscardedData[url]){noteFypCarryoverRemoval(url,'discarded');delete window.fypDiscardedData[url];}
   fypCommit();
 };
 window.fypUnsave=function(url){
   if(!savedData[url])return;
+  noteFypCarryoverRemoval(url,'saved');
   delete savedData[url];
   saved=new Set(Object.keys(savedData));
 };
 window.fypDiscardToggle=function(url,snapshot){
   if(!window.fypDiscardedData||typeof window.fypDiscardedData!=='object')window.fypDiscardedData={};
-  if(window.fypDiscardedData[url])delete window.fypDiscardedData[url];
+  if(window.fypDiscardedData[url]){noteFypCarryoverRemoval(url,'discarded');delete window.fypDiscardedData[url];}
   else{
     window.fypDiscardedData[url]=snapshot;
-    if(saved.has(url)){delete savedData[url];saved=new Set(Object.keys(savedData));}
+    if(saved.has(url)){noteFypCarryoverRemoval(url,'saved');delete savedData[url];saved=new Set(Object.keys(savedData));}
   }
   fypCommit();
 };
