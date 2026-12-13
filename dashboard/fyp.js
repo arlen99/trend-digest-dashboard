@@ -53,6 +53,137 @@
     return m ? m[0] : '';
   }
 
+  // "" is the Week · all option. A chosen week is an ISO Monday such as 2026-12-07.
+  function selectedWeek() {
+    const sel = document.getElementById('f-week');
+    return sel && sel.value ? sel.value : '';
+  }
+
+  function itemWeek(item) {
+    return (item && (item.week || item.boardWeek)) || '2026-12-07';
+  }
+
+  function postKey(p) {
+    const url = String((p && p.url) || '');
+    const ig = (typeof igCode === 'function' && igCode(url)) || (url.match(/\/(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/) || [])[1];
+    if (ig) return 'ig:' + ig;
+    const tt = (typeof ttId === 'function' && ttId(url)) || (url.match(/\/video\/(\d+)/) || [])[1];
+    if (tt) return 'tt:' + tt;
+    return url;
+  }
+
+  function weekMap(doc) {
+    if (doc && doc.weeks && typeof doc.weeks === 'object' && !Array.isArray(doc.weeks)) return doc.weeks;
+    if (!doc) return {};
+    const week = doc.weekOf || '2026-12-07';
+    return { [week]: doc };
+  }
+
+  function includedWeeks(doc) {
+    const cap = selectedWeek();
+    return Object.keys(weekMap(doc)).filter((w) => !cap || w <= cap).sort();
+  }
+
+  function hookNorm(g) {
+    const raw = (g && (g.normalized || g.hook)) || '';
+    return String(raw).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  function audioKey(t) {
+    if (t && t.track_key) return String(t.track_key);
+    return (String((t && t.title) || '') + '|' + String((t && t.artist) || '')).toLowerCase();
+  }
+
+  // Merge every week up to the one selected (or all of them). Same hook / same
+  // track stays one card. Posts dedupe by shortcode. Counts are recomputed, so a
+  // card moves between single-account and common, or Emerging and Popular, on its own.
+  function mergeHooks(doc) {
+    const buckets = weekMap(doc);
+    const byNorm = new Map();
+    includedWeeks(doc).forEach((week) => {
+      ((buckets[week] && buckets[week].consolidated) || []).forEach((g) => {
+        const norm = hookNorm(g);
+        if (!norm) return;
+        let card = byNorm.get(norm);
+        if (!card) {
+          card = { hook: g.hook, normalized: norm, posts: [], seen: new Set() };
+          byNorm.set(norm, card);
+        }
+        (g.posts || []).forEach((p) => {
+          const key = postKey(p);
+          if (!key || card.seen.has(key)) return;
+          card.seen.add(key);
+          card.posts.push(Object.assign({}, p, { week: (p && p.week) || week }));
+        });
+      });
+    });
+    return Array.from(byNorm.values()).map((card) => {
+      const creators = new Set(card.posts.map((p) => String(p.creator || '').toLowerCase()).filter(Boolean));
+      return { hook: card.hook, normalized: card.normalized, posts: card.posts, count: card.posts.length, unique_accounts: creators.size };
+    }).sort((a, b) => b.unique_accounts - a.unique_accounts || b.count - a.count || String(a.hook).localeCompare(String(b.hook)));
+  }
+
+  function tracksOf(bucket) {
+    if (!bucket) return [];
+    if (Array.isArray(bucket.tracks) && bucket.tracks.length) return bucket.tracks;
+    return (bucket.popular || []).concat(bucket.near_threshold || []);
+  }
+
+  function mergeAudio(doc) {
+    const buckets = weekMap(doc);
+    const byKey = new Map();
+    includedWeeks(doc).forEach((week) => {
+      tracksOf(buckets[week]).forEach((t) => {
+        const key = audioKey(t);
+        if (!key || key === '|') return;
+        let card = byKey.get(key);
+        if (!card) {
+          card = {
+            title: t.title, artist: t.artist || '', audio_id: t.audio_id || null, track_key: t.track_key || key,
+            labels_seen: [], matched_by: [], posts: [], seen: new Set(), labelSeen: new Set(), matchSeen: new Set()
+          };
+          byKey.set(key, card);
+        }
+        (t.labels_seen || []).forEach((l) => { if (l && !card.labelSeen.has(l)) { card.labelSeen.add(l); card.labels_seen.push(l); } });
+        (t.matched_by || []).forEach((l) => { if (l && !card.matchSeen.has(l)) { card.matchSeen.add(l); card.matched_by.push(l); } });
+        (t.posts || []).forEach((p) => {
+          const pk = postKey(p);
+          if (!pk || card.seen.has(pk)) return;
+          card.seen.add(pk);
+          card.posts.push(Object.assign({}, p, { week: (p && p.week) || week }));
+        });
+      });
+    });
+    return Array.from(byKey.values()).map((card) => {
+      const creators = new Set(card.posts.map((p) => String(p.creator || '').toLowerCase()).filter(Boolean));
+      return {
+        title: card.title, artist: card.artist, audio_id: card.audio_id, track_key: card.track_key,
+        labels_seen: card.labels_seen, matched_by: card.matched_by, posts: card.posts,
+        post_count: card.posts.length, unique_accounts: creators.size
+      };
+    }).sort((a, b) => b.unique_accounts - a.unique_accounts || b.post_count - a.post_count || String(a.title).localeCompare(String(b.title)));
+  }
+
+  // @handle, or @handle (2) when that account has another reel on the same card.
+  function handleLabel(creator, totals, seen) {
+    const h = creator || '?';
+    seen[h] = (seen[h] || 0) + 1;
+    return '@' + h + (totals[h] > 1 ? ' (' + seen[h] + ')' : '');
+  }
+
+  function postChips(posts, extraFn) {
+    const totals = {};
+    (posts || []).forEach((p) => { const h = (p && p.creator) || '?'; totals[h] = (totals[h] || 0) + 1; });
+    const seen = {};
+    return (posts || []).map((p) => {
+      const url = safePost(p && p.url);
+      if (!url) return '';
+      const label = handleLabel(p.creator, totals, seen);
+      const extra = extraFn ? extraFn(p) : '';
+      return '<li><button class="post-chip" type="button" data-popup-url="' + esc(url) + '" data-popup-creator="' + esc(p.creator || '') + '">' + esc(label) + extra + '</button></li>';
+    }).join('');
+  }
+
   // Newest day first. Within a day, later entries in the file come first,
   // so a post appended to shortlist.json lands at the top of that day.
   // An entry with no date inherits the date of the entries before it.
@@ -89,7 +220,7 @@
       audioDetected: !!item.audioDetected,
       notes: item.notes || '',
       date: itemDay(item),
-      week: item.boardWeek || '',
+      week: item.week || item.boardWeek || '2026-12-07',
       video: '',
       thumb: item.thumb || '',
       platform: platformOf(item),
@@ -190,15 +321,17 @@
     const savedBit = (u) => (window.fypSavedHas && window.fypSavedHas(u) ? 's' : '');
     const discBit = (u) => (window.fypDiscardedData[u] ? 'd' : '');
     const watchBit = (u) => (window.fypWatched[u] ? 'w' : '');
-    const ids = shortlist.map((it) => (it.url || '') + savedBit(it.url) + discBit(it.url) + watchBit(it.url));
+    const ids = shortlist.map((it) => (it.url || '') + itemWeek(it) + savedBit(it.url) + discBit(it.url) + watchBit(it.url));
     const disc = Object.keys(window.fypDiscardedData).sort().map((u) => u + watchBit(u) + savedBit(u));
-    return ids.join(',') + '|' + disc.join(',');
+    return selectedWeek() + '|' + ids.join(',') + '|' + disc.join(',');
   }
 
   function visibleShortlist() {
+    const week = selectedWeek();
     return newestFirst(shortlist).filter((it) => {
       const url = it.url;
       if (!safePost(url)) return false;
+      if (week && itemWeek(it) !== week) return false;
       if (window.fypDiscardedData[url]) return false;
       if (window.fypSavedHas && window.fypSavedHas(url)) return false;
       return true;
@@ -206,8 +339,9 @@
   }
 
   function visibleDiscarded() {
+    const week = selectedWeek();
     const rows = Object.keys(window.fypDiscardedData).map((url) => lookup(url) || window.fypDiscardedData[url]);
-    return newestFirst(rows.filter(Boolean));
+    return newestFirst(rows.filter((it) => it && (!week || itemWeek(it) === week)));
   }
 
   function renderLists() {
@@ -243,24 +377,17 @@
     const stats = common
       ? '<b>' + Number(g.unique_accounts) + ' accounts</b> · ' + Number(g.count) + ' posts'
       : (Number(g.count) > 1 ? Number(g.count) + ' posts · same account' : '1 account');
-    const chips = (g.posts || []).map((p) => {
-      const url = safePost(p.url);
-      if (!url) return '';
-      const raw = common && p.raw_text && p.raw_text !== g.hook
-        ? ' <span class="raw">“' + esc(p.raw_text) + '”</span>' : '';
-      return '<li><button class="post-chip" type="button" data-popup-url="' + esc(url) + '" data-popup-creator="' + esc(p.creator || '') + '">▶ @' + esc(p.creator || '?') + raw + '</button></li>';
-    }).join('');
+    const chips = postChips(g.posts, (p) => (
+      common && p.raw_text && p.raw_text !== g.hook
+        ? ' <span class="raw">“' + esc(p.raw_text) + '”</span>' : ''
+    ));
     return '<li class="digest-item' + (common ? ' common' : '') + '"><div class="digest-quote">“' + esc(g.hook) + '”</div>' +
       '<div class="digest-stats">' + stats + (label ? ' · ' + esc(label) : '') + '</div>' +
       '<ul class="digest-posts">' + chips + '</ul></li>';
   }
 
   function audioItem(t) {
-    const chips = (t.posts || []).map((p) => {
-      const url = safePost(p.url);
-      if (!url) return '';
-      return '<li><button class="post-chip" type="button" data-popup-url="' + esc(url) + '" data-popup-creator="' + esc(p.creator || '') + '">▶ @' + esc(p.creator || '?') + '</button></li>';
-    }).join('');
+    const chips = postChips(t.posts);
     const labels = (t.labels_seen || []).filter(Boolean);
     return '<li class="digest-item"><div class="digest-title">' + esc(t.title || 'Untitled') + '</div>' +
       (t.artist ? '<div class="digest-artist">' + esc(t.artist) + '</div>' : '') +
@@ -272,26 +399,23 @@
   }
 
   function renderInsights() {
-    const hookFP = hooksDoc ? String(hooksDoc.updated || '') + ':' + ((hooksDoc.consolidated || []).length) : '0';
-    const audioFP = audioDoc ? String(audioDoc.updated || '') + ':' + ((audioDoc.popular || []).length) : '0';
-    const fp = hookFP + '|' + audioFP;
-    if (fp === insightsFP) {
-      const navH = $id('nav-hookcomp');
-      const navA = $id('nav-popular');
-      if (navH && hooksDoc) navH.textContent = String((hooksDoc.consolidated || []).length);
-      if (navA && audioDoc) navA.textContent = String((audioDoc.popular || []).filter((t) => Number(t.unique_accounts) >= 3).length);
-      return;
-    }
+    const week = selectedWeek();
+    const hooksMerged = mergeHooks(hooksDoc);
+    const audioMerged = mergeAudio(audioDoc);
+    const fp = week + '|' + hooksMerged.map((g) => g.normalized + ':' + g.posts.map(postKey).join('.')).join(';')
+      + '|' + audioMerged.map((t) => t.track_key + ':' + t.posts.map(postKey).join('.')).join(';');
+    if (fp === insightsFP) return;
     insightsFP = fp;
-    const all = (hooksDoc && hooksDoc.consolidated) || [];
+    const all = hooksMerged;
     const common = all.filter((g) => Number(g.unique_accounts) >= 2);
     const single = all.filter((g) => !(Number(g.unique_accounts) >= 2));
-    const navH = $id('nav-hookcomp');
+    const navH = $id('nav-hooks');
     if (navH) navH.textContent = String(all.length);
     const meta = $id('hookcomp-meta');
+    const weekName = week && typeof weekLabel === 'function' ? weekLabel(week) : 'all weeks';
     if (meta) {
       meta.textContent = hooksDoc
-        ? (Number(hooksDoc.scanned_videos) || 0) + ' videos scanned · ' + (Number(hooksDoc.hooks_found) || all.length) + ' hooks detected'
+        ? weekName + ' · ' + all.length + ' hooks · common needs 2+ accounts'
         : 'hooks.json is missing.';
     }
     const cn = $id('hookcomp-common-n');
@@ -305,14 +429,14 @@
     if (sl) sl.innerHTML = single.length ? single.map((g) => hookItem(g, false)).join('')
       : '<li class="digest-empty">No single-account hooks in this scan.</li>';
 
-    const pop = ((audioDoc && audioDoc.popular) || []).filter((t) => Number(t.unique_accounts) >= 3);
-    const emerging = ((audioDoc && audioDoc.near_threshold) || []).filter((t) => Number(t.unique_accounts) === 2);
+    const pop = audioMerged.filter((t) => Number(t.unique_accounts) >= 3);
+    const emerging = audioMerged.filter((t) => Number(t.unique_accounts) === 2);
     const navA = $id('nav-popular');
     if (navA) navA.textContent = String(pop.length);
     const am = $id('popular-meta');
     if (am) {
       am.textContent = audioDoc
-        ? (Number(audioDoc.scanned_posts) || 0) + ' posts scanned · ' + (Number(audioDoc.identified_audio_count) || 0) + ' distinct sounds'
+        ? weekName + ' · ' + pop.length + ' popular · ' + emerging.length + ' emerging'
         : 'audio.json is missing.';
     }
     const al = $id('popular-list');
@@ -552,7 +676,7 @@
   const discGrid = $id('fyp-discarded-grid');
   if (fypGrid) fypGrid.addEventListener('click', onCardClick);
   if (discGrid) discGrid.addEventListener('click', onCardClick);
-  const hookView = $id('v-hookcomp');
+  const hookView = $id('v-hooks');
   const audioView = $id('v-popular');
   if (hookView) hookView.addEventListener('click', onChipClick);
   if (audioView) audioView.addEventListener('click', onChipClick);
@@ -577,7 +701,7 @@
   document.querySelectorAll('.navbtn').forEach((b) => {
     b.addEventListener('click', () => {
       const v = b.dataset.view;
-      if (v === 'fyp' || v === 'discarded' || v === 'hookcomp' || v === 'popular') renderFypViews();
+      if (v === 'fyp' || v === 'discarded' || v === 'hooks' || v === 'popular') renderFypViews();
     });
   });
 
@@ -610,6 +734,44 @@
     indexItems(ref.inspiration);
     hooksDoc = hooks;
     audioDoc = audio;
+    // Examples that are not already in the shortlist still open with a creator,
+    // the hook line, or the audio label.
+    (function indexScanPosts(doc, kind) {
+      const buckets = weekMap(doc);
+      Object.keys(buckets).forEach((week) => {
+        const rows = kind === 'audio' ? tracksOf(buckets[week]) : ((buckets[week] && buckets[week].consolidated) || []);
+        rows.forEach((row) => {
+          (row.posts || []).forEach((p) => {
+            if (!p || byUrl[p.url]) return;
+            byUrl[p.url] = {
+              url: p.url,
+              creator: p.creator || '',
+              week: p.week || week,
+              reason: kind === 'hooks' ? (row.hook || '') : '',
+              videoText: p.raw_text || '',
+              audio: p.ig_label || (kind === 'audio' ? ((row.artist ? row.artist + ' — ' : '') + (row.title || '')) : '')
+            };
+          });
+        });
+      });
+    })(hooks, 'hooks');
+    (function indexScanPosts(doc, kind) {
+      const buckets = weekMap(doc);
+      Object.keys(buckets).forEach((week) => {
+        const rows = kind === 'audio' ? tracksOf(buckets[week]) : [];
+        rows.forEach((row) => {
+          (row.posts || []).forEach((p) => {
+            if (!p || byUrl[p.url]) return;
+            byUrl[p.url] = {
+              url: p.url,
+              creator: p.creator || '',
+              week: p.week || week,
+              audio: p.ig_label || ((row.artist ? row.artist + ' — ' : '') + (row.title || ''))
+            };
+          });
+        });
+      });
+    })(audio, 'audio');
     const posts = embeds && embeds.posts;
     if (posts && typeof posts === 'object') {
       Object.keys(posts).forEach((code) => {
@@ -625,8 +787,8 @@
       });
     }
     const sub = $id('fyp-sub');
-    if (sub && root.week) {
-      sub.textContent = 'Newest posts from the @cinetravel.digest training account for the week of ' + root.week + '. Save keeps a personal bookmark. Discard moves a post off this list. A video played for 3 seconds is marked Watched.';
+    if (sub) {
+      sub.textContent = 'Newest posts from the @cinetravel.digest training account. This batch is the Dec 7–13 week. Save keeps a personal bookmark. Discard moves a post off this list. A video played for 3 seconds is marked Watched.';
     }
     ready = true;
     renderFypViews();
@@ -641,4 +803,7 @@
   window.fypBadgeHtml = fypBadgeHtml;
   window.fypTrackUrl = fypTrackUrl;
   window.fypToSnapshot = toSnapshot;
+  window.fypPostByUrl = lookup;
+  window.fypMergeHooks = mergeHooks;
+  window.fypMergeAudio = mergeAudio;
 })();

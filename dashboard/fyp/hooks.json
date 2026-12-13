@@ -27,7 +27,8 @@
      "span_sec": 4.5,
      "sources": [
       "shortlist"
-     ]
+     ],
+     "week": "2026-12-07"
     },
     {
      "url": "https://www.instagram.com/p/DfIqb94BBmw/",
@@ -38,7 +39,8 @@
      "span_sec": 4.5,
      "sources": [
       "shortlist"
-     ]
+     ],
+     "week": "2026-12-07"
     },
     {
      "url": "https://www.instagram.com/reel/DfXBvbZTxL3/",
@@ -49,7 +51,8 @@
      "span_sec": 5.25,
      "sources": [
       "shortlist"
-     ]
+     ],
+     "week": "2026-12-07"
     }
    ]
   },
@@ -69,7 +72,8 @@
      "sources": [
       "reference:inspiration",
       "reference"
-     ]
+     ],
+     "week": "2026-12-07"
     },
     {
      "url": "https://www.instagram.com/reel/DgJ1R18hoSX/",
@@ -81,7 +85,8 @@
      "sources": [
       "reference:inspiration",
       "reference"
-     ]
+     ],
+     "week": "2026-12-07"
     }
    ]
   },
@@ -100,7 +105,8 @@
      "span_sec": 2.75,
      "sources": [
       "shortlist"
-     ]
+     ],
+     "week": "2026-12-07"
     }
    ]
   },
@@ -120,7 +126,8 @@
      "sources": [
       "reference:inspiration",
       "reference"
-     ]
+     ],
+     "week": "2026-12-07"
     }
    ]
   },
@@ -140,7 +147,8 @@
      "sources": [
       "reference:saved",
       "reference"
-     ]
+     ],
+     "week": "2026-12-07"
     }
    ]
   },
@@ -160,7 +168,8 @@
      "sources": [
       "reference:inspiration",
       "reference"
-     ]
+     ],
+     "week": "2026-12-07"
     }
    ]
   },
@@ -179,7 +188,8 @@
      "span_sec": 3.0,
      "sources": [
       "shortlist"
-     ]
+     ],
+     "week": "2026-12-07"
     }
    ]
   },
@@ -199,7 +209,8 @@
      "sources": [
       "reference:saved",
       "reference"
-     ]
+     ],
+     "week": "2026-12-07"
     }
    ]
   },
@@ -219,7 +230,8 @@
      "sources": [
       "reference:inspiration",
       "reference"
-     ]
+     ],
+     "week": "2026-12-07"
     }
    ]
   },
@@ -238,7 +250,8 @@
      "span_sec": 3.75,
      "sources": [
       "shortlist"
-     ]
+     ],
+     "week": "2026-12-07"
     }
    ]
   },
@@ -258,7 +271,8 @@
      "sources": [
       "reference:saved",
       "reference"
-     ]
+     ],
+     "week": "2026-12-07"
     }
    ]
   },
@@ -277,7 +291,8 @@
      "span_sec": 2.5,
      "sources": [
       "shortlist"
-     ]
+     ],
+     "week": "2026-12-07"
     }
    ]
   },
@@ -296,7 +311,8 @@
      "span_sec": 3.5,
      "sources": [
       "shortlist"
-     ]
+     ],
+     "week": "2026-12-07"
     }
    ]
   },
@@ -315,7 +331,8 @@
      "span_sec": 2.5,
      "sources": [
       "shortlist"
-     ]
+     ],
+     "week": "2026-12-07"
     }
    ]
   },
@@ -334,7 +351,8 @@
      "span_sec": 2.5,
      "sources": [
       "shortlist"
-     ]
+     ],
+     "week": "2026-12-07"
     }
    ]
   },
@@ -354,7 +372,8 @@
      "sources": [
       "reference:inspiration",
       "reference"
-     ]
+     ],
+     "week": "2026-12-07"
     }
    ]
   },
@@ -374,9 +393,421 @@
      "sources": [
       "reference:saved",
       "reference"
+     ],
+     "week": "2026-12-07"
+    }
+   ]
+  }
+ ],
+ "weekOf": "2026-12-07",
+ "format": {
+  "name": "cumulative-v1",
+  "weekOf": "ISO Monday opening the digest week (the same key as the dashboard week selector, e.g. 2026-12-07 for Dec 7–13).",
+  "weeks": "Object keyed by weekOf. Keep every previous week. Each weekly run writes only weeks[thisWeek] (or replaces that one key). The dashboard merges all keys; it does not render a week in isolation as a fresh list.",
+  "post": "Every example post needs url, creator, and week (the weekOf it was found). Dedupe key is the Instagram shortcode (reel/p/tv) or TikTok video id, else the full url. A repeated shortcode is kept once, on the earliest week.",
+  "hooks": "Group key is consolidated[].normalized (lowercase hook with punctuation collapsed). If normalized is missing the dashboard derives it from hook. After the merge, unique_accounts is the number of distinct creators and count is the number of posts. unique_accounts >= 2 renders under Common hooks; the rest render under Single-account hooks.",
+  "audio": "Group key is track_key. If track_key is missing the dashboard uses lowercase title + '|' + artist. Write each week's tracks in weeks[week].tracks (popular and near-threshold together). After the merge, unique_accounts >= 3 renders as Popular and unique_accounts == 2 renders as Emerging. A track moves between those sections on its own as accounts are added."
+ },
+ "weeks": {
+  "2026-12-07": {
+   "updated": "2026-12-13T15:47:07+08:00",
+   "engine": "RapidOCR (onnxruntime, PP-OCR) on frames at 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0, 3.25, 3.5, 3.75, 4.0, 4.25, 4.5, 4.75, 5.0, 5.25, 5.5 s",
+   "rules": "Kept: text on screen for >=2.5s of the first ~3.8s (constant), or a phrase revealed word by word in the same block that then stays on screen. Dropped: text replaced within ~3s (captions/subtitles), tiny watermarks, @handles, timestamps, single characters. Hooks clustered at similarity >= 0.78.",
+   "scanned_posts": 45,
+   "scanned_videos": 44,
+   "posts_without_video": [
+    "DY_EE6-MkeS"
+   ],
+   "posts_with_hooks": 19,
+   "hooks_found": 22,
+   "consolidated": [
+    {
+     "hook": "The next station is Vietnam",
+     "normalized": "the next station is vietnam",
+     "count": 3,
+     "unique_accounts": 3,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DcI3FGWtBhk/",
+       "creator": "amdshutter",
+       "code": "DcI3FGWtBhk",
+       "raw_text": "The next station is Vietnam",
+       "match_type": "word_by_word",
+       "span_sec": 4.5,
+       "sources": [
+        "shortlist"
+       ],
+       "week": "2026-12-07"
+      },
+      {
+       "url": "https://www.instagram.com/p/DfIqb94BBmw/",
+       "creator": "michellelucianoo",
+       "code": "DfIqb94BBmw",
+       "raw_text": "the next station VIETNAM",
+       "match_type": "word_by_word",
+       "span_sec": 4.5,
+       "sources": [
+        "shortlist"
+       ],
+       "week": "2026-12-07"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DfXBvbZTxL3/",
+       "creator": "kierancarew",
+       "code": "DfXBvbZTxL3",
+       "raw_text": "Next Station IS Vietnam",
+       "match_type": "word_by_word",
+       "span_sec": 5.25,
+       "sources": [
+        "shortlist"
+       ],
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "hook": "\"what's your plan for 2027?\"",
+     "normalized": "what s your plan for 2027",
+     "count": 2,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DgG5OKWNRQA/",
+       "creator": "natalymotta",
+       "code": "DgG5OKWNRQA",
+       "raw_text": "\"what's your plan for 2027?\"",
+       "match_type": "constant",
+       "span_sec": 3.0,
+       "sources": [
+        "reference:inspiration",
+        "reference"
+       ],
+       "week": "2026-12-07"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DgJ1R18hoSX/",
+       "creator": "natalymotta",
+       "code": "DgJ1R18hoSX",
+       "raw_text": "\"what's your plan for 2027?",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "reference:inspiration",
+        "reference"
+       ],
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "hook": "ELEVEN",
+     "normalized": "eleven",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DaC90d3tWuV/",
+       "creator": "kosnio",
+       "code": "DaC90d3tWuV",
+       "raw_text": "ELEVEN",
+       "match_type": "constant",
+       "span_sec": 2.75,
+       "sources": [
+        "shortlist"
+       ],
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "hook": "GETTING LOST IN HONCG KONG 香港",
+     "normalized": "getting lost in honcg kong 香港",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/p/DcGvk_Zgh2s/",
+       "creator": "simeonkraeft",
+       "code": "DcGvk_Zgh2s",
+       "raw_text": "GETTING LOST IN HONCG KONG 香港",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "reference:inspiration",
+        "reference"
+       ],
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "hook": "no regrets cause everything brought me to where I am now",
+     "normalized": "no regrets cause everything brought me to where i am now",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DaScfnIh5PD/",
+       "creator": "chrisglaze",
+       "code": "DaScfnIh5PD",
+       "raw_text": "no regrets cause everything brought me to where I am now",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "reference:saved",
+        "reference"
+       ],
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "hook": "One day,",
+     "normalized": "one day",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DgVUmU0Ioq4/",
+       "creator": "robert.stn",
+       "code": "DgVUmU0Ioq4",
+       "raw_text": "One day,",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "reference:inspiration",
+        "reference"
+       ],
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "hook": "place called home",
+     "normalized": "place called home",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/Dc1N3spPGrt/",
+       "creator": "sungoskate",
+       "code": "Dc1N3spPGrt",
+       "raw_text": "place called home",
+       "match_type": "word_by_word",
+       "span_sec": 3.0,
+       "sources": [
+        "shortlist"
+       ],
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "hook": "POV: it's 4PM in Vietnam. Sitting on the side of the road with a $1 banh mi and a $2 coffee. Life is good. BANH MI MILAN BANH MI OPLA XUC XICH",
+     "normalized": "pov it s 4pm in vietnam sitting on the side of the road with a 1 banh mi and a 2 coffee life is good banh mi milan banh mi opla xuc xich",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DbPqyxeBK0E/",
+       "creator": "margatuzon",
+       "code": "DbPqyxeBK0E",
+       "raw_text": "POV: it's 4PM in Vietnam. Sitting on the side of the road with a $1 banh mi and a $2 coffee. Life is good. BANH MI MILAN BANH MI OPLA XUC XICH",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "reference:saved",
+        "reference"
+       ],
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "hook": "pov: this cave wasn't on your bucket list 6 months ago and now it's the only reason you're here",
+     "normalized": "pov this cave wasn t on your bucket list 6 months ago and now it s the only reason you re here",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/p/DZK3k82t0TB/",
+       "creator": "piaeliza",
+       "code": "DZK3k82t0TB",
+       "raw_text": "pov: this cave wasn't on your bucket list 6 months ago and now it's the only reason you're here",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "reference:inspiration",
+        "reference"
+       ],
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "hook": "POV : You and bro turned Thailand into a movie",
+     "normalized": "pov you and bro turned thailand into a movie",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/De6AdQWswnX/",
+       "creator": "taha_bourabia",
+       "code": "De6AdQWswnX",
+       "raw_text": "POV : You and bro turned Thailand into a movie",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "shortlist"
+       ],
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "hook": "risk is always better than regret.",
+     "normalized": "risk is always better than regret",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DaVTHO_MQPO/",
+       "creator": "phillippfeiffer_",
+       "code": "DaVTHO_MQPO",
+       "raw_text": "risk is always better than regret.",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "reference:saved",
+        "reference"
+       ],
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "hook": "the land maybe",
+     "normalized": "the land maybe",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DbVOO3LBKWB/",
+       "creator": "thejosecheang",
+       "code": "DbVOO3LBKWB",
+       "raw_text": "the land maybe",
+       "match_type": "constant",
+       "span_sec": 2.5,
+       "sources": [
+        "shortlist"
+       ],
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "hook": "the magic of the ocean",
+     "normalized": "the magic of the ocean",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/p/DfOj_E7yI6s/",
+       "creator": "cam_snaps",
+       "code": "DfOj_E7yI6s",
+       "raw_text": "the magic of the ocean",
+       "match_type": "constant",
+       "span_sec": 3.5,
+       "sources": [
+        "shortlist"
+       ],
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "hook": "this is",
+     "normalized": "this is",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/Dgc2OFzz826/",
+       "creator": "ashrafularefin",
+       "code": "Dgc2OFzz826",
+       "raw_text": "this is",
+       "match_type": "constant",
+       "span_sec": 2.5,
+       "sources": [
+        "shortlist"
+       ],
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "hook": "TRIP Thailand",
+     "normalized": "trip thailand",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DgaAs03No5Z/",
+       "creator": "pranavdahale10",
+       "code": "DgaAs03No5Z",
+       "raw_text": "TRIP Thailand",
+       "match_type": "word_by_word",
+       "span_sec": 2.5,
+       "sources": [
+        "shortlist"
+       ],
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "hook": "Vietnam.",
+     "normalized": "vietnam",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DgVUmU0Ioq4/",
+       "creator": "robert.stn",
+       "code": "DgVUmU0Ioq4",
+       "raw_text": "Vietnam.",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "reference:inspiration",
+        "reference"
+       ],
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "hook": "\"what is your dream?\"",
+     "normalized": "what is your dream",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/Dd7cydTvQzF/",
+       "creator": "isaiahjwalter",
+       "code": "Dd7cydTvQzF",
+       "raw_text": "\"what is your dream?\"",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "reference:saved",
+        "reference"
+       ],
+       "week": "2026-12-07"
+      }
      ]
     }
    ]
   }
- ]
+ }
 }

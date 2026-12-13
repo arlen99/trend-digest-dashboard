@@ -506,8 +506,7 @@ select:hover{border-color:var(--teal)}
       <button class="navbtn" data-view="fyp"><span class="ic">▶</span> FYP <span class="ct" id="nav-fyp"></span></button>
       <button class="navbtn" data-view="trends"><span class="ic">◎</span> Trend Radar</button>
       <button class="navbtn" data-view="summary"><span class="ic">▤</span> Summary</button>
-      <button class="navbtn" data-view="hooks"><span class="ic">✎</span> Hooks</button>
-      <button class="navbtn" data-view="hookcomp"><span class="ic">❝</span> Hook Compilation <span class="ct" id="nav-hookcomp"></span></button>
+      <button class="navbtn" data-view="hooks"><span class="ic">✎</span> Hooks <span class="ct" id="nav-hooks"></span></button>
       <button class="navbtn" data-view="audio"><span class="ic">♪</span> Audio Trends</button>
       <button class="navbtn" data-view="popular"><span class="ic">♫</span> Popular Audio <span class="ct" id="nav-popular"></span></button>
       <button class="navbtn" data-view="accounts"><span class="ic">@</span> Accounts</button>
@@ -581,13 +580,19 @@ select:hover{border-color:var(--teal)}
     </section>
     <!-- HOOKS (validated trending on-screen text) -->
     <section class="view hidden" id="v-hooks">
-      <div class="vhead"><h1>Trending <em>Hooks</em></h1>
-        <p class="sub">The on-screen text lines actually spreading in the niche — read off the reels we scan, then <b>checked against posts from outside our tracked accounts</b> to see who else is really using them.</p>
-        <p class="prov" id="prov-hooks"></p></div>
-      <div class="sec">
-        <div class="hooktable-wrap"><table class="hooktable" id="hooktable"></table></div>
-        <p class="hooknote" id="hooknote"></p>
+      <div class="vhead">
+        <h1>Hook <em>compilation</em></h1>
+        <p class="sub">On-screen text from the opening seconds of the shortlist and taste reference. Common hooks are the same line on posts from at least two different accounts. A single account repeating itself stays in the list below. A later week adds new posts onto these cards instead of starting over.</p>
+        <p class="showing" id="hookcomp-meta"></p>
       </div>
+      <section class="sec">
+        <div class="sec-bar"><h2>Common hooks</h2><p class="sec-count" id="hookcomp-common-n"></p></div>
+        <ul class="digest-list" id="hookcomp-common"></ul>
+      </section>
+      <section class="sec">
+        <div class="sec-bar"><h2>Single-account hooks</h2><p class="sec-count" id="hookcomp-single-n"></p></div>
+        <ul class="digest-list" id="hookcomp-single"></ul>
+      </section>
     </section>
     <!-- AUDIO -->
     <section class="view hidden" id="v-audio">
@@ -651,22 +656,6 @@ select:hover{border-color:var(--teal)}
         <p class="showing" id="fyp-showing"></p>
       </div>
       <div class="grid" id="fyp-grid"></div>
-    </section>
-    <!-- Hook compilation (fyp/hooks.json) -->
-    <section class="view hidden" id="v-hookcomp">
-      <div class="vhead">
-        <h1>Hook <em>compilation</em></h1>
-        <p class="sub">On-screen text from the opening seconds of the shortlist and taste reference. Common hooks are the same line on posts from at least two different accounts. A single account repeating itself stays in the list below.</p>
-        <p class="showing" id="hookcomp-meta"></p>
-      </div>
-      <section class="sec">
-        <div class="sec-bar"><h2>Common hooks</h2><p class="sec-count" id="hookcomp-common-n"></p></div>
-        <ul class="digest-list" id="hookcomp-common"></ul>
-      </section>
-      <section class="sec">
-        <div class="sec-bar"><h2>Single-account hooks</h2><p class="sec-count" id="hookcomp-single-n"></p></div>
-        <ul class="digest-list" id="hookcomp-single"></ul>
-      </section>
     </section>
     <!-- Popular audio (fyp/audio.json) -->
     <section class="view hidden" id="v-popular">
@@ -1828,7 +1817,7 @@ $('#grid').addEventListener('click',e=>{
 });
 ['#f-show','#f-week','#f-format','#f-hook','#f-trigger','#f-style','#f-sort','#f-from','#f-to'].forEach(s=>$(s).addEventListener('change',apply));
 // The week dropdown also drives sound chart + trend radar (per-week snapshots, not flattened like posts)
-$('#f-week').addEventListener('change',()=>{renderSoundChart();renderTrendRadar();renderHooks();});
+$('#f-week').addEventListener('change',()=>{renderSoundChart();renderTrendRadar();renderHooks();if(typeof renderFypViews==='function')renderFypViews();});
 $('#f-search').addEventListener('input',apply);
 $('#reset').addEventListener('click',()=>{['#f-week','#f-format','#f-hook','#f-trigger','#f-style'].forEach(s=>$(s).value='');$('#f-show').value='active';$('#f-sort').value='outlier';$('#f-from').value='';$('#f-to').value='';$('#f-search').value='';apply();});
 apply();
@@ -2073,7 +2062,23 @@ function renderSoundChart(){
     const play=t.preview?`<button class="trk-play" type="button" data-preview="${t.preview}" aria-label="Play preview">${PLAY}</button>`
       :`<span class="trk-play np" title="Preview unavailable">${PLAY}</span>`;
     const smList=encodeURIComponent(JSON.stringify(t.samples||[]));
-    const reels=(t.samples||[]).map((u,k)=>`<button class="lk reel" type="button" data-reel-list="${smList}" data-reel-idx="${k}">▶ reel ${k+1}</button>`).join('');
+    const sampleHandles=(t.samples||[]).map((u,k)=>{
+      let handle='';
+      const bp=posts.find(x=>x.url===u);
+      if(bp&&bp.account)handle=bp.account;
+      else if(window.fypPostByUrl){const fp=window.fypPostByUrl(u);if(fp)handle=fp.creator||fp.account||'';}
+      // accounts[] lines up with samples[] only when the two lists are the same length
+      if(!handle&&t.accounts&&t.accounts.length===(t.samples||[]).length)handle=t.accounts[k]||'';
+      return handle?{k:k,handle:handle}:null;
+    }).filter(Boolean);
+    const handleTotals={};
+    sampleHandles.forEach(s=>{handleTotals[s.handle]=(handleTotals[s.handle]||0)+1;});
+    const handleSeen={};
+    const reels=sampleHandles.map(s=>{
+      handleSeen[s.handle]=(handleSeen[s.handle]||0)+1;
+      const label='@'+s.handle+(handleTotals[s.handle]>1?' ('+handleSeen[s.handle]+')':'');
+      return `<button class="lk reel" type="button" data-reel-list="${smList}" data-reel-idx="${s.k}">${label}</button>`;
+    }).join('');
     // Prefer the audio-page URL (raw original track, no creator foley/SFX mixed in)
     // over a reel URL — download-audio.js only gets the clean track from that path.
     const audioPageUrl=t.audioId?`https://www.instagram.com/reels/audio/${t.audioId}/`:'';
