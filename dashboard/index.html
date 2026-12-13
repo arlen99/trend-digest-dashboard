@@ -460,6 +460,41 @@ select:hover{border-color:var(--teal)}
 .trk-play.playing{background:var(--teal);color:#0c0d0f}
 .trk-play.np{opacity:.3;cursor:default;border-style:dashed;background:none}
 .trk-play svg{width:15px;height:15px}
+.navbtn{flex-wrap:wrap}
+.navbtn .ct{margin-left:auto;font-size:10px;color:var(--faint)}
+.navbtn.on .ct{color:var(--teal)}
+.watched-badge{position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:8;pointer-events:none;
+  display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:.12em;
+  text-transform:uppercase;font-weight:700;color:#0c0d0f;background:var(--teal);padding:4px 8px;border-radius:7px}
+.watched-badge svg{width:10px;height:10px;display:block}
+.watched-line{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:0}
+.fyp-ghost{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;pointer-events:none}
+.fyp-ghost .who{font-family:'Fraunces',serif;font-size:22px;line-height:1.15;letter-spacing:-.02em}
+.media.playing .fyp-ghost{display:none}
+.fyp-loading{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+.media.fyp-media.playing{aspect-ratio:var(--fyp-ar, 9/16)}
+.media.fyp-media.playing .vid{aspect-ratio:var(--fyp-ar, 9/16)}
+.found{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--faint);letter-spacing:.02em}
+.showing{margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.sec-count{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--faint);letter-spacing:.06em;text-transform:uppercase}
+.digest-list{list-style:none;display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.digest-item{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.digest-item.common{border-color:rgba(76,199,182,.45);box-shadow:inset 3px 0 0 var(--teal)}
+.digest-quote,.digest-title{font-family:'Fraunces',serif;font-size:22px;line-height:1.25;letter-spacing:-.02em}
+.digest-artist{color:var(--muted);font-size:14px;margin-top:2px}
+.digest-stats{margin-top:6px;color:var(--muted);font-size:13px}
+.digest-stats b{color:var(--teal);font-weight:600}
+.digest-posts{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0}
+.post-chip{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink);background:var(--panel2);
+  border:1px solid var(--line2);border-radius:999px;padding:5px 10px;cursor:pointer}
+.post-chip:hover{border-color:var(--teal);color:var(--teal)}
+.post-chip .raw{color:var(--faint);font-family:'Hanken Grotesk',sans-serif}
+.digest-note{margin-top:8px;color:var(--faint);font-size:12px}
+.digest-empty{color:var(--muted);font-family:'Fraunces',serif;font-style:italic;font-size:18px;padding:12px 0}
+.emerging{margin-top:36px;padding-top:18px;border-top:1px dashed var(--line2)}
+.emerging h2{font-family:'Fraunces',serif;font-weight:400;font-size:26px}
+.emerging .lead{color:var(--muted);font-size:14px;margin-top:6px;max-width:640px}
 </style>
 </head>
 <body>
@@ -468,12 +503,16 @@ select:hover{border-color:var(--teal)}
     <div class="brand"><div class="kicker">Travel &amp; Cinematic</div><div class="logo">Trend <em>Digest</em></div></div>
     <nav class="nav">
       <button class="navbtn on" data-view="swipe"><span class="ic">▦</span> Swipe File</button>
+      <button class="navbtn" data-view="fyp"><span class="ic">▶</span> FYP <span class="ct" id="nav-fyp"></span></button>
       <button class="navbtn" data-view="trends"><span class="ic">◎</span> Trend Radar</button>
       <button class="navbtn" data-view="summary"><span class="ic">▤</span> Summary</button>
       <button class="navbtn" data-view="hooks"><span class="ic">✎</span> Hooks</button>
+      <button class="navbtn" data-view="hookcomp"><span class="ic">❝</span> Hook Compilation <span class="ct" id="nav-hookcomp"></span></button>
       <button class="navbtn" data-view="audio"><span class="ic">♪</span> Audio Trends</button>
+      <button class="navbtn" data-view="popular"><span class="ic">♫</span> Popular Audio <span class="ct" id="nav-popular"></span></button>
       <button class="navbtn" data-view="accounts"><span class="ic">@</span> Accounts</button>
       <button class="navbtn" data-view="bookmarks"><span class="ic">★</span> Saved</button>
+      <button class="navbtn" data-view="discarded"><span class="ic">✕</span> Discarded <span class="ct" id="nav-discarded"></span></button>
     </nav>
     <div class="fld side-week"><select id="f-week"></select></div>
     <div class="filters" id="filters">
@@ -603,6 +642,55 @@ select:hover{border-color:var(--teal)}
           <div class="acct-list" id="acct-tt-list"></div>
         </div>
       </div>
+    </section>
+    <!-- FYP shortlist from @cinetravel.digest -->
+    <section class="view hidden" id="v-fyp">
+      <div class="vhead">
+        <h1>FYP <em>shortlist</em></h1>
+        <p class="sub" id="fyp-sub">Newest posts from the @cinetravel.digest training account. Save keeps a personal bookmark. Discard moves a post off this list. A video played for 3 seconds is marked Watched.</p>
+        <p class="showing" id="fyp-showing"></p>
+      </div>
+      <div class="grid" id="fyp-grid"></div>
+    </section>
+    <!-- Hook compilation (fyp/hooks.json) -->
+    <section class="view hidden" id="v-hookcomp">
+      <div class="vhead">
+        <h1>Hook <em>compilation</em></h1>
+        <p class="sub">On-screen text from the opening seconds of the shortlist and taste reference. Common hooks are the same line on posts from at least two different accounts. A single account repeating itself stays in the list below.</p>
+        <p class="showing" id="hookcomp-meta"></p>
+      </div>
+      <section class="sec">
+        <div class="sec-bar"><h2>Common hooks</h2><p class="sec-count" id="hookcomp-common-n"></p></div>
+        <ul class="digest-list" id="hookcomp-common"></ul>
+      </section>
+      <section class="sec">
+        <div class="sec-bar"><h2>Single-account hooks</h2><p class="sec-count" id="hookcomp-single-n"></p></div>
+        <ul class="digest-list" id="hookcomp-single"></ul>
+      </section>
+    </section>
+    <!-- Popular audio (fyp/audio.json) -->
+    <section class="view hidden" id="v-popular">
+      <div class="vhead">
+        <h1>Popular <em>audio</em></h1>
+        <p class="sub">Tracks heard on the shortlist and taste reference. A track is listed here once it shows up on at least three different accounts. Matches use Instagram's label and an audio fingerprint, so a repost marked "Original audio" still counts.</p>
+        <p class="showing" id="popular-meta"></p>
+      </div>
+      <ul class="digest-list" id="popular-list"></ul>
+      <div class="emerging" id="popular-emerging" hidden>
+        <h2>Emerging</h2>
+        <p class="lead">Two different accounts so far. Below the three-account line, kept separate from the list above.</p>
+        <ul class="digest-list" id="popular-emerging-list"></ul>
+      </div>
+    </section>
+    <!-- FYP discards -->
+    <section class="view hidden" id="v-discarded">
+      <div class="vhead">
+        <h1><em>Discarded</em></h1>
+        <p class="sub">Posts you discarded from the FYP. They stay off that list. Restore puts one back. This pile is saved with your other dashboard state.</p>
+        <p class="showing" id="fyp-discarded-showing"></p>
+      </div>
+      <div class="grid" id="fyp-discarded-grid"></div>
+      <p class="empty" id="fyp-discarded-empty" hidden>Nothing discarded yet.</p>
     </section>
     <!-- BOOKMARKS -->
     <section class="view hidden" id="v-bookmarks">
@@ -826,6 +914,7 @@ const ICON={
   saved:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
   x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>',
   ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg>'};
+window.ICON=ICON;window.fmtN=fmtN;
 const LS={get:k=>{try{return new Set(JSON.parse(localStorage.getItem(k)||'[]'))}catch(e){return new Set()}},set:(k,s)=>localStorage.setItem(k,JSON.stringify([...s]))};
 let dismissed=LS.get('td_dismissed');
 // When each URL in `dismissed` was dismissed (ms epoch) — fetch_videos.py reads
@@ -859,6 +948,9 @@ let dismissedAudioLinks=LS.get('td_dis_audiolinks');
 // that toggleDismiss() ALSO triggers landed ~500ms later and overwrote the state
 // document without this field, since the client never tracked/re-sent it.
 let removedVideos=LS.get('td_removed_videos');
+window.fypDiscardedData={};window.fypWatched={};
+try{const d=JSON.parse(localStorage.getItem('td_fyp_discarded')||'{}');if(d&&typeof d==='object'&&!Array.isArray(d))window.fypDiscardedData=d;}catch(e){}
+try{const w=JSON.parse(localStorage.getItem('td_fyp_watched')||'{}');if(w&&typeof w==='object'&&!Array.isArray(w))window.fypWatched=w;}catch(e){}
 // accountEdits is declared earlier (before the Accounts panel block) to avoid a TDZ; nothing else to init here
 /* ---- cross-device sync: single-user, passphrase-gated /api/state (Vercel Blob). Falls back to localStorage. ---- */
 let SECRET=localStorage.getItem('td_secret')||'';
@@ -869,10 +961,10 @@ let SECRET=localStorage.getItem('td_secret')||'';
 // POST can also be mid-flight on reload — either way the read comes back stale, and
 // without this guard it would clobber the change we just made.
 let localTs=+(localStorage.getItem('td_state_ts')||0);
-function saveLocal(){localStorage.setItem('td_saved_v2',JSON.stringify(savedData));LS.set('td_dismissed',dismissed);localStorage.setItem('td_dismissed_at',JSON.stringify(dismissedAt));localStorage.setItem('td_account_edits',JSON.stringify(accountEdits));LS.set('td_saved_trends',savedTrends);LS.set('td_dis_trends',dismissedTrends);LS.set('td_saved_sounds',savedSounds);LS.set('td_dis_sounds',dismissedSounds);LS.set('td_dis_audiolinks',dismissedAudioLinks);LS.set('td_removed_videos',removedVideos);}
+function saveLocal(){localStorage.setItem('td_saved_v2',JSON.stringify(savedData));LS.set('td_dismissed',dismissed);localStorage.setItem('td_dismissed_at',JSON.stringify(dismissedAt));localStorage.setItem('td_account_edits',JSON.stringify(accountEdits));LS.set('td_saved_trends',savedTrends);LS.set('td_dis_trends',dismissedTrends);LS.set('td_saved_sounds',savedSounds);LS.set('td_dis_sounds',dismissedSounds);LS.set('td_dis_audiolinks',dismissedAudioLinks);LS.set('td_removed_videos',removedVideos);localStorage.setItem('td_fyp_discarded',JSON.stringify(window.fypDiscardedData||{}));localStorage.setItem('td_fyp_watched',JSON.stringify(window.fypWatched||{}));}
 function setSync(st){const el=$('#syncstat');if(el){el.textContent={on:'● synced',saving:'saving…',saved:'✓ saved',off:'sync off',err:'sync error',blocked:'⚠ storage plan limit reached',bad:'wrong passphrase',checking:'verifying…'}[st]||st;el.title=st==='blocked'?"The storage plan's limit has been reached — nothing is being read or saved right now. It'll resume once the plan resets or is upgraded.":'';}}
 let _pushT, _pendingWrite=false;
-function stateBody(){return JSON.stringify({saved:savedData,dismissed:[...dismissed],dismissedAt,accountEdits,savedTrends:[...savedTrends],dismissedTrends:[...dismissedTrends],savedSounds:[...savedSounds],dismissedSounds:[...dismissedSounds],dismissedAudioLinks:[...dismissedAudioLinks],removedVideos:[...removedVideos],updatedAt:localTs});}
+function stateBody(){return JSON.stringify({saved:savedData,dismissed:[...dismissed],dismissedAt,accountEdits,savedTrends:[...savedTrends],dismissedTrends:[...dismissedTrends],savedSounds:[...savedSounds],dismissedSounds:[...dismissedSounds],dismissedAudioLinks:[...dismissedAudioLinks],removedVideos:[...removedVideos],fypDiscarded:window.fypDiscardedData||{},fypWatched:window.fypWatched||{},updatedAt:localTs});}
 // Debounced backend save WITHOUT re-rendering — used by the Reels scroll mode so a
 // save/dismiss updates just the tapped button in place instead of tearing down and
 // rebuilding the scroll stack (which would reset scroll position & restart the video).
@@ -907,13 +999,13 @@ async function pullState(){if(!SECRET){setSync('off');return;}
     // replaces them (the storage move starts from an empty server: whichever
     // device syncs first seeds it, and the others adopt that).
     try{if(localTs&&!localStorage.getItem('td_backup_pre_r2'))localStorage.setItem('td_backup_pre_r2',stateBody());}catch(e){}
-    if(s&&typeof s==='object'){if(s.saved&&typeof s.saved==='object')savedData=s.saved;if(Array.isArray(s.dismissed))dismissed=new Set(s.dismissed);if(s.dismissedAt&&typeof s.dismissedAt==='object')dismissedAt=s.dismissedAt;if(s.accountEdits)accountEdits=s.accountEdits;saved=new Set(Object.keys(savedData));if(Array.isArray(s.savedTrends))savedTrends=new Set(s.savedTrends);if(Array.isArray(s.dismissedTrends))dismissedTrends=new Set(s.dismissedTrends);if(Array.isArray(s.savedSounds))savedSounds=new Set(s.savedSounds);if(Array.isArray(s.dismissedSounds))dismissedSounds=new Set(s.dismissedSounds);if(Array.isArray(s.dismissedAudioLinks))dismissedAudioLinks=new Set(s.dismissedAudioLinks);saveLocal();
+    if(s&&typeof s==='object'){if(s.saved&&typeof s.saved==='object')savedData=s.saved;if(Array.isArray(s.dismissed))dismissed=new Set(s.dismissed);if(s.dismissedAt&&typeof s.dismissedAt==='object')dismissedAt=s.dismissedAt;if(s.accountEdits)accountEdits=s.accountEdits;saved=new Set(Object.keys(savedData));if(Array.isArray(s.savedTrends))savedTrends=new Set(s.savedTrends);if(Array.isArray(s.dismissedTrends))dismissedTrends=new Set(s.dismissedTrends);if(Array.isArray(s.savedSounds))savedSounds=new Set(s.savedSounds);if(Array.isArray(s.dismissedSounds))dismissedSounds=new Set(s.dismissedSounds);if(Array.isArray(s.dismissedAudioLinks))dismissedAudioLinks=new Set(s.dismissedAudioLinks);if(s.fypDiscarded&&typeof s.fypDiscarded==='object'&&!Array.isArray(s.fypDiscarded))window.fypDiscardedData=s.fypDiscarded;if(s.fypWatched&&typeof s.fypWatched==='object'&&!Array.isArray(s.fypWatched))window.fypWatched=s.fypWatched;saveLocal();
       localTs=remoteTs;localStorage.setItem('td_state_ts',String(remoteTs));  // adopt the backend's clock so our next read compares correctly
       // hydrate removedVideos (not just consume it) so our OWN next write round-trips
       // it instead of silently dropping it — and strip them from DATA.videos so
       // popups fall back to the embed for any removed on another device.
       if(Array.isArray(s.removedVideos)){removedVideos=new Set(s.removedVideos);if(DATA.videos)s.removedVideos.forEach(u=>{delete DATA.videos[u];});}}
-    setSync('on');apply();if(typeof renderAccounts==='function')renderAccounts();if(typeof renderTrendRadar==='function')renderTrendRadar();if(typeof renderSoundChart==='function')renderSoundChart();
+    setSync('on');apply();if(typeof renderAccounts==='function')renderAccounts();if(typeof renderTrendRadar==='function')renderTrendRadar();if(typeof renderSoundChart==='function')renderSoundChart();if(typeof renderFypViews==='function')renderFypViews();
   }catch(e){setSync('err');}}
 async function pullLinks(){if(!SECRET)return;
   try{const r=await fetch('/api/save-link',{headers:{'X-Edit-Secret':SECRET},cache:'no-store'});
@@ -1121,6 +1213,7 @@ function toggleSave(u){
   if(savedData[u]){delete savedData[u];}
   else{const p=posts.find(x=>x.url===u);savedData[u]=p?JSON.parse(JSON.stringify(p)):{url:u};}
   saved=new Set(Object.keys(savedData));pushState();
+  if(typeof renderFypViews==='function')renderFypViews();
 }
 function toggleDismiss(u){if(dismissed.has(u)){dismissed.delete(u);delete dismissedAt[u];}else{dismissed.add(u);dismissedAt[u]=Date.now();}pushState();}
 const modal=$('#modal');
@@ -1141,6 +1234,7 @@ function playIcon(){return `<svg viewBox="0 0 60 60"><path d="M21 15l26 15-26 15
 function galleryIcon(){return `<svg viewBox="0 0 60 60" fill="none"><rect x="20" y="13" width="27" height="27" rx="5" stroke="#fff" stroke-width="2.5"/><rect x="13" y="20" width="27" height="27" rx="5" fill="#000" stroke="#fff" stroke-width="2.5"/></svg>`;}
 function noteIcon(){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`;}
 function audioLine(p){
+  if(!p||!p.audio)return '';
   const det=p.audioDetected?`<span class="det" title="Identified by audio fingerprinting">♫ detected</span>`:'';
   const inner=p.audioLink?`<a href="${p.audioLink}" target="_blank" rel="noopener" title="Open audio on Instagram">${p.audio}</a>`:p.audio;
   return `<div class="audio">${noteIcon()}<span>${inner}</span>${det}</div>`;
@@ -1221,25 +1315,31 @@ function isStreamLink(v){return /\/\/[^/]*(cdninstagram\.com|fbcdn\.net)\//.test
 function vidFor(p){const a=(DATA.videos||{})[p.url],b=p.video,own=v=>/\/videos\/(instagram|tiktok)_[\w-]+\.mp4/.test(v||'');return own(a)?a:own(b)?b:(b||a||'');}
 function card(p){
   const car=p.carousel&&p.carousel.length?p.carousel:null;
-  const chips=[...p.hookTypes,...p.triggers,...p.visualStyles].map(t=>`<span class="chip" style="color:${col(t)};border-color:${col(t)}55">${t}</span>`).join('');
+  const chips=[...(p.hookTypes||[]),...(p.triggers||[]),...(p.visualStyles||[])].map(t=>`<span class="chip" style="color:${col(t)};border-color:${col(t)}55">${t}</span>`).join('');
   const er=p.engRate==null?'':`<div class="m er"><b>${p.engRate}%</b>ER</div>`;
-  return `<article class="card${saved.has(p.url)?' saved':''}" data-url="${p.url}" data-platform="${p.platform||'instagram'}" data-video="${vidFor(p)}" data-thumb="${p.thumb}"${car?` data-carousel='${JSON.stringify(car)}'`:''}>
+  const vlab={'ideal':'Ideal','maybe':'Maybe','not ideal':'Not ideal'}[String(p.verdict||'').toLowerCase()]||'FYP';
+  const topBadge=(p.fyp&&!(Number(p.outlier)>0)&&!p.newFind)
+    ?`<div class="badge">${vlab}</div>`
+    :(p.newFind?`<div class="badge alt">${p.trendScore}% <span>ENG RATE</span></div>`:`<div class="badge">${p.outlier}× <span>OUTLIER</span></div>`);
+  const showMetrics=!(p.fyp&&!(Number(p.views)>0)&&!(Number(p.likes)>0)&&!(Number(p.comments)>0));
+  return `<article class="card${saved.has(p.url)?' saved':''}${p.fyp?' fyp-saved':''}" data-url="${p.url}" data-platform="${p.platform||'instagram'}" data-video="${vidFor(p)}" data-thumb="${p.thumb||''}"${p.fyp?' data-fyp="1"':''}${car?` data-carousel='${JSON.stringify(car)}'`:''}>
     <div class="media">
-      ${p.newFind?`<div class="badge alt">${p.trendScore}% <span>ENG RATE</span></div>`:`<div class="badge">${p.outlier}× <span>OUTLIER</span></div>`}
+      ${typeof fypBadgeHtml==='function'?fypBadgeHtml(p.url):''}
+      ${topBadge}
       <div class="savedot">${ICON.saved}</div>
       <div class="fmt${p.ad?' ad':''}">${p.ad?'AD · ':''}${p.format}${car?' · '+car.length:''}</div>
       <div class="scrim"></div>
       <button class="play" type="button" title="${car?'View gallery':'Play in page'}">${car?galleryIcon():playIcon()}</button>
-      <img class="poster" src="${p.thumb}" alt="@${p.account}" onerror="this.style.display='none'">
+      ${p.thumb?`<img class="poster" src="${p.thumb}" alt="@${p.account}" onerror="this.style.display='none'">`:''}
     </div>
     <div class="body">
       <div class="acct"><span class="h">${accountLink(platOf(p),p.account)}</span><span class="wk">${fmtDate(p.date)}</span></div>
       <div class="hook">${p.hook}</div>
       ${p.videoText?`<div class="vtext"><span class="lab">On-screen</span><span class="tx">${p.videoText}</span></div>`:''}
-      <div class="metrics"><div class="m"><b>${fmtN(p.views)}</b>views</div><div class="m"><b>${fmtN(p.likes)}</b>likes</div><div class="m"><b>${fmtN(p.comments)}</b>comments</div>${er}</div>
+      ${showMetrics?`<div class="metrics"><div class="m"><b>${fmtN(p.views)}</b>views</div><div class="m"><b>${fmtN(p.likes)}</b>likes</div><div class="m"><b>${fmtN(p.comments)}</b>comments</div>${er}</div>`:''}
       <div class="chips">${p.newFind?`<span class="chip nf" title="${p.source} — creator not in your seed list">⚡ New find</span>`:''}${p.carryover?`<span class="chip carry" title="This lane's scraper didn't run fresh the week this was added — carried over from a scrape on ${p.sourceDate}">↻ carried over · ${p.sourceDate}</span>`:''}${chips}</div>
       ${audioLine(p)}
-      <div class="notes">${p.notes}</div>
+      ${p.notes?`<div class="notes">${p.notes}</div>`:''}
       ${actionsRow(p,false)}
     </div></article>`;
 }
@@ -1346,15 +1446,18 @@ function play(card){
   if(v){
     const vid=document.createElement('video');vid.className='vid';vid.controls=true;vid.playsInline=true;
     vid.preload=isStreamLink(v)?'none':'metadata';vid.poster=card.dataset.thumb||'';vid.src=v;
+    if(card.dataset.fyp==='1'||(typeof fypTrackUrl==='function'&&fypTrackUrl(url)))vid.dataset.fypUrl=url;
     vid.addEventListener('error',()=>videoErrorFallback(vid,url,()=>{vid.remove();media.classList.remove('playing');embedFor(media,url,plat);}));
     media.appendChild(vid);media.classList.add('playing');vid.play().catch(()=>{});
     return;
   }
+  if(card.dataset.fyp==='1'&&typeof playFyp==='function'){playFyp(card);return;}
   embedFor(media,url,plat);
 }
 /* ---- modal popup ---- */
 function openPost(url){
   const p=posts.find(x=>x.url===url)||savedData[url];if(!p)return;
+  if(p.fyp&&typeof openDigestModal==='function'){openDigestModal(p);return;}
   const chips=[...p.hookTypes,...p.triggers,...p.visualStyles].map(t=>`<span class="chip" style="color:${col(t)};border-color:${col(t)}55">${t}</span>`).join('');
   const er=p.engRate==null?'':`<div class="m er"><b>${p.engRate}%</b>ER</div>`;
   const ttv=p.platform==='tiktok'?ttId(p.url):'', igc=p.platform!=='tiktok'?igCode(p.url):'';
@@ -2211,6 +2314,39 @@ document.getElementById('soundchart').addEventListener('click',e=>{
   });
   $('.audio-note').innerHTML=`Tap ▶ to play the real track, self-hosted from Instagram's audio page. Tracks IG labels "original audio" were run through audio fingerprinting (ACRCloud, falling back to AudD) to surface the real background song — these carry a <span class="det-badge">♫ detected</span> badge and may be approximate. ${origN} post${origN!==1?'s':''} had genuinely original audio with no recognisable track.`;
 })();
+window.fypSavedHas=function(url){return saved.has(url);};
+window.fypBoardPost=function(url){return posts.find(function(x){return x.url===url;})||null;};
+window.fypCommit=function(){
+  pushState();
+  if(typeof renderFypViews==='function')renderFypViews();
+  var bk=$('#v-bookmarks');
+  if(bk&&!bk.classList.contains('hidden'))renderBookmarks();
+};
+window.fypSave=function(url,snapshot){
+  if(saved.has(url))delete savedData[url];
+  else{
+    var live=posts.find(function(x){return x.url===url;});
+    savedData[url]=live?JSON.parse(JSON.stringify(live)):snapshot;
+  }
+  saved=new Set(Object.keys(savedData));
+  if(saved.has(url)&&window.fypDiscardedData)delete window.fypDiscardedData[url];
+  fypCommit();
+};
+window.fypUnsave=function(url){
+  if(!savedData[url])return;
+  delete savedData[url];
+  saved=new Set(Object.keys(savedData));
+};
+window.fypDiscardToggle=function(url,snapshot){
+  if(!window.fypDiscardedData||typeof window.fypDiscardedData!=='object')window.fypDiscardedData={};
+  if(window.fypDiscardedData[url])delete window.fypDiscardedData[url];
+  else{
+    window.fypDiscardedData[url]=snapshot;
+    if(saved.has(url)){delete savedData[url];saved=new Set(Object.keys(savedData));}
+  }
+  fypCommit();
+};
 </script>
+<script src="fyp.js"></script>
 </body>
 </html>

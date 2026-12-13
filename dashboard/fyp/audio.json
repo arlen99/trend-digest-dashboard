@@ -1,0 +1,167 @@
+{
+ "updated": "2026-12-13T15:47:07+08:00",
+ "scanned_posts": 45,
+ "posts_with_audio_metadata": 41,
+ "posts_fingerprinted": 44,
+ "identified_audio_count": 35,
+ "min_unique_accounts": 3,
+ "popular": [
+  {
+   "title": "Have You Ever Seen The Rain (Mono Single)",
+   "artist": "Creedence Clearwater Revival",
+   "audio_id": null,
+   "track_key": "69a8fa0be7",
+   "labels_seen": [
+    "Creedence Clearwater Revival — Have You Ever Seen The Rain (Mono Single)",
+    "amdshutter — Original audio",
+    "kierancarew — Original audio",
+    "reiserucksack — Mix: amdshutter • Original audio | Creedence Clearwater Revival • Have You Ever Seen The Rain (Mono Single)"
+   ],
+   "unique_accounts": 4,
+   "post_count": 4,
+   "matched_by": [
+    "audio fingerprint",
+    "embed metadata"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/p/DZ3Nu6agZ5U/",
+     "creator": "natalymotta",
+     "code": "DZ3Nu6agZ5U",
+     "ig_label": "Creedence Clearwater Revival — Have You Ever Seen The Rain (Mono Single)"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DcI3FGWtBhk/",
+     "creator": "amdshutter",
+     "code": "DcI3FGWtBhk",
+     "ig_label": "amdshutter — Original audio"
+    },
+    {
+     "url": "https://www.instagram.com/p/DfIqb94BBmw/",
+     "creator": "michellelucianoo",
+     "code": "DfIqb94BBmw",
+     "ig_label": "reiserucksack — Mix: amdshutter • Original audio | Creedence Clearwater Revival • Have You Ever Seen The Rain (Mono Single)"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DfXBvbZTxL3/",
+     "creator": "kierancarew",
+     "code": "DfXBvbZTxL3",
+     "ig_label": "kierancarew — Original audio"
+    }
+   ]
+  }
+ ],
+ "near_threshold": [
+  {
+   "title": "STORM II",
+   "artist": "GENER8ION, Yung Lean",
+   "audio_id": null,
+   "track_key": "1ae5f612eb",
+   "labels_seen": [
+    "GENER8ION, Yung Lean — STORM II"
+   ],
+   "unique_accounts": 2,
+   "post_count": 2,
+   "matched_by": [
+    "audio fingerprint",
+    "embed metadata"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/Dd7cydTvQzF/",
+     "creator": "isaiahjwalter",
+     "code": "Dd7cydTvQzF",
+     "ig_label": "GENER8ION, Yung Lean — STORM II"
+    },
+    {
+     "url": "https://www.instagram.com/p/DgFtNLKMCNE/",
+     "creator": "dan.j.hayes",
+     "code": "DgFtNLKMCNE",
+     "ig_label": "GENER8ION, Yung Lean — STORM II"
+    }
+   ]
+  },
+  {
+   "title": "Solace",
+   "artist": "Txmy",
+   "audio_id": null,
+   "track_key": "0f29cbbd7b",
+   "labels_seen": [
+    "Txmy — Solace",
+    "robert.stn — Original audio"
+   ],
+   "unique_accounts": 2,
+   "post_count": 2,
+   "matched_by": [
+    "audio fingerprint"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DaVTHO_MQPO/",
+     "creator": "phillippfeiffer_",
+     "code": "DaVTHO_MQPO",
+     "ig_label": "Txmy — Solace"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgVUmU0Ioq4/",
+     "creator": "robert.stn",
+     "code": "DgVUmU0Ioq4",
+     "ig_label": "robert.stn — Original audio"
+    }
+   ]
+  }
+ ],
+ "fingerprint_links": [
+  {
+   "a": "DZ3Nu6agZ5U",
+   "b": "DcI3FGWtBhk",
+   "aligned_hashes": 521
+  },
+  {
+   "a": "DZ3Nu6agZ5U",
+   "b": "DfIqb94BBmw",
+   "aligned_hashes": 596
+  },
+  {
+   "a": "DZ3Nu6agZ5U",
+   "b": "DfXBvbZTxL3",
+   "aligned_hashes": 832
+  },
+  {
+   "a": "DaVTHO_MQPO",
+   "b": "DgVUmU0Ioq4",
+   "aligned_hashes": 297
+  },
+  {
+   "a": "DcI3FGWtBhk",
+   "b": "DfIqb94BBmw",
+   "aligned_hashes": 933
+  },
+  {
+   "a": "DcI3FGWtBhk",
+   "b": "DfXBvbZTxL3",
+   "aligned_hashes": 735
+  },
+  {
+   "a": "Dd7cydTvQzF",
+   "b": "DgFtNLKMCNE",
+   "aligned_hashes": 649
+  },
+  {
+   "a": "DfIqb94BBmw",
+   "b": "DfXBvbZTxL3",
+   "aligned_hashes": 627
+  },
+  {
+   "a": "DgG5OKWNRQA",
+   "b": "DgJ1R18hoSX",
+   "aligned_hashes": 2247
+  }
+ ],
+ "metadata_source": [
+  "Instagram public embed (/embed/captioned/) field clips_music_attribution_info: artist_name, song_name, uses_original_audio. Instagram does not expose an audio_id publicly, so audio_id is null; tracks are keyed by (artist, song) for licensed music and by original creator for 'Original audio'.",
+  "'Mix:' labels (e.g. 'Mix: amdshutter • Original audio | Artist • Song') are split into their component sounds.",
+  "Local audio fingerprint (spectral peak-pair hashes over the first 60s) links posts whose sound matches even when Instagram labels each as its own 'Original audio'. Threshold: >=25 time-aligned hash matches.",
+  "yt-dlp --dump-json (public, no cookies) was checked and returns no track/artist fields for Instagram."
+ ]
+}
