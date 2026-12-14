@@ -1,10 +1,11 @@
 /* FYP shortlist, hook compilation, and popular audio.
    Popular and emerging tracks render inside the Audio Trends tab.
    Weekly update: replace the JSON files in fyp/ (shortlist.json, hooks.json,
-   audio.json, embeds.json, manifest.json). Playback never uses the local
-   videos/ paths in those files — those only exist on the machine that built
-   them. Video comes from a hosted copy, then /api/refresh-video (igembed.js),
-   then the Instagram embed.
+   audio.json, embeds.json, manifest.json). Thumb paths in those files are
+   relative to fyp/ (thumbs/<code>.jpg, videos/<code>_thumb.jpg) and are served
+   from there. Playback of the reel itself never uses the local mp4 paths —
+   video comes from a hosted copy, then /api/refresh-video (igembed.js), then
+   the Instagram embed. The still is the card cover and the video poster.
 
    Saves go through the dashboard's Saved store. Discards and Watched marks
    travel with the same synced state blob. */
@@ -18,8 +19,12 @@
     ? window.fypWatched : {};
 
   let shortlist = [];
+  let refSaved = [];
+  let refInsp = [];
   let byUrl = {};
   let aspects = {};
+  // Shortcode → cover URL. Embeds win; manifest posters fill gaps.
+  let thumbByCode = {};
   let hooksDoc = null;
   let audioDoc = null;
   let ready = false;
@@ -223,7 +228,7 @@
       date: itemDay(item),
       week: item.week || item.boardWeek || '2026-12-07',
       video: '',
-      thumb: item.thumb || '',
+      thumb: thumbFor(url) || item.thumb || '',
       platform: platformOf(item),
       videoText: item.videoText || '',
       fyp: true,
@@ -269,11 +274,61 @@
       : 'https://www.instagram.com/' + encodeURIComponent(h) + '/';
   }
 
+  function codeOf(url) {
+    if (typeof igCode === 'function') {
+      const c = igCode(url);
+      if (c) return c;
+    }
+    const m = String(url || '').match(/\/(?:reel|reels|p|tv)\/([A-Za-z0-9_-]+)/);
+    return m ? m[1] : '';
+  }
+
+  // embeds.json and manifest.json store paths relative to the fyp/ directory.
+  function thumbSrc(rel) {
+    const p = String(rel == null ? '' : rel).trim();
+    if (!p || p === 'null') return '';
+    if (/^https?:\/\//i.test(p)) return p;
+    const clean = p.replace(/^\.\//, '').replace(/^\/+/, '');
+    if (!clean || clean.indexOf('..') !== -1) return '';
+    return clean.indexOf('fyp/') === 0 ? clean : 'fyp/' + clean;
+  }
+
+  function rememberThumb(code, rel) {
+    if (!code || thumbByCode[code]) return;
+    const src = thumbSrc(rel);
+    if (src) thumbByCode[code] = src;
+  }
+
+  // Swipe-file stills (watchlist examples) live at the dashboard root, not under fyp/.
+  function boardThumb(url) {
+    let live = null;
+    try { live = window.fypBoardPost && window.fypBoardPost(url); } catch (e) { live = null; }
+    const rel = live && live.thumb;
+    if (!rel || typeof rel !== 'string') return '';
+    const p = rel.trim();
+    if (/^https?:\/\//i.test(p)) return p;
+    const clean = p.replace(/^\.\//, '');
+    if (!clean || clean.indexOf('..') !== -1 || clean.charAt(0) === '/') return '';
+    return clean;
+  }
+
+  function thumbFor(url) {
+    const code = codeOf(url);
+    if (code && thumbByCode[code]) return thumbByCode[code];
+    return boardThumb(url);
+  }
+
   function aspectOf(url) {
-    const code = (typeof igCode === 'function' && igCode(url)) || '';
+    const code = codeOf(url);
     const a = code && aspects[code];
     if (!a || !a.w || !a.h) return '';
     return a.w + ' / ' + a.h;
+  }
+
+  function coverHtml(url) {
+    const src = thumbFor(url);
+    if (!src) return '';
+    return '<img class="fyp-cover" src="' + esc(src) + '" alt="" loading="lazy" onerror="this.remove()">';
   }
 
   function cardHtml(item, mode) {
@@ -300,6 +355,7 @@
       '<div class="media fyp-media"' + (ar ? ' style="--fyp-ar:' + ar + '"' : '') + '>' +
         fypBadgeHtml(url) +
         (verd ? '<div class="fmt">' + esc(verd) + '</div>' : '') +
+        coverHtml(url) +
         '<div class="scrim"></div>' +
         '<div class="fyp-ghost"><span class="who">' + esc(who) + '</span></div>' +
         '<button class="play" type="button" aria-label="Play ' + esc(who) + '">' +
@@ -339,6 +395,24 @@
     });
   }
 
+  function visibleRef(list) {
+    const week = selectedWeek();
+    return newestFirst(list).filter((it) => {
+      if (!it || !safePost(it.url)) return false;
+      if (week && itemWeek(it) !== week) return false;
+      return true;
+    });
+  }
+
+  function paintRef(sectionId, gridId, items) {
+    const sec = $id(sectionId);
+    const grid = $id(gridId);
+    if (!sec || !grid) return;
+    const rows = visibleRef(items);
+    sec.hidden = rows.length === 0;
+    grid.innerHTML = rows.map((it) => cardHtml(it, 'fyp')).join('');
+  }
+
   function visibleDiscarded() {
     const week = selectedWeek();
     const rows = Object.keys(window.fypDiscardedData).map((url) => lookup(url) || window.fypDiscardedData[url]);
@@ -369,6 +443,8 @@
         : '<div class="empty">Nothing on the FYP right now. Saved and discarded posts live in those tabs.</div>';
     }
     if (disc) disc.innerHTML = gone.map((it) => cardHtml(it, 'discarded')).join('');
+    paintRef('fyp-ref-saved', 'fyp-ref-saved-grid', refSaved);
+    paintRef('fyp-ref-insp', 'fyp-ref-insp-grid', refInsp);
   }
 
   function hookItem(g, common) {
@@ -483,6 +559,8 @@
       if (opts.autoplay) vid.autoplay = true;
       vid.preload = (typeof isStreamLink === 'function' && isStreamLink(src)) ? 'none' : 'metadata';
       vid.dataset.fypUrl = url;
+      const poster = thumbFor(url);
+      if (poster) vid.poster = poster;
       vid.src = src;
       vid.addEventListener('error', () => {
         if (typeof videoErrorFallback === 'function') {
@@ -673,8 +751,12 @@
 
   const fypGrid = $id('fyp-grid');
   const discGrid = $id('fyp-discarded-grid');
+  const savedRefGrid = $id('fyp-ref-saved-grid');
+  const inspRefGrid = $id('fyp-ref-insp-grid');
   if (fypGrid) fypGrid.addEventListener('click', onCardClick);
   if (discGrid) discGrid.addEventListener('click', onCardClick);
+  if (savedRefGrid) savedRefGrid.addEventListener('click', onCardClick);
+  if (inspRefGrid) inspRefGrid.addEventListener('click', onCardClick);
   const hookView = $id('v-hooks');
   const audioView = $id('sec-fyp-audio');
   if (hookView) hookView.addEventListener('click', onChipClick);
@@ -729,6 +811,8 @@
     const root = doc && typeof doc === 'object' ? doc : {};
     shortlist = Array.isArray(root.shortlist) ? root.shortlist.filter((x) => x && typeof x === 'object') : [];
     const ref = root.reference && typeof root.reference === 'object' ? root.reference : {};
+    refSaved = Array.isArray(ref.saved) ? ref.saved.filter((x) => x && typeof x === 'object') : [];
+    refInsp = Array.isArray(ref.inspiration) ? ref.inspiration.filter((x) => x && typeof x === 'object') : [];
     indexItems(shortlist);
     indexItems(ref.saved);
     indexItems(ref.inspiration);
@@ -778,12 +862,14 @@
         const p = posts[code] || {};
         const aspect = Number(p.aspect) || Number(p.crop && p.crop.card_aspect) || 0;
         if (aspect > 0) rememberAspect(code, Math.round(aspect * 1000), 1000);
+        rememberThumb(code, p.thumb);
       });
     }
     if (manifest && typeof manifest === 'object' && !Array.isArray(manifest)) {
       Object.keys(manifest).forEach((code) => {
         const m = manifest[code] || {};
         if (m.width && m.height) rememberAspect(code, m.width, m.height);
+        rememberThumb(code, m.thumb);
       });
     }
     const sub = $id('fyp-sub');

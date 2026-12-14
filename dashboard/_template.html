@@ -477,6 +477,8 @@ select:hover{border-color:var(--teal)}
   font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);pointer-events:none}
 .media.fyp-media.playing{aspect-ratio:var(--fyp-ar, 9/16)}
 .media.fyp-media.playing .vid{aspect-ratio:var(--fyp-ar, 9/16)}
+.media.fyp-media .fyp-cover{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.media.fyp-media.playing .fyp-cover{display:none}
 .found{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--faint);letter-spacing:.02em}
 .showing{margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
 .sec-count{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--faint);letter-spacing:.06em;text-transform:uppercase}
@@ -668,6 +670,14 @@ select:hover{border-color:var(--teal)}
         <p class="showing" id="fyp-showing"></p>
       </div>
       <div class="grid" id="fyp-grid"></div>
+      <div class="sec" id="fyp-ref-saved" hidden>
+        <h2>Saved reference</h2>
+        <div class="grid" id="fyp-ref-saved-grid"></div>
+      </div>
+      <div class="sec" id="fyp-ref-insp" hidden>
+        <h2>Inspiration</h2>
+        <div class="grid" id="fyp-ref-insp-grid"></div>
+      </div>
     </section>
     <!-- FYP discards (tab hidden; Discard on a card still writes this state) -->
     <section class="view hidden view-retired" id="v-discarded">
