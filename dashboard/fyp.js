@@ -299,9 +299,23 @@
     if (src) thumbByCode[code] = src;
   }
 
+  // Swipe-file stills (watchlist examples) live at the dashboard root, not under fyp/.
+  function boardThumb(url) {
+    let live = null;
+    try { live = window.fypBoardPost && window.fypBoardPost(url); } catch (e) { live = null; }
+    const rel = live && live.thumb;
+    if (!rel || typeof rel !== 'string') return '';
+    const p = rel.trim();
+    if (/^https?:\/\//i.test(p)) return p;
+    const clean = p.replace(/^\.\//, '');
+    if (!clean || clean.indexOf('..') !== -1 || clean.charAt(0) === '/') return '';
+    return clean;
+  }
+
   function thumbFor(url) {
     const code = codeOf(url);
-    return (code && thumbByCode[code]) || '';
+    if (code && thumbByCode[code]) return thumbByCode[code];
+    return boardThumb(url);
   }
 
   function aspectOf(url) {

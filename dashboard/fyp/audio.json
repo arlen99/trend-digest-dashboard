@@ -1,100 +1,64 @@
 {
- "updated": "2026-12-13T15:47:07+08:00",
- "scanned_posts": 45,
- "posts_with_audio_metadata": 41,
- "posts_fingerprinted": 44,
- "identified_audio_count": 35,
- "min_unique_accounts": 3,
- "popular": [
+ "updated": "2026-12-14T22:11:57+08:00",
+ "scanned_posts": 58,
+ "scanned_by_source": {
+  "fyp": 11,
+  "watchlist": 47
+ },
+ "posts_with_audio_metadata": 56,
+ "posts_fingerprinted": 33,
+ "identified_audio_count": 2,
+ "tracks": [
   {
-   "title": "Have You Ever Seen The Rain (Mono Single)",
-   "artist": "Creedence Clearwater Revival",
+   "title": "Original audio",
+   "artist": "desp.l",
    "audio_id": null,
-   "track_key": "69a8fa0be7",
+   "track_key": "1968994cc2",
    "labels_seen": [
-    "Creedence Clearwater Revival — Have You Ever Seen The Rain (Mono Single)",
-    "amdshutter — Original audio",
-    "kierancarew — Original audio",
-    "reiserucksack — Mix: amdshutter • Original audio | Creedence Clearwater Revival • Have You Ever Seen The Rain (Mono Single)"
-   ],
-   "unique_accounts": 4,
-   "post_count": 4,
-   "matched_by": [
-    "audio fingerprint",
-    "embed metadata"
-   ],
-   "posts": [
-    {
-     "url": "https://www.instagram.com/p/DZ3Nu6agZ5U/",
-     "creator": "natalymotta",
-     "code": "DZ3Nu6agZ5U",
-     "ig_label": "Creedence Clearwater Revival — Have You Ever Seen The Rain (Mono Single)",
-     "week": "2026-12-07"
-    },
-    {
-     "url": "https://www.instagram.com/reel/DcI3FGWtBhk/",
-     "creator": "amdshutter",
-     "code": "DcI3FGWtBhk",
-     "ig_label": "amdshutter — Original audio",
-     "week": "2026-12-07"
-    },
-    {
-     "url": "https://www.instagram.com/p/DfIqb94BBmw/",
-     "creator": "michellelucianoo",
-     "code": "DfIqb94BBmw",
-     "ig_label": "reiserucksack — Mix: amdshutter • Original audio | Creedence Clearwater Revival • Have You Ever Seen The Rain (Mono Single)",
-     "week": "2026-12-07"
-    },
-    {
-     "url": "https://www.instagram.com/reel/DfXBvbZTxL3/",
-     "creator": "kierancarew",
-     "code": "DfXBvbZTxL3",
-     "ig_label": "kierancarew — Original audio",
-     "week": "2026-12-07"
-    }
-   ]
-  }
- ],
- "near_threshold": [
-  {
-   "title": "STORM II",
-   "artist": "GENER8ION, Yung Lean",
-   "audio_id": null,
-   "track_key": "1ae5f612eb",
-   "labels_seen": [
-    "GENER8ION, Yung Lean — STORM II"
+    "carlosluna.films — Original audio",
+    "desp.l — Original audio"
    ],
    "unique_accounts": 2,
-   "post_count": 2,
+   "post_count": 3,
    "matched_by": [
     "audio fingerprint",
     "embed metadata"
    ],
    "posts": [
     {
-     "url": "https://www.instagram.com/reel/Dd7cydTvQzF/",
-     "creator": "isaiahjwalter",
-     "code": "Dd7cydTvQzF",
-     "ig_label": "GENER8ION, Yung Lean — STORM II",
+     "url": "https://www.instagram.com/reel/DZ2KjKjoMbE/",
+     "creator": "desp.l",
+     "code": "DZ2KjKjoMbE",
+     "source": "fyp",
+     "ig_label": "desp.l — Original audio",
      "week": "2026-12-07"
     },
     {
-     "url": "https://www.instagram.com/p/DgFtNLKMCNE/",
-     "creator": "dan.j.hayes",
-     "code": "DgFtNLKMCNE",
-     "ig_label": "GENER8ION, Yung Lean — STORM II",
+     "url": "https://www.instagram.com/reel/De7SuToxTKg/",
+     "creator": "carlosluna.films",
+     "code": "De7SuToxTKg",
+     "source": "fyp",
+     "ig_label": "carlosluna.films — Original audio",
+     "week": "2026-12-14"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgNsDfuxx30/",
+     "creator": "carlosluna.films",
+     "code": "DgNsDfuxx30",
+     "source": "fyp",
+     "ig_label": "carlosluna.films — Original audio",
      "week": "2026-12-07"
     }
    ]
   },
   {
-   "title": "Solace",
-   "artist": "Txmy",
+   "title": "Original audio",
+   "artist": "uliqpash",
    "audio_id": null,
-   "track_key": "0f29cbbd7b",
+   "track_key": "60f7bd422d",
    "labels_seen": [
-    "Txmy — Solace",
-    "robert.stn — Original audio"
+    "dario.explore — Original audio",
+    "uliqpash — Original audio"
    ],
    "unique_accounts": 2,
    "post_count": 2,
@@ -103,23 +67,109 @@
    ],
    "posts": [
     {
-     "url": "https://www.instagram.com/reel/DaVTHO_MQPO/",
-     "creator": "phillippfeiffer_",
-     "code": "DaVTHO_MQPO",
-     "ig_label": "Txmy — Solace",
+     "url": "https://www.instagram.com/reel/DgcnM17Tw3f/",
+     "creator": "uliqpash",
+     "code": "DgcnM17Tw3f",
+     "source": "fyp",
+     "ig_label": "uliqpash — Original audio",
+     "week": "2026-12-14"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgxA8DmT2n7/",
+     "creator": "dario.explore",
+     "code": "DgxA8DmT2n7",
+     "source": "watchlist",
+     "ig_label": "dario.explore — Original audio",
+     "week": "2026-12-14"
+    }
+   ]
+  }
+ ],
+ "min_unique_accounts": 3,
+ "popular": [],
+ "near_threshold": [
+  {
+   "title": "Original audio",
+   "artist": "desp.l",
+   "audio_id": null,
+   "track_key": "1968994cc2",
+   "labels_seen": [
+    "carlosluna.films — Original audio",
+    "desp.l — Original audio"
+   ],
+   "unique_accounts": 2,
+   "post_count": 3,
+   "matched_by": [
+    "audio fingerprint",
+    "embed metadata"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DZ2KjKjoMbE/",
+     "creator": "desp.l",
+     "code": "DZ2KjKjoMbE",
+     "source": "fyp",
+     "ig_label": "desp.l — Original audio",
      "week": "2026-12-07"
     },
     {
-     "url": "https://www.instagram.com/reel/DgVUmU0Ioq4/",
-     "creator": "robert.stn",
-     "code": "DgVUmU0Ioq4",
-     "ig_label": "robert.stn — Original audio",
+     "url": "https://www.instagram.com/reel/De7SuToxTKg/",
+     "creator": "carlosluna.films",
+     "code": "De7SuToxTKg",
+     "source": "fyp",
+     "ig_label": "carlosluna.films — Original audio",
+     "week": "2026-12-14"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgNsDfuxx30/",
+     "creator": "carlosluna.films",
+     "code": "DgNsDfuxx30",
+     "source": "fyp",
+     "ig_label": "carlosluna.films — Original audio",
      "week": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "title": "Original audio",
+   "artist": "uliqpash",
+   "audio_id": null,
+   "track_key": "60f7bd422d",
+   "labels_seen": [
+    "dario.explore — Original audio",
+    "uliqpash — Original audio"
+   ],
+   "unique_accounts": 2,
+   "post_count": 2,
+   "matched_by": [
+    "audio fingerprint"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DgcnM17Tw3f/",
+     "creator": "uliqpash",
+     "code": "DgcnM17Tw3f",
+     "source": "fyp",
+     "ig_label": "uliqpash — Original audio",
+     "week": "2026-12-14"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgxA8DmT2n7/",
+     "creator": "dario.explore",
+     "code": "DgxA8DmT2n7",
+     "source": "watchlist",
+     "ig_label": "dario.explore — Original audio",
+     "week": "2026-12-14"
     }
    ]
   }
  ],
  "fingerprint_links": [
+  {
+   "a": "DZ2KjKjoMbE",
+   "b": "De7SuToxTKg",
+   "aligned_hashes": 215
+  },
   {
    "a": "DZ3Nu6agZ5U",
    "b": "DcI3FGWtBhk",
@@ -164,15 +214,21 @@
    "a": "DgG5OKWNRQA",
    "b": "DgJ1R18hoSX",
    "aligned_hashes": 2247
+  },
+  {
+   "a": "DgcnM17Tw3f",
+   "b": "DgxA8DmT2n7",
+   "aligned_hashes": 362
   }
  ],
  "metadata_source": [
   "Instagram public embed (/embed/captioned/) field clips_music_attribution_info: artist_name, song_name, uses_original_audio. Instagram does not expose an audio_id publicly, so audio_id is null; tracks are keyed by (artist, song) for licensed music and by original creator for 'Original audio'.",
+  "Watchlist posts whose embed has no music field fall back to the audio song/artist TikHub returned for the post (same labels, same keying).",
   "'Mix:' labels (e.g. 'Mix: amdshutter • Original audio | Artist • Song') are split into their component sounds.",
   "Local audio fingerprint (spectral peak-pair hashes over the first 60s) links posts whose sound matches even when Instagram labels each as its own 'Original audio'. Threshold: >=25 time-aligned hash matches.",
   "yt-dlp --dump-json (public, no cookies) was checked and returns no track/artist fields for Instagram."
  ],
- "weekOf": "2026-12-07",
+ "weekOf": "2026-12-14",
  "format": {
   "name": "cumulative-v1",
   "weekOf": "ISO Monday opening the digest week (the same key as the dashboard week selector, e.g. 2026-12-07 for Dec 7–13).",
@@ -296,6 +352,94 @@
        "code": "DgVUmU0Ioq4",
        "ig_label": "robert.stn — Original audio",
        "week": "2026-12-07"
+      }
+     ]
+    }
+   ]
+  },
+  "2026-12-14": {
+   "updated": "2026-12-14T22:11:57+08:00",
+   "scanned_posts": 58,
+   "scanned_by_source": {
+    "fyp": 11,
+    "watchlist": 47
+   },
+   "posts_with_audio_metadata": 56,
+   "posts_fingerprinted": 33,
+   "identified_audio_count": 2,
+   "tracks": [
+    {
+     "title": "Original audio",
+     "artist": "desp.l",
+     "audio_id": null,
+     "track_key": "1968994cc2",
+     "labels_seen": [
+      "carlosluna.films — Original audio",
+      "desp.l — Original audio"
+     ],
+     "unique_accounts": 2,
+     "post_count": 3,
+     "matched_by": [
+      "audio fingerprint",
+      "embed metadata"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DZ2KjKjoMbE/",
+       "creator": "desp.l",
+       "code": "DZ2KjKjoMbE",
+       "source": "fyp",
+       "ig_label": "desp.l — Original audio",
+       "week": "2026-12-07"
+      },
+      {
+       "url": "https://www.instagram.com/reel/De7SuToxTKg/",
+       "creator": "carlosluna.films",
+       "code": "De7SuToxTKg",
+       "source": "fyp",
+       "ig_label": "carlosluna.films — Original audio",
+       "week": "2026-12-14"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DgNsDfuxx30/",
+       "creator": "carlosluna.films",
+       "code": "DgNsDfuxx30",
+       "source": "fyp",
+       "ig_label": "carlosluna.films — Original audio",
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "title": "Original audio",
+     "artist": "uliqpash",
+     "audio_id": null,
+     "track_key": "60f7bd422d",
+     "labels_seen": [
+      "dario.explore — Original audio",
+      "uliqpash — Original audio"
+     ],
+     "unique_accounts": 2,
+     "post_count": 2,
+     "matched_by": [
+      "audio fingerprint"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DgcnM17Tw3f/",
+       "creator": "uliqpash",
+       "code": "DgcnM17Tw3f",
+       "source": "fyp",
+       "ig_label": "uliqpash — Original audio",
+       "week": "2026-12-14"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DgxA8DmT2n7/",
+       "creator": "dario.explore",
+       "code": "DgxA8DmT2n7",
+       "source": "watchlist",
+       "ig_label": "dario.explore — Original audio",
+       "week": "2026-12-14"
       }
      ]
     }
