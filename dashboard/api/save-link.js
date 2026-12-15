@@ -321,8 +321,12 @@ module.exports = async (req, res) => {
     return;
   }
 
-  const pass = req.headers["x-edit-secret"] || (req.query && req.query.secret);
-  if (pass !== secret) { res.status(401).json({ error: "unauthorized" }); return; }
+  // Spaces and invisible characters that pasting adds (iPhone Shortcuts especially) are
+  // dropped before comparing. A refusal says how many characters arrived — the sender
+  // knows what it meant to send, so this shows a stray character without revealing anything.
+  const clean = (v) => String(v || "").replace(/[\u200B-\u200D\u2060\uFEFF]/g, "").trim();
+  const pass = clean(req.headers["x-edit-secret"] || (req.query && req.query.secret));
+  if (pass !== clean(secret)) { res.status(401).json({ error: "unauthorized", received_chars: pass.length }); return; }
 
   try {
     if (req.method === "GET") {
