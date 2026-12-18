@@ -2656,6 +2656,1429 @@
    "video_expires": null,
    "mp4_present": false,
    "fetched_at": "2026-12-14T21:30:13+08:00"
+  },
+  "Den4gVjBHIi": {
+   "code": "Den4gVjBHIi",
+   "url": "https://www.instagram.com/reel/Den4gVjBHIi/",
+   "embed": "https://www.instagram.com/reel/Den4gVjBHIi/embed/",
+   "kind": "reel",
+   "where": "shortlist",
+   "owner": "liliandkai",
+   "status": "watch_on_instagram",
+   "media_type": "GraphVideo",
+   "aspect_source": "assumed 9:16",
+   "aspect": 0.5625,
+   "aspect_class": "vertical 9:16",
+   "frame_pad_pct": 125.0,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.1484,
+     "w": 0.7031,
+     "y_px": 54,
+     "h": 1.247
+    },
+    "card_aspect": 0.5625,
+    "video_box": {
+     "y": 0.0,
+     "h": 1.25
+    },
+    "bar": {
+     "y": 1.25,
+     "h_px": 44
+    },
+    "bar_overlaps_video": false,
+    "video_visible_if_bar_cropped": 1.0,
+    "bar_hidden_by_crop": true
+   },
+   "needs_download": true,
+   "mode": "mp4",
+   "mode_reason": "Instagram forces playback on its own site (embed shows 'Watch on Instagram', no video link)",
+   "thumb": "thumbs/Den4gVjBHIi.jpg",
+   "thumb_w": 720,
+   "thumb_h": 1280,
+   "thumb_source": "video-frame (downloaded mp4)",
+   "thumb_url": "https://scontent-sin2-1.cdninstagram.com/v/t51.82787-15/849588582_18130869992500036_2959780505973770047_n.jpg?stp=dst-jpg_e35_p1080x1080_sh2.08_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDAxMDQyMjUwNTk2MDY2NTYzNDE4MTMwODY5OTg5NTAwMDM2.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEyMTcuc2RyLnZpZGVvX3VzZXJfdXBsb2FkZWRfdGh1bWJuYWlsLkMzLiFBYUNRcEFOVWF1eSJ9&_nc_ohc=v1FbxXDYKQ4Q7kNvwFjXllp&_nc_oc=AdocYpHZ5NxEarTyPDHtCzhd2P_DKOVC8Rf1z17cqb0G1YLXTzvK9vnPocVT5PbRKjLeHoubWPkseqLsBbwVTVy7&_nc_zt=23&_nc_ht=scontent-sin2-1.cdninstagram.com&_nc_gid=ZRYjIdR-ubNJWN7koHC-Vg&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUMJQQAAAA&oh=00_AQW6X0gVUxF5k14ZOSHh8X7kbTADqJ01OBDY-AwQZ4qNjg&oe=6B2A7E0E",
+   "video_url": null,
+   "video_expires": null,
+   "mp4_present": true,
+   "fetched_at": "2026-12-18T10:58:51+08:00"
+  },
+  "DhDRF8wxtXa": {
+   "code": "DhDRF8wxtXa",
+   "url": "https://www.instagram.com/reel/DhDRF8wxtXa/",
+   "embed": "https://www.instagram.com/reel/DhDRF8wxtXa/embed/",
+   "kind": "reel",
+   "where": "shortlist",
+   "owner": "i.fellasleepamidtheflowers",
+   "status": "playable",
+   "media_type": "GraphVideo",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.7778,
+   "aspect_class": "landscape 16:9",
+   "frame_pad_pct": 56.25,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.5595
+    },
+    "card_aspect": 1.7778,
+    "video_box": {
+     "y": 0.3438,
+     "h": 0.5625
+    },
+    "bar": {
+     "y": 0.5625,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.389,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "embed puts the 'View more on Instagram' bar across the middle of a landscape 16:9 video; no crop can hide it, so the video link from the embed page is played natively",
+   "thumb": "thumbs/DhDRF8wxtXa.jpg",
+   "thumb_w": 1080,
+   "thumb_h": 608,
+   "thumb_source": "video-frame",
+   "thumb_url": "https://scontent-sin6-3.cdninstagram.com/v/t51.82787-15/958132817_18450074290180003_6343392636381159726_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDE1OTI2NTE5NDQ5NzQ5ODE4NDUwMDc0Mjg3MTgwMDAz.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFhQ1F2a3JzX29XIn0%3D&_nc_ohc=hNAJtEaW-0kQ7kNvwE-Cczj&_nc_oc=Ados2w_ea5O9iczy-Osqmznl6LLoQM5pUA-B9ywnplrj5VIJga2hCEmuYQm0Hgg35NIIu1Dvq6iJdsRqPJ6HDjIk&_nc_zt=23&_nc_ht=scontent-sin6-3.cdninstagram.com&_nc_gid=tD1ENhB92Ep8jdumbCZWgw&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQUilmiKiI7Dy-0jGwBokGZ1CeREq7iKenL4mcssVN4wpA&oe=6B2A6960",
+   "video_url": "https://scontent-sin6-2.cdninstagram.com/o1/v/t2/f2/m86/AQP6e4Q9UrtLcMb8K4ncRlDTAdAkhAgi7DIXyTIzXdlmVv1_q8IQWaqlWubX9GjR4NjBF3mUT_0kJ6FwbRJJIODd0aL3pIlWt09gGiw.mp4?_nc_cat=109&_nc_sid=5e9851&_nc_ht=scontent-sin6-2.cdninstagram.com&_nc_ohc=XBtehVoU29YQ7kNvwH8twDH&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuMTI4MC5kYXNoX2Jhc2VsaW5lXzFfdjEiLCJ4cHZfYXNzZXRfaWQiOjIzNjc0MzQ1NDA3NTg0NzcsImFzc2V0X2FnZV9kYXlzIjowLCJ2aV91c2VjYXNlX2lkIjoxMDA5OSwiZHVyYXRpb25fcyI6MTksInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=7fb9ceaba2e9d8c7&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC81QUNGMDFFOTlBNDQ0Njc5OUQ5NzRCODU5QzFBRUU4N192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0FCRUQyODJGOTZBNjQyOUQ4NkFCMzAxNTlDRTk5NUU3X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaa16Xt6cq0CBUCKAJDMywXQDNcKPXCj1wYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=tD1ENhB92Ep8jdumbCZWgw&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U55S1gRHh8cnNsXI_LIfHqlUc27uw_K2In1uY8hgLGEIePVxBmwzR9Cu3v6UKXMXYhec5xbry9mcOO903sqKYpWpEr-IUICF5CDoEXaevgnikFmWFIG6OwrcRtc&oh=00_AQWjaCG16e4auZWvV-kGPH7iiykkwbvq_XvcuhIsYN48rA&oe=6B266E36",
+   "video_expires": 1797680694,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T10:58:55+08:00"
+  },
+  "DghWK7oTObD": {
+   "code": "DghWK7oTObD",
+   "url": "https://www.instagram.com/reel/DghWK7oTObD/",
+   "embed": "https://www.instagram.com/reel/DghWK7oTObD/embed/",
+   "kind": "reel",
+   "where": "shortlist",
+   "owner": "septianariefr",
+   "status": "playable",
+   "media_type": "GraphVideo",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.3333,
+   "aspect_class": "landscape 4:3",
+   "frame_pad_pct": 75.0,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.747
+    },
+    "card_aspect": 1.3333,
+    "video_box": {
+     "y": 0.25,
+     "h": 0.75
+    },
+    "bar": {
+     "y": 0.75,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.667,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "embed puts the 'View more on Instagram' bar across the middle of a landscape 4:3 video; no crop can hide it, so the video link from the embed page is played natively",
+   "thumb": "thumbs/DghWK7oTObD.jpg",
+   "thumb_w": 960,
+   "thumb_h": 720,
+   "thumb_source": "video-frame",
+   "thumb_url": "https://scontent-sin6-2.cdninstagram.com/v/t51.82787-15/942886081_18391244464239758_4093072608192730594_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NDYxMTQ0ODYwMDMyMzc3OTE4MzkxMjQ0NDYxMjM5NzU4.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl91cGxvYWRlZF90aHVtYm5haWwuQzMuIUFhQ1F2a3JzX29XIn0%3D&_nc_ohc=RvH49k_-khkQ7kNvwGcrXAq&_nc_oc=Adrwa4lLS-0k0BcuAcIeh7uYuv_9nOP6r0S1oJsbz5Yx38R2mKO9HGUendU-9hUCOCEYU23h_YCabI7e0W0ePXQb&_nc_zt=23&_nc_ht=scontent-sin6-2.cdninstagram.com&_nc_gid=EtpkjQQWT2NJHF8XvmHrxw&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUMJQQAAAA&oh=00_AQVyo2gzE9fj2JDZwmWwTEaKbKI17w-r37ap5euFReK_eQ&oe=6B2A8117",
+   "video_url": "https://scontent-sin11-1.cdninstagram.com/o1/v/t2/f2/m86/AQNG7qfoLmcqZoJCk0WEneoR2LTas5cA6O4o3hwfqGmhav7nUaMB01FIq6y4YO_jBFgUZIjnSNwOZVQUjxo168sy71QqkhPvknlCdVo.mp4?_nc_cat=111&_nc_sid=5e9851&_nc_ht=scontent-sin11-1.cdninstagram.com&_nc_ohc=et6RmHL83kwQ7kNvwEPCUFB&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuOTYwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTg2MjMzMjYwNDY4NDQxMCwiYXNzZXRfYWdlX2RheXMiOjEzLCJ2aV91c2VjYXNlX2lkIjoxMDA5OSwiZHVyYXRpb25fcyI6MjUsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=ea6e8ad2f2642048&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC8yQjY2QUE2Q0EzNTY0ODc5QjlFMzk5MTEzQUJBMTY2NV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzFDMjdDN0YxMDRCRjQxQUVBRkE0NUY5QTQ3QjY2Q0ZCX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACb04diVg_LOBhUCKAJDMywXQDlKfvnbItEYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=EtpkjQQWT2NJHF8XvmHrxw&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U5tqGTbAfXo0sdglmijv5x1R0ncygIOccnwXG-6C2CSmg7nYhicSxBj_eUBdkU-9X1fPfXB-J7iXuPfSzhQGnjjgFc393rdNS3zYEIR868nrk1qpQrWFiRlHMbw&oh=00_AQX_ZEipjPI1V5cTM8iQ0KNTcwngM1yFIsb3FMdszV8Uqw&oe=6B267D08",
+   "video_expires": 1797684488,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T10:58:59+08:00"
+  },
+  "DgZitGOT7F1": {
+   "code": "DgZitGOT7F1",
+   "url": "https://www.instagram.com/reel/DgZitGOT7F1/",
+   "embed": "https://www.instagram.com/reel/DgZitGOT7F1/embed/",
+   "kind": "reel",
+   "where": "shortlist",
+   "owner": "septianariefr",
+   "status": "playable",
+   "media_type": "GraphVideo",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.3333,
+   "aspect_class": "landscape 4:3",
+   "frame_pad_pct": 75.0,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.747
+    },
+    "card_aspect": 1.3333,
+    "video_box": {
+     "y": 0.25,
+     "h": 0.75
+    },
+    "bar": {
+     "y": 0.75,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.667,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "embed puts the 'View more on Instagram' bar across the middle of a landscape 4:3 video; no crop can hide it, so the video link from the embed page is played natively",
+   "thumb": "thumbs/DgZitGOT7F1.jpg",
+   "thumb_w": 960,
+   "thumb_h": 720,
+   "thumb_source": "video-frame",
+   "thumb_url": "https://scontent-sin6-2.cdninstagram.com/v/t51.82787-15/939375531_18390862483239758_4857941210359467967_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=111&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MjQxNDc3MzE4MjExNjIxMzE4MzkwODYyNDc3MjM5NzU4.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFhQ1F2a3JzX29XIn0%3D&_nc_ohc=2kxBhE31BY8Q7kNvwEQQDom&_nc_oc=AdrH_VrKjXYQe4EQdLdXGLJJZiVWaXoMGIyQUTlYvfHdCPT26U_eMt8YFItXJeqxPspt5x-soUrQ1eHlZ4VfdzG-&_nc_zt=23&_nc_ht=scontent-sin6-2.cdninstagram.com&_nc_gid=XuDUVJfJGLdZKMsknNv4Ww&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQUTVvxilP5hXpyxJl3y5aZkumbMnQJzVE5zSwvyEN43tg&oe=6B2A8202",
+   "video_url": "https://scontent-sin2-3.cdninstagram.com/o1/v/t2/f2/m86/AQMQqufW1emM0bLTA0Jp6f8AXrhP9HKdULTjfIrKFEQpUXqYCuvt-BhOVmZgzC_v_wnIBA0buWDoCQpd9iZs4fAzEhF4M1qTuiO8rsE.mp4?_nc_cat=102&_nc_sid=5e9851&_nc_ht=scontent-sin2-3.cdninstagram.com&_nc_ohc=cPbjt4JwUXcQ7kNvwG31aAa&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuOTYwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTE0MjA4MzQ3MjAyNjUxOSwiYXNzZXRfYWdlX2RheXMiOjE2LCJ2aV91c2VjYXNlX2lkIjoxMDA5OSwiZHVyYXRpb25fcyI6MjIsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=f54d4d403c9e646b&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC80OTYzQTA2QkMyN0E0QTU1OENDQTk2M0QyMDI3RUEzQ192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzVCRkZBNEI4OEU5NjQxMTlBN0U2MTc1MDA4QTAwNDM4X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaurrv6gK6HBBUCKAJDMywXQDaqfvnbItEYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=XuDUVJfJGLdZKMsknNv4Ww&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U8U3NXpwzoRCVMd5Db3tiRK1utgcAdOQA5xDZSNfEb8tYfl_c1RRFs8t6aRTFpVa5WJOe76oG50IotVKjSunRSY5jOl9eo0wiNBmpc7J8cW-Ts8VieoCg3DVIaQ&oh=00_AQXtkelJRxTemINkZapb3NTNnVQ983TWbYiWzhpGVdfFJw&oe=6B2697E3",
+   "video_expires": 1797691363,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T10:59:03+08:00"
+  },
+  "De41YvfhTyQ": {
+   "code": "De41YvfhTyQ",
+   "url": "https://www.instagram.com/reel/De41YvfhTyQ/",
+   "embed": "https://www.instagram.com/reel/De41YvfhTyQ/embed/",
+   "kind": "reel",
+   "where": "shortlist",
+   "owner": "adnvnee",
+   "status": "playable",
+   "media_type": "GraphVideo",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.3333,
+   "aspect_class": "landscape 4:3",
+   "frame_pad_pct": 75.0,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.747
+    },
+    "card_aspect": 1.3333,
+    "video_box": {
+     "y": 0.25,
+     "h": 0.75
+    },
+    "bar": {
+     "y": 0.75,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.667,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "embed puts the 'View more on Instagram' bar across the middle of a landscape 4:3 video; no crop can hide it, so the video link from the embed page is played natively",
+   "thumb": "thumbs/De41YvfhTyQ.jpg",
+   "thumb_w": 960,
+   "thumb_h": 720,
+   "thumb_source": "video-frame",
+   "thumb_url": "https://scontent-sin6-2.cdninstagram.com/v/t51.82787-15/867729126_18388730032230638_7526677575581325994_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDAxNTE5Mzg2NDUyODAxODU3NjE4Mzg4NzMwMDI5MjMwNjM4.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFhQ1F2a3JzX29XIn0%3D&_nc_ohc=5Fvl-hzqWU4Q7kNvwFLzhEt&_nc_oc=AdqDhVAi441DTeiod2uWag0HXweFAo0Y3a-Chbexw2EarvGLi8df-HzXEZwSnCkA_tm2WYq2gLA_QGJSGrq88XWV&_nc_zt=23&_nc_ht=scontent-sin6-2.cdninstagram.com&_nc_gid=v6QuxO4n-4xBb7_f_S3eQA&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQWgeGGnvVKBpTWbYGHRslIig_qSbDWWA7cz_rjDwEUNbw&oe=6B2A87F2",
+   "video_url": "https://scontent-sin2-1.cdninstagram.com/o1/v/t2/f2/m86/AQPlvP5lwG233UB-HcB3Zef4sLNpiQSUtTfbh8qjbTDGIws2hqBa_TyKXg87nd1NV6i7l1rYeePme4-Y1wwvLoA1DRX4dkxh6OsUpMY.mp4?_nc_cat=111&_nc_sid=5e9851&_nc_ht=scontent-sin2-1.cdninstagram.com&_nc_ohc=yKbGPN9STYkQ7kNvwGRmanK&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuOTYwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTY5MjQyMjQ5MjUwMzIyMSwiYXNzZXRfYWdlX2RheXMiOjU0LCJ2aV91c2VjYXNlX2lkIjoxMDA5OSwiZHVyYXRpb25fcyI6MjMsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=e70103b45d87731b&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC8wNDI5NDIwRTU3QjE0MTUzOUU5ODA2RDk1MTg4NTcxRF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzVGQjBCQzlCRTk5MjRBNEU5NEFFMjQ5MTIyMkJCRDc0X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbq8s2X-s-BBhUCKAJDMywXQDcAAAAAAAAYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=v6QuxO4n-4xBb7_f_S3eQA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U6U-fgCOvCJvwDLbC215CXWUxl1aT0UpSUCzL9hjYWMbxZshI7AOIhvLRFdU22-KSbisFvjtS1tkEKgCiOKprm-dsfipJC0ikZ9DFhHtwMbmjAcS0407kgrJ9Zk&oh=00_AQXf3kN8RW0oSNtW8Q6zA19WlT6jjqfkh7iqYX48Wnuwug&oe=6B2680CC",
+   "video_expires": 1797685452,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T10:59:07+08:00"
+  },
+  "Dg5KLQRRBk3": {
+   "code": "Dg5KLQRRBk3",
+   "url": "https://www.instagram.com/reel/Dg5KLQRRBk3/",
+   "embed": "https://www.instagram.com/reel/Dg5KLQRRBk3/embed/",
+   "kind": "reel",
+   "where": "shortlist",
+   "owner": "framed_byfinn",
+   "status": "watch_on_instagram",
+   "media_type": "GraphVideo",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.7778,
+   "aspect_class": "landscape 16:9",
+   "frame_pad_pct": 56.25,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.5595
+    },
+    "card_aspect": 1.7778,
+    "video_box": {
+     "y": 0.3438,
+     "h": 0.5625
+    },
+    "bar": {
+     "y": 0.5625,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.389,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": true,
+   "mode": "mp4",
+   "mode_reason": "Instagram forces playback on its own site (embed shows 'Watch on Instagram', no video link)",
+   "thumb": "thumbs/Dg5KLQRRBk3.jpg",
+   "thumb_w": 1080,
+   "thumb_h": 608,
+   "thumb_source": "video-frame (downloaded mp4)",
+   "thumb_url": "https://scontent-sin6-1.cdninstagram.com/v/t51.82787-15/958215876_1197560959453325_1477025836801343486_n.jpg?stp=dst-jpg_e35_p1080x1080_sh2.08_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MTMxNDA5MzY0NTM3MTcwMzExOTc1NjA5NTYxMTk5OTI%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEyMTcuc2RyLnZpZGVvX3VzZXJfdXBsb2FkZWRfdGh1bWJuYWlsLkMzLiFBYUNRcEFOVWF1eSJ9&_nc_ohc=ztBePLt5GxAQ7kNvwGjSmNS&_nc_oc=Adp7lHpiZG_xeYiwlOU5yz3gl6uSKunkyOKwTS79IQPvTfTLL40WhoPVclVyf8xh028JX5lPPFdGqnd-46oJFKUO&_nc_zt=23&_nc_ht=scontent-sin6-1.cdninstagram.com&_nc_gid=HLqOiwGpsqxf9gfgWEEr9g&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUMJQQAAAA&oh=00_AQVX983TYGc6KYbmd5ZnNIR2BNzgqJm1NHAS1RlWMbmOsw&oe=6B2A7830",
+   "video_url": null,
+   "video_expires": null,
+   "mp4_present": true,
+   "fetched_at": "2026-12-18T10:59:10+08:00"
+  },
+  "DfZQp8pP0eD": {
+   "code": "DfZQp8pP0eD",
+   "url": "https://www.instagram.com/p/DfZQp8pP0eD/",
+   "embed": "https://www.instagram.com/p/DfZQp8pP0eD/embed/",
+   "kind": "p",
+   "where": "shortlist",
+   "owner": "eeliiso",
+   "status": "playable",
+   "media_type": "GraphVideo",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.5,
+   "aspect_class": "landscape 3:2",
+   "frame_pad_pct": 66.666666666667,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.6637
+    },
+    "card_aspect": 1.5,
+    "video_box": {
+     "y": 0.2917,
+     "h": 0.6667
+    },
+    "bar": {
+     "y": 0.6667,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.563,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "embed puts the 'View more on Instagram' bar across the middle of a landscape 3:2 video; no crop can hide it, so the video link from the embed page is played natively",
+   "thumb": "thumbs/DfZQp8pP0eD.jpg",
+   "thumb_w": 1080,
+   "thumb_h": 720,
+   "thumb_source": "video-frame",
+   "thumb_url": "https://scontent-sin2-3.cdninstagram.com/v/t51.82787-15/902591798_18575070235072394_5002011817281889203_n.jpg?stp=dst-jpg_e35_p1080x1080_sh2.08_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDAyNDMyMDk5MzM5MTQ5NTA0MzE4NTc1MDcwMjMyMDcyMzk0.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEyMTYuc2RyLnZpZGVvX3VzZXJfdXBsb2FkZWRfdGh1bWJuYWlsLkMzLiFBYUNRcEFOVWF1eSJ9&_nc_ohc=41j6OhvmVxYQ7kNvwGeOhVv&_nc_oc=AdrhL1lk8bhtIR4OM5l-wXRVZOMN4nL4juxH5ep7QPhRH440a8nIMCWTlTgdprUvRir0a_Zx2DFDkC5P22_vbMxR&_nc_zt=23&_nc_ht=scontent-sin2-3.cdninstagram.com&_nc_gid=kqCJE1tqO4UkYUUgvshqAQ&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUMJQQAAAA&oh=00_AQUFz_yAeHuXqVbgG_ZNrcW8qE4T5UpnJr2JdlWf6MCLZQ&oe=6B2A70A6",
+   "video_url": "https://scontent-sin11-2.cdninstagram.com/o1/v/t2/f2/m86/AQPeIG367OKHeAVxVUPrEUtth3nUG3ZirkKOy-XrcZmXsCyaelDN7OvuoikPvd1XOqLWiKxifLCUJiLonk2YdLrp1USoY5gSLe6CMbw.mp4?_nc_cat=102&_nc_sid=5e9851&_nc_ht=scontent-sin11-2.cdninstagram.com&_nc_ohc=ajHJa2B1EKsQ7kNvwEUzAdR&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuMTA4MC5kYXNoX2Jhc2VsaW5lXzFfdjEiLCJ4cHZfYXNzZXRfaWQiOjE0NjY5ODg1NjU1MjcxNDIsImFzc2V0X2FnZV9kYXlzIjo0MSwidmlfdXNlY2FzZV9pZCI6MTAwOTksImR1cmF0aW9uX3MiOjEyLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=f23b3a5a668a6ec0&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC8xMjRCNkY3OTZBOTE0NkNDQkMzOTU0NDY0NzZGQzQ4OV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0U3RDZGOTg0MUREMTQyMERBQ0NGNTcyRTlBRkUyQzgyX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbM6bPF_I2bBRUCKAJDMywXQCi7ZFocrAgYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=kqCJE1tqO4UkYUUgvshqAQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=UzEvSNBlR8mshDHr0ypT8ji5VMEr8CD-7v1jqJRGxWmfLj0JudEB4I5L_rD414wSLEswIradJHQvACXqMBZ0S5PmprJnFjr4eBKqKKOT4QU94FYW8kebQETnsDE&oh=00_AQW0hci_xOwxoO45JKcCGaON50LtOSo2n5TgJRXk2x0Jgg&oe=6B26970B",
+   "video_expires": 1797691147,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T10:59:13+08:00"
+  },
+  "DdtwySwoAbJ": {
+   "code": "DdtwySwoAbJ",
+   "url": "https://www.instagram.com/p/DdtwySwoAbJ/",
+   "embed": "https://www.instagram.com/p/DdtwySwoAbJ/embed/",
+   "kind": "p",
+   "where": "shortlist",
+   "owner": "hangschlitt",
+   "status": "watch_on_instagram",
+   "media_type": "GraphVideo",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.3333,
+   "aspect_class": "landscape 4:3",
+   "frame_pad_pct": 75.0,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.747
+    },
+    "card_aspect": 1.3333,
+    "video_box": {
+     "y": 0.25,
+     "h": 0.75
+    },
+    "bar": {
+     "y": 0.75,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.667,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": true,
+   "mode": "mp4",
+   "mode_reason": "Instagram forces playback on its own site (embed shows 'Watch on Instagram', no video link)",
+   "thumb": "thumbs/DdtwySwoAbJ.jpg",
+   "thumb_w": 960,
+   "thumb_h": 720,
+   "thumb_source": "video-frame (downloaded mp4)",
+   "thumb_url": "https://scontent-sin2-2.cdninstagram.com/v/t51.82787-15/820431673_18143954488605642_511338073131083628_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=Mzk5NDA2MzAwNjg5NzAxNDQ3MzE4MTQzOTU0NDg1NjA1NjQy.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFhQ1F2a3JzX29XIn0%3D&_nc_ohc=FAx04n4R-GUQ7kNvwH0t-rz&_nc_oc=AdrZwwgBEKXGCFBvI8YNH7Uu5USIsMxsD5yLUK_KptkaExaywMHyT822xbhpLWRWRDC7jpYLVr-8z28g-XsqYhDF&_nc_zt=23&_nc_ht=scontent-sin2-2.cdninstagram.com&_nc_gid=A6pUl7vTp601cq-02wogrA&_nc_ss=70389&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQXpuLc8PClqVPvnsya7kxtYfpo10HukT-fNHnLsVB2bVw&oe=6B2A8ACF",
+   "video_url": null,
+   "video_expires": null,
+   "mp4_present": true,
+   "fetched_at": "2026-12-18T10:59:16+08:00"
+  },
+  "DgqN-xViNT6": {
+   "code": "DgqN-xViNT6",
+   "url": "https://www.instagram.com/p/DgqN-xViNT6/",
+   "embed": "https://www.instagram.com/p/DgqN-xViNT6/embed/",
+   "kind": "p",
+   "where": "shortlist",
+   "owner": "justin_joseph_espejo",
+   "status": "playable",
+   "media_type": "GraphSidecar",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.3333,
+   "aspect_class": "landscape 4:3",
+   "frame_pad_pct": 75.0,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.747
+    },
+    "card_aspect": 1.3333,
+    "video_box": {
+     "y": 0.25,
+     "h": 0.75
+    },
+    "bar": {
+     "y": 0.75,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.667,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "embed puts the 'View more on Instagram' bar across the middle of a landscape 4:3 video; no crop can hide it, so the video link from the embed page is played natively",
+   "thumb": "thumbs/DgqN-xViNT6.jpg",
+   "thumb_w": 960,
+   "thumb_h": 720,
+   "thumb_source": "video-frame",
+   "thumb_url": "https://scontent-sin2-2.cdninstagram.com/v/t51.82787-15/939629797_18658465567053017_6385440207002277210_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzEwNjU3NDEzNTc0Nzk3OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci52aWRlb19maXJzdF9mcmFtZV90aHVtYm5haWwuQzMuIUFhQ1F2a3JzX29XIn0%3D&_nc_ohc=rsmtH0mvr6MQ7kNvwHr0PQN&_nc_oc=AdqVKBCGuzZ263c7HebBjd1LRYUXKH_smAHHVm2lYkiDJM3nImV-_3RztlpvVaKg3OKO4N4VZ1hUBzOOWeq7q2J1&_nc_zt=23&_nc_ht=scontent-sin2-2.cdninstagram.com&_nc_gid=tKzPUu36oeahX0FKrv1Dkg&_nc_ss=70789&_nc_ct=FQQlFBUKLDwVCBUKJQQAAAA&oh=00_AQU5dN97vBTcdrD3BeWJ-5aS7S6ueeLj9hId3FnMC2erWg&oe=6B2A8973",
+   "video_url": "https://scontent-sin6-1.cdninstagram.com/o1/v/t16/f2/m84/AQOLDN4hM6VKA0H0-FVhImhVgEUUOxiPYVjjAL1HaD3C5dWXpTiETMIwKhRclOHJRjDRRxEuYn92qTExWkB6R8nttJcnDtVtiamUxNI.mp4?_nc_cat=105&_nc_sid=5e9851&_nc_ht=scontent-sin6-1.cdninstagram.com&_nc_ohc=vrCjHTFq5LAQ7kNvwEET3Pn&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0FST1VTRUxfSVRFTS5DMy45NjAuZGFzaF9iYXNlbGluZV8xX3YxIiwieHB2X2Fzc2V0X2lkIjoxODY1ODQ2NTI3MzA1MzAxNywiYXNzZXRfYWdlX2RheXMiOjEwLCJ2aV91c2VjYXNlX2lkIjoxMDE0NiwiZHVyYXRpb25fcyI6NiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=89712e57949adc7e&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8zNkYxREYzMEREQjE0MzQxQTRBMkYzMjExQzkwMkM2QV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzhEMkI1RTREODI5NDRGQzQ4NjdBNThCRDg4Q0NBMjVGX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACay_buqz_GkQhUCKAJDMywXQBqAAAAAAAAYEmRhc2hfYmFzZWxpbmVfMV92MREAde4HZcSeAQA&_nc_gid=tKzPUu36oeahX0FKrv1Dkg&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U9IKfQ9jXS_Z9_pEIJotMB49WtZYWZ-Gi5dZRvlqyADBg35TYXcEgLNydhPKnbqDOK66BkHZ7CryrnHzBFJzyLwyQ2FpVdePDK7Y8vvKQ9mifK56cNvQ6Nz0WE0&oh=00_AQXEZ5T_qgvr2U8c8XTnr9iO-rQ65Hgd0dMEPG27rYTpEw&oe=6B2666EB",
+   "video_expires": 1797678827,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T10:59:21+08:00"
+  },
+  "Dgs7X-Zsblh": {
+   "code": "Dgs7X-Zsblh",
+   "url": "https://www.instagram.com/p/Dgs7X-Zsblh/",
+   "embed": "https://www.instagram.com/p/Dgs7X-Zsblh/embed/",
+   "kind": "p",
+   "where": "shortlist",
+   "owner": "ivanpss_",
+   "status": "watch_on_instagram",
+   "media_type": "GraphVideo",
+   "aspect_source": "assumed 9:16",
+   "aspect": 0.5625,
+   "aspect_class": "vertical 9:16",
+   "frame_pad_pct": 125.0,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.1484,
+     "w": 0.7031,
+     "y_px": 54,
+     "h": 1.247
+    },
+    "card_aspect": 0.5625,
+    "video_box": {
+     "y": 0.0,
+     "h": 1.25
+    },
+    "bar": {
+     "y": 1.25,
+     "h_px": 44
+    },
+    "bar_overlaps_video": false,
+    "video_visible_if_bar_cropped": 1.0,
+    "bar_hidden_by_crop": true
+   },
+   "needs_download": true,
+   "mode": "mp4",
+   "mode_reason": "Instagram forces playback on its own site (embed shows 'Watch on Instagram', no video link)",
+   "thumb": "thumbs/Dgs7X-Zsblh.jpg",
+   "thumb_w": 720,
+   "thumb_h": 1280,
+   "thumb_source": "video-frame (downloaded mp4)",
+   "thumb_url": "https://scontent-sin6-3.cdninstagram.com/v/t51.82787-15/946091447_18620854762064757_7422834751115972605_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=101&_nc_map=urlgen_bucketless&ig_cache_key=NDA0Nzg3MTI5NzM5NDQyNDE2MTE4NjIwODU0NzU2MDY0NzU3.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFhQ1F0N2tIWG9XIn0%3D&_nc_ohc=nCMotNRTG_QQ7kNvwHMuCab&_nc_oc=Ado7cgnVDjrCnlSMk8HKydNYCMsauWIkTitELbEyoTAA_fvHveRBYg22y9Dig3vGJkG36qd2T-2v4ehxh8_5SFPV&_nc_zt=23&_nc_ht=scontent-sin6-3.cdninstagram.com&_nc_gid=_S2ROay4kMLmARwF5lYVRA&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQWK9tufaDl7hvOt64W9ezwC-FRz0szUo_6FT-Cv-5-Tlw&oe=6B2A8C98",
+   "video_url": null,
+   "video_expires": null,
+   "mp4_present": true,
+   "fetched_at": "2026-12-18T10:59:24+08:00"
+  },
+  "DgRP5vRpVeE": {
+   "code": "DgRP5vRpVeE",
+   "url": "https://www.instagram.com/p/DgRP5vRpVeE/",
+   "embed": "https://www.instagram.com/p/DgRP5vRpVeE/embed/",
+   "kind": "p",
+   "where": "shortlist",
+   "owner": "davidjuansala",
+   "status": "playable",
+   "media_type": "GraphSidecar",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.3333,
+   "aspect_class": "landscape 4:3",
+   "frame_pad_pct": 75.0,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.747
+    },
+    "card_aspect": 1.3333,
+    "video_box": {
+     "y": 0.25,
+     "h": 0.75
+    },
+    "bar": {
+     "y": 0.75,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.667,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "embed puts the 'View more on Instagram' bar across the middle of a landscape 4:3 video; no crop can hide it, so the video link from the embed page is played natively",
+   "thumb": "thumbs/DgRP5vRpVeE.jpg",
+   "thumb_w": 960,
+   "thumb_h": 720,
+   "thumb_source": "video-frame",
+   "thumb_url": "https://scontent-sin6-2.cdninstagram.com/v/t51.82787-15/930594400_18142243705730912_4064408124483631023_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=107&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MDA3NzAyMTQxNDc2Njk3Mw%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci52aWRlb191c2VyX3NlbGVjdGVkX3RodW1ibmFpbC5DMy4hQWFDUXZrcnNfb1cifQ%3D%3D&_nc_ohc=Dv7tuTn4wnoQ7kNvwEPoQJl&_nc_oc=Ado8qSi1V5K2IWZFrzXP3QPPa-ilbCzgJcEIw3DEQBJWQhi-GYmRf9Mra_fmp6YzxdBoWBGdU74c2ZJmUQ9l-aNO&_nc_zt=23&_nc_ht=scontent-sin6-2.cdninstagram.com&_nc_gid=761k5FnHqbP4i-CzC9qgpw&_nc_ss=70789&_nc_ct=FQQlFBUKLDwVCBUOJQQAAAA&oh=00_AQWZwKCvq1ladSnhf_A9vERqFyGvtRnwzCiXAkIqMvE6oA&oe=6B2A6465",
+   "video_url": "https://scontent-sin6-2.cdninstagram.com/o1/v/t16/f2/m84/AQMKxSUUVPqH5-losq7CLpuKlcbzUI0xXNlTKr4WOvZbIa-8uBJwmrYMk3W27BWS4G1N0Q8BTLrDS25RDYc_162PqVMMjS2NWTTjgNk.mp4?_nc_cat=100&_nc_sid=5e9851&_nc_ht=scontent-sin6-2.cdninstagram.com&_nc_ohc=SK-4OKPlhhsQ7kNvwERol6e&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0FST1VTRUxfSVRFTS5DMy45NjAuZGFzaF9iYXNlbGluZV8xX3YxIiwieHB2X2Fzc2V0X2lkIjoxODE0MjI0MzUzNzczMDkxMiwiYXNzZXRfYWdlX2RheXMiOjIwLCJ2aV91c2VjYXNlX2lkIjoxMDE0NiwiZHVyYXRpb25fcyI6MTAsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=17b20062b1e60698&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC8xNUVFNDRDOURENUE0MzBGOUI3QTFGMzMxMTAzNzM0RV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzJCQ0JGMjU2OTgyQTQ4MUJCOTU2NDQ5RTY3MjcyQThFX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbA9fXXx5G6QBUCKAJDMywXQCUqfvnbItEYEmRhc2hfYmFzZWxpbmVfMV92MREAde4HZcSeAQA&_nc_gid=761k5FnHqbP4i-CzC9qgpw&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=UyIvYjneBJZgDx6wbJLvqxFtu9blotgdNRdQ5eHzgzhCcMQJgCb8ta0IPoe-lx4kVsh1TG6eL1l1dwVZpbEOhM7UIZO0oIm4scoryUTbw3OPKlMRG_EJfLH33r0&oh=00_AQVou6COuNTjyNwRAa1dYh8TokFacRw2YjUYkewfi7MAzQ&oe=6B269248",
+   "video_expires": 1797689928,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T11:11:44+08:00"
+  },
+  "DgYBgQ9Anzo": {
+   "code": "DgYBgQ9Anzo",
+   "url": "https://www.instagram.com/p/DgYBgQ9Anzo/",
+   "embed": "https://www.instagram.com/p/DgYBgQ9Anzo/embed/",
+   "kind": "p",
+   "where": "shortlist",
+   "owner": "simeonkraeft",
+   "status": "playable",
+   "media_type": "GraphSidecar",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.3333,
+   "aspect_class": "landscape 4:3",
+   "frame_pad_pct": 75.0,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.747
+    },
+    "card_aspect": 1.3333,
+    "video_box": {
+     "y": 0.25,
+     "h": 0.75
+    },
+    "bar": {
+     "y": 0.75,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.667,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "embed puts the 'View more on Instagram' bar across the middle of a landscape 4:3 video; no crop can hide it, so the video link from the embed page is played natively",
+   "thumb": "thumbs/DgYBgQ9Anzo.jpg",
+   "thumb_w": 960,
+   "thumb_h": 720,
+   "thumb_source": "video-frame",
+   "thumb_url": "https://scontent-sin2-2.cdninstagram.com/v/t51.82787-15/926939267_18474814183185313_6865907321082278639_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MTk4NDQxMDE5Nzg2NDk5OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuNzIwLnNkci52aWRlb19maXJzdF9mcmFtZV90aHVtYm5haWwuQzMuIUFhQ1F2a3JzX29XIn0%3D&_nc_ohc=eayX-Sk9a34Q7kNvwHM--9O&_nc_oc=AdrTCwzv0o-qMV4cMpvwvRVUKY_4-uyHKoGUyM45IyEZuxuZzfbE4S8KDyuGp25Mr9izAe5bZO9umHIPtwfW4YVu&_nc_zt=23&_nc_ht=scontent-sin2-2.cdninstagram.com&_nc_gid=GsQD51LH9rM9nBiCcTDk1A&_nc_ss=70789&_nc_ct=FQQlFBUKLDwVCBUKJQQAAAA&oh=00_AQWkOfXyr_g_Xlr1sD-Bn0RtC00WjyJIg9wSP29mafQgYg&oe=6B2A6F23",
+   "video_url": "https://scontent-sin11-2.cdninstagram.com/o1/v/t16/f2/m84/AQMIxtshhgvWtDjY0RuswSsBbn-mTWlV90cmGTBKEwFMYW8qrdzJFvTwj9Uk-SLENSTNoOT1g5cM3aN91TRKzZWdhzjR6OYyYc-7WfQ.mp4?_nc_cat=109&_nc_sid=5e9851&_nc_ht=scontent-sin11-2.cdninstagram.com&_nc_ohc=WqAXofk38q4Q7kNvwFZPIP2&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0FST1VTRUxfSVRFTS5DMy45NjAuZGFzaF9iYXNlbGluZV8xX3YxIiwieHB2X2Fzc2V0X2lkIjoxODQ3NDgxMzk5NzE4NTMxMywiYXNzZXRfYWdlX2RheXMiOjE3LCJ2aV91c2VjYXNlX2lkIjoxMDE0NiwiZHVyYXRpb25fcyI6NSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=8629de2c2b629ed1&_nc_vs=HBksFQIYTGlnX2JhY2tmaWxsX3RpbWVsaW5lX3ZvZC9BQkE2RUYyRUVGQjA0NDI1OTc1MDIxNjRCQUFBNUIyRl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzU2MDY4OUIwOTExMzQyMjlCNUUyMUM1MDMyNEEzMkFFX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbC5L_Z2q_RQRUCKAJDMywXQBdU_fO2RaIYEmRhc2hfYmFzZWxpbmVfMV92MREAde4HZcSeAQA&_nc_gid=GsQD51LH9rM9nBiCcTDk1A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U7QHm0he_--ZjDxa8TymqocLBLUxp8x3YlSJh_YIeu9VOJhpz4hwd9pghn8tSfJwkyd4-dpEqwHEiRly4J1SOlOOdwy_mAsPzbEFCaOQ6VPpDdqClorTYm48tGY&oh=00_AQVzyB0DXIl7Grv55eB7EEIoH8N1E0YSCVMp1uhwiZlk_Q&oe=6B26917B",
+   "video_expires": 1797689723,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T11:11:49+08:00"
+  },
+  "Dd8NwUnzdrF": {
+   "code": "Dd8NwUnzdrF",
+   "url": "https://www.instagram.com/p/Dd8NwUnzdrF/",
+   "embed": "https://www.instagram.com/p/Dd8NwUnzdrF/embed/",
+   "kind": "p",
+   "where": "shortlist",
+   "owner": "_adityapratap17",
+   "status": "playable",
+   "media_type": "GraphVideo",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 2.4,
+   "aspect_class": "landscape 2.39:1",
+   "frame_pad_pct": 41.666666666667,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.4137
+    },
+    "card_aspect": 2.4,
+    "video_box": {
+     "y": 0.4167,
+     "h": 0.4167
+    },
+    "bar": {
+     "y": 0.4167,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.0,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "embed puts the 'View more on Instagram' bar across the middle of a landscape 2.39:1 video; no crop can hide it, so the video link from the embed page is played natively",
+   "thumb": "thumbs/Dd8NwUnzdrF.jpg",
+   "thumb_w": 1080,
+   "thumb_h": 450,
+   "thumb_source": "video-frame",
+   "thumb_url": "https://scontent-sin2-3.cdninstagram.com/v/t51.82787-15/831424108_18419405656152055_7560060730891721770_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=Mzk5ODEzMTA2NDQ4MDMyNDI5MzE4NDE5NDA1NjUzMTUyMDU1.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjc3MC5zZHIudmlkZW9fdXNlcl91cGxvYWRlZF90aHVtYm5haWwuQzMuIUFhQ1F0N2tIWG9XIn0%3D&_nc_ohc=DgdCYfXciHMQ7kNvwHxYIen&_nc_oc=Adq-Ok6HvbCVULjNIt_dpjGume1Zrk5GuNEKChVgMOHATURRYjVi7oQPfOK1gZ_b0w_aomu2p1UjchbOkt0orXtg&_nc_zt=23&_nc_ht=scontent-sin2-3.cdninstagram.com&_nc_gid=uAgyKCajRkWNiIGSkgm_0w&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUMJQQAAAA&oh=00_AQXb9DvMvx0rExszPuAWPFpmO0rfaG1daJEnGgOoyeDWhg&oe=6B2A6032",
+   "video_url": "https://scontent-sin2-3.cdninstagram.com/o1/v/t2/f2/m86/AQNjmrq03GZ-c6luA4xkrHpA2gGAeXnf9-480aYBNdyCJ15M5j1SCgr4VtQwm_0LrH5s_95_1o_ensGZndEiPVlEdLDJdn2c2a_SL7g.mp4?_nc_cat=107&_nc_sid=5e9851&_nc_ht=scontent-sin2-3.cdninstagram.com&_nc_ohc=ZkdYILh5J2YQ7kNvwGqYuAW&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuMTI4MC5kYXNoX2Jhc2VsaW5lXzFfdjEiLCJ4cHZfYXNzZXRfaWQiOjE3NDc5NDM5NTczMzc2MzIsImFzc2V0X2FnZV9kYXlzIjo3NywidmlfdXNlY2FzZV9pZCI6MTAwOTksImR1cmF0aW9uX3MiOjE3LCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=a45d5a96325cf8db&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC9CODQ0MjU3QkFEMDQ0N0FDQTk0ODYzRDVFQ0JFMTVFQl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0NDMjBERTY5RkM2RTQwMDE5MEI3MUU3NzM3QUI0NUM5X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbA2NCq3e-aBhUCKAJDMywXQDHAAAAAAAAYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=uAgyKCajRkWNiIGSkgm_0w&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=UxjA90SKaZ-68Ml0WFVSVnI9KFxo3NqOqeM992Pml2O_dPu6WrpKUvqE-AuwicO3HObuy8d0wRgprB5fanHP6ZWl0-cjfnIaohWHXP5Q4DvxGdDXhRiNUPwzcZM&oh=00_AQWFrm6DuIy111nSD3dYeOQESZp8N8FmBOpXZxkIu02TdQ&oe=6B268640",
+   "video_expires": 1797686848,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T11:11:52+08:00"
+  },
+  "DgnlIZ0TJdM": {
+   "code": "DgnlIZ0TJdM",
+   "url": "https://www.instagram.com/p/DgnlIZ0TJdM/",
+   "embed": "https://www.instagram.com/p/DgnlIZ0TJdM/embed/",
+   "kind": "p",
+   "where": "shortlist",
+   "owner": "stayfilmy_",
+   "status": "playable",
+   "media_type": "GraphVideo",
+   "aspect_source": "assumed 9:16",
+   "aspect": 0.5625,
+   "aspect_class": "vertical 9:16",
+   "frame_pad_pct": 125.0,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.1484,
+     "w": 0.7031,
+     "y_px": 54,
+     "h": 1.247
+    },
+    "card_aspect": 0.5625,
+    "video_box": {
+     "y": 0.0,
+     "h": 1.25
+    },
+    "bar": {
+     "y": 1.25,
+     "h_px": 44
+    },
+    "bar_overlaps_video": false,
+    "video_visible_if_bar_cropped": 1.0,
+    "bar_hidden_by_crop": true
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "played natively from the video link in the embed page, so it can be replayed freely (Instagram's embed stops after one play with 'Watch again on Instagram')",
+   "thumb": "thumbs/DgnlIZ0TJdM.jpg",
+   "thumb_w": 640,
+   "thumb_h": 1136,
+   "thumb_source": "cover",
+   "thumb_url": "https://scontent-sin11-1.cdninstagram.com/v/t51.71878-15/948387860_1177212621625267_7649189124557332294_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NjM2NjA5NTQxMzM4NTAzNjI5MjY3MjI3NTc3Njg0ODc%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjY0MC5zZHIudmlkZW9fZmlyc3RfZnJhbWVfdGh1bWJuYWlsLkMzLiFBYUNRdDdrSFhvVyJ9&_nc_ohc=Qq7b1E7rYpgQ7kNvwGfcQ2q&_nc_oc=AdrmrqevTnQmlPVfWwnbHX8G6IJjFoW4BVpWsIEpC7Q4RM-ajIPoO7uUIwVr6ExIEqAoU7TsEI9hjqrw9-if55vh&_nc_zt=23&_nc_ht=scontent-sin11-1.cdninstagram.com&_nc_gid=UHpR58NIqzHG6jLu_kLFcw&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUKJQQAAAA&oh=00_AQVV1W5DlnBsWBVde39HVjKWRVvjP7fM59wPkTbx8szemg&oe=6B2A729E",
+   "video_url": "https://scontent-sin11-2.cdninstagram.com/o1/v/t2/f2/m86/AQMuvrGbvhwzTkF9sl7NYH22mkrwKECKKmX4wHVCEIvZEROUVkTKYv5PbSViW48-Fyrz36I2mA85u1BbEZIHWaKq-7AKvbz_dVl9urQ.mp4?_nc_cat=102&_nc_sid=5e9851&_nc_ht=scontent-sin11-2.cdninstagram.com&_nc_ohc=x1QPQ1kcBF8Q7kNvwG7jdBP&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MjkyNjcyMjA5NDQzNTIyMCwiYXNzZXRfYWdlX2RheXMiOjExLCJ2aV91c2VjYXNlX2lkIjoxMDA5OSwiZHVyYXRpb25fcyI6NjEsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=6bf85a5c5e5ac2d0&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC8zQzNBM0RDNUVFNDQ0NTBGQjZERDVBNjg2N0ZCMUVCRl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0ZBNzBDRTBCQTk2MDQ1MjY4MjlGMDU2MEJGQkMyNzUwX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaortzs0vWyChUCKAJDMywXQE7MzMzMzM0YEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=UHpR58NIqzHG6jLu_kLFcw&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U3cieG_I796xFhdeOvW2BiaXjAp2cjcXAlHunlP2GtRBbl78G3Z_vf35ov9HK8UPl-4wLWCtGatlIl1AAiLYrv5HxAJb1qzAtCnVQZAEJUOMICe2EPKms307Dug&oh=00_AQVPQli7FQMWN82QrAFyv3KmBPMgzitD-p-voDL_n7oi9Q&oe=6B26682F",
+   "video_expires": 1797679151,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T11:11:55+08:00"
+  },
+  "DfPqAvbz-KN": {
+   "code": "DfPqAvbz-KN",
+   "url": "https://www.instagram.com/p/DfPqAvbz-KN/",
+   "embed": "https://www.instagram.com/p/DfPqAvbz-KN/embed/",
+   "kind": "p",
+   "where": "shortlist",
+   "owner": "evanfawell",
+   "status": "watch_on_instagram",
+   "media_type": "GraphVideo",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.3333,
+   "aspect_class": "landscape 4:3",
+   "frame_pad_pct": 75.0,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.747
+    },
+    "card_aspect": 1.3333,
+    "video_box": {
+     "y": 0.25,
+     "h": 0.75
+    },
+    "bar": {
+     "y": 0.75,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.667,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": true,
+   "mode": "mp4",
+   "mode_reason": "Instagram forces playback on its own site (embed shows 'Watch on Instagram', no video link)",
+   "thumb": "thumbs/DfPqAvbz-KN.jpg",
+   "thumb_w": 960,
+   "thumb_h": 720,
+   "thumb_source": "video-frame (downloaded mp4)",
+   "thumb_url": "https://scontent-sin2-3.cdninstagram.com/v/t51.82787-15/882452516_18651090805049751_1245410710143082183_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDAyMTYxNzc2MTE1MTA4MzE0OTE4NjUxMDkwODAyMDQ5NzUx.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFhQ1F2a3JzX29XIn0%3D&_nc_ohc=AmdTWT5ls8EQ7kNvwGr70a0&_nc_oc=AdrmExBockBNizVKtv0uF1mgJqWR-EJ6dcd1wpevHCGSk_GRIP2qJ7uvBfk_xqCLJNVIcbo9aZq3zTwDdqQIY-ei&_nc_zt=23&_nc_ht=scontent-sin2-3.cdninstagram.com&_nc_gid=cnENbuTP_OxZqDSepxu8zw&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQVzwULP13o-bj_-BEZSQy1LbUgPE6nMenIe_maTXTBMkQ&oe=6B2A75F4",
+   "video_url": null,
+   "video_expires": null,
+   "mp4_present": true,
+   "fetched_at": "2026-12-18T11:11:59+08:00"
+  },
+  "Dg5SLIvI7ae": {
+   "code": "Dg5SLIvI7ae",
+   "url": "https://www.instagram.com/reel/Dg5SLIvI7ae/",
+   "embed": "https://www.instagram.com/reel/Dg5SLIvI7ae/embed/",
+   "kind": "reel",
+   "where": "shortlist",
+   "owner": "watchdamien",
+   "status": "playable",
+   "media_type": "GraphVideo",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.3333,
+   "aspect_class": "landscape 4:3",
+   "frame_pad_pct": 75.0,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.747
+    },
+    "card_aspect": 1.3333,
+    "video_box": {
+     "y": 0.25,
+     "h": 0.75
+    },
+    "bar": {
+     "y": 0.75,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.667,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "embed puts the 'View more on Instagram' bar across the middle of a landscape 4:3 video; no crop can hide it, so the video link from the embed page is played natively",
+   "thumb": "thumbs/Dg5SLIvI7ae.jpg",
+   "thumb_w": 960,
+   "thumb_h": 720,
+   "thumb_source": "video-frame",
+   "thumb_url": "https://scontent-sin11-1.cdninstagram.com/v/t51.82787-15/958103986_2325271681653182_1809453503793981811_n.jpg?stp=dst-jpg_e35_p1080x1080_sh2.08_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA1MTM0OTI2OTkyODcyMDAzMDIzMjUyNzE2NzQ5ODY1MTY%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEyMTUuc2RyLnZpZGVvX3VzZXJfdXBsb2FkZWRfdGh1bWJuYWlsLkMzLiFBYUNRcEFOVWF1eSJ9&_nc_ohc=YkdDGlbV9-0Q7kNvwHlHE6Z&_nc_oc=AdoLx1n8VhcVbAVwVTM6QaA9iHvodYEZhmChaxrYBiguOYUL_LWtQ3iwF0nzTh4jWTe3_xA9S_GmDYZNMnDNXhmW&_nc_zt=23&_nc_ht=scontent-sin11-1.cdninstagram.com&_nc_gid=M6Auh0Q_TA_z1BH1XYjiCg&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUMJQQAAAA&oh=00_AQVdE-M--P4N6Hr4o009DQIPcGZWFXAg4-RPHmkazIzBsQ&oe=6B2A61FA",
+   "video_url": "https://scontent-sin2-3.cdninstagram.com/o1/v/t2/f2/m86/AQOkyOafH-4uWci5ixkk1cV9rGxHxWTDY2IqHgzkzp06BqZu-3Njcajm-5-VGox10wWbneMT5wHqX_rqetytrOiIqejlmtgP5HKIlF4.mp4?_nc_cat=101&_nc_sid=5e9851&_nc_ht=scontent-sin2-3.cdninstagram.com&_nc_ohc=ww_W4i0Udg0Q7kNvwHhUvv0&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuOTYwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MjMyNTI3MDE2ODMyMDAwMCwiYXNzZXRfYWdlX2RheXMiOjQsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjoxNCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=b19a4c1dd132058d&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC8zMkZEMzY4RjZBMUI0OEYzQTA1MENCQkRCQTE1MDNCM192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzkxODhCNzYwNDJBQjRFQjc4RkJCQTc2OTM4NEMwQzM3X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaA4J3mxLShCBUCKAJDMywXQC3crAgxJukYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=M6Auh0Q_TA_z1BH1XYjiCg&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U9skbAPgHvfbx6ripQ68gV_ubZ21JlHsAsVfwu3kr-yN-N9uAzzBDyVZf3gzB9IqkFD0j56loLBwn_LugEq7ferHWwfhJiaKEHZqVAtD9tz_j3QlL0klOD79wMc&oh=00_AQW0iJ4nPwSqtoQIm-Z9QHPTZ38t075AcYnqA9u681xOHQ&oe=6B26890A",
+   "video_expires": 1797687562,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T11:12:02+08:00"
+  },
+  "DgQ69FNIbZ0": {
+   "code": "DgQ69FNIbZ0",
+   "url": "https://www.instagram.com/reel/DgQ69FNIbZ0/",
+   "embed": "https://www.instagram.com/reel/DgQ69FNIbZ0/embed/",
+   "kind": "reel",
+   "where": "shortlist",
+   "owner": "yuvalhassid",
+   "status": "playable",
+   "media_type": "GraphVideo",
+   "aspect_source": "assumed 9:16",
+   "aspect": 0.5625,
+   "aspect_class": "vertical 9:16",
+   "frame_pad_pct": 125.0,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.1484,
+     "w": 0.7031,
+     "y_px": 54,
+     "h": 1.247
+    },
+    "card_aspect": 0.5625,
+    "video_box": {
+     "y": 0.0,
+     "h": 1.25
+    },
+    "bar": {
+     "y": 1.25,
+     "h_px": 44
+    },
+    "bar_overlaps_video": false,
+    "video_visible_if_bar_cropped": 1.0,
+    "bar_hidden_by_crop": true
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "played natively from the video link in the embed page, so it can be replayed freely (Instagram's embed stops after one play with 'Watch again on Instagram')",
+   "thumb": "thumbs/DgQ69FNIbZ0.jpg",
+   "thumb_w": 1080,
+   "thumb_h": 1917,
+   "thumb_source": "cover",
+   "thumb_url": "https://scontent-sin11-2.cdninstagram.com/v/t51.82787-15/930923661_2629611404178800_4229436890571674210_n.jpg?stp=dst-jpg_e35_p1080x1080_sh2.08_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTk4ODE0OTkyNjA4MjE2NDI2Mjk2MTE0MDA4NDU0Njc%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEyMTcuc2RyLnZpZGVvX3VzZXJfdXBsb2FkZWRfdGh1bWJuYWlsLkMzLiFBYUNRcEFOVWF1eSJ9&_nc_ohc=XPq23gbgK94Q7kNvwGCdGDL&_nc_oc=Adq-nIozUambBoyiYF7NKgPW3DEBgKuuPrpMhlHZdwq5BTWscZziPCg3_W30Xls6d8C-6BR47P8vPFK8zSehjglu&_nc_zt=23&_nc_ht=scontent-sin11-2.cdninstagram.com&_nc_gid=-CSEb1rrltShaA1ZwRJV2Q&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUMJQQAAAA&oh=00_AQW-auHZvbGSBGbjeTHvcGQAYRjb5LGb1_kyIBJWsOwRlg&oe=6B2A6624",
+   "video_url": "https://scontent-sin6-2.cdninstagram.com/o1/v/t2/f2/m86/AQNjTxr35XKtx1MIMSl4psSIOHo-EJ5-BcZ6G7FXVQYB9NWkDhyyqGDgie0QrAc8X-nEx5a1xp1adLNRqNBI0ZqOhykM3V6SLuXXcms.mp4?_nc_cat=106&_nc_sid=5e9851&_nc_ht=scontent-sin6-2.cdninstagram.com&_nc_ohc=VhJb3LN1j1wQ7kNvwF488ZY&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MjYyOTYxMDQxMDg0NTU2NiwiYXNzZXRfYWdlX2RheXMiOjIwLCJ2aV91c2VjYXNlX2lkIjoxMDA5OSwiZHVyYXRpb25fcyI6MTUsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=263d1ba11157aa43&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC80OTU4OUFCNEMzQTU0MkU4QTZCMEI2QkJEQjkwRTlDNV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0FEMDgxMTI4REU3QzRBNTNCOEE3NTk0RTg3MUYyNjVFX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACb8lf2mvOerCRUCKAJDMywXQC-HrhR64UgYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=-CSEb1rrltShaA1ZwRJV2Q&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U13dsBQFis7h3crlh4gls6bgE6VfX8oaPpifE677Qg31YHDTk1GT29oMIuaT_gVh8uQnV5W3_ikJ0nNFhhupWi-T6xlSB8zjK02YAlOdvrkOylzlLc-mKPWrRqg&oh=00_AQU9JNyFmsv4Wr9Vjnamj1bLGC93zVNfgyZtbWIAsHL98w&oe=6B266DEB",
+   "video_expires": 1797680619,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T11:12:06+08:00"
+  },
+  "Dbq0-IPvSSS": {
+   "code": "Dbq0-IPvSSS",
+   "url": "https://www.instagram.com/reel/Dbq0-IPvSSS/",
+   "embed": "https://www.instagram.com/reel/Dbq0-IPvSSS/embed/",
+   "kind": "reel",
+   "where": "shortlist",
+   "owner": "zackroams",
+   "status": "playable",
+   "media_type": "GraphVideo",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.7774,
+   "aspect_class": "landscape 16:9",
+   "frame_pad_pct": 56.263048016701,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.5596
+    },
+    "card_aspect": 1.7774,
+    "video_box": {
+     "y": 0.3437,
+     "h": 0.5626
+    },
+    "bar": {
+     "y": 0.5626,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.389,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "embed puts the 'View more on Instagram' bar across the middle of a landscape 16:9 video; no crop can hide it, so the video link from the embed page is played natively",
+   "thumb": "thumbs/Dbq0-IPvSSS.jpg",
+   "thumb_w": 1080,
+   "thumb_h": 608,
+   "thumb_source": "video-frame",
+   "thumb_url": "https://scontent-sin6-3.cdninstagram.com/v/t51.82787-15/764986849_18607857319024226_1352100461544500365_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=102&_nc_map=urlgen_bucketless&ig_cache_key=Mzk1NzIwODE5MDQ3ODUyNTU4NjE4NjA3ODU3MzE2MDI0MjI2.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fZGVmYXVsdF9jb3Zlcl9mcmFtZS5DMy4hQWFDUXZrcnNfb1cifQ%3D%3D&_nc_ohc=ppxofPUwBMMQ7kNvwFaDtGI&_nc_oc=AdoqQBOY2gQVfG3QI4Vmi3_sDEb8ONobR8DpECA9kAICh_vGV96cSE34SRY_mAizX52z00Hk4us2RyzcMWaP-FhU&_nc_zt=23&_nc_ht=scontent-sin6-3.cdninstagram.com&_nc_gid=9r3lrXHRUbcMWkXw5vd3tQ&_nc_ss=70389&_nc_ct=FQQlBhUKLDwVCBUEJQQAAAA&oh=00_AQWiifnznSCHMeBOjNv3F_baGMmaR-azUoKjSYOgANA0ZQ&oe=6B2A8EA9",
+   "video_url": "https://scontent-sin6-2.cdninstagram.com/o1/v/t2/f2/m86/AQNyE6ltoY5PC63ypJTF_UXdKYO7uAeV5qzERGwmhKIG2g1JG2qp1OCS1lELBhwrGgzwP1wnbiBN-rktSlOAhro-6w3cjLwPPZrMzi4.mp4?_nc_cat=100&_nc_sid=5e9851&_nc_ht=scontent-sin6-2.cdninstagram.com&_nc_ohc=StvegRfoi9EQ7kNvwHJStuN&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuMTI3Ni5kYXNoX2Jhc2VsaW5lXzFfdjEiLCJ4cHZfYXNzZXRfaWQiOjEyODAzMDIwNjA3MjMzNzIsImFzc2V0X2FnZV9kYXlzIjoxMzQsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjoyMiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=d0252481edd74463&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC84RDRDN0IwODZEQzc1OTBFNDM4ODRGRUFBMzY3OTA5Nl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzAxNDE4QzgwQjZDMjFENDcyNUI0MjM4MDlGNUI1Njk1X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbY8sbYsZvGBBUCKAJDMywXQDafO2RaHKwYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=9r3lrXHRUbcMWkXw5vd3tQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U0inwzF4XzJhqhg6yOfiKfBbxlRbUkGNxudViTOz8JH5zPHyqVEDqF65KR96xklTgJ9pMyQLUaNU9QxT-Cw6OR_EVkYFIS5pqpCDWItylSgawsQ6JPdVXH2cSsI&oh=00_AQViqgcNgrvPom0ptD6QH0O-jF9aSyMVMWBKKeO_OXxiVg&oe=6B268E01",
+   "video_expires": 1797688833,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T11:12:11+08:00"
+  },
+  "DhEpPOVhZw8": {
+   "code": "DhEpPOVhZw8",
+   "url": "https://www.instagram.com/reel/DhEpPOVhZw8/",
+   "embed": "https://www.instagram.com/reel/DhEpPOVhZw8/embed/",
+   "kind": "reel",
+   "where": "shortlist",
+   "owner": "davidjuansala",
+   "status": "playable",
+   "media_type": "GraphVideo",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.3333,
+   "aspect_class": "landscape 4:3",
+   "frame_pad_pct": 75.0,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.747
+    },
+    "card_aspect": 1.3333,
+    "video_box": {
+     "y": 0.25,
+     "h": 0.75
+    },
+    "bar": {
+     "y": 0.75,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.667,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "embed puts the 'View more on Instagram' bar across the middle of a landscape 4:3 video; no crop can hide it, so the video link from the embed page is played natively",
+   "thumb": "thumbs/DhEpPOVhZw8.jpg",
+   "thumb_w": 960,
+   "thumb_h": 720,
+   "thumb_source": "video-frame",
+   "thumb_url": "https://scontent-sin2-1.cdninstagram.com/v/t51.82787-15/958768122_1806974350370288_1053816049685789810_n.jpg?stp=dst-jpg_e35_p1080x1080_sh2.08_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDU0NjkzMDYzMjg1ODY4NDE4MDY5NzQzNTM3MDM2MjE%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEyMTYuc2RyLnZpZGVvX3VzZXJfdXBsb2FkZWRfdGh1bWJuYWlsLkMzLiFBYUNRcEFOVWF1eSJ9&_nc_ohc=YGnHVX2pLIQQ7kNvwFU2nAV&_nc_oc=AdqDvuesvscbgiEZFpDA0N6fMoNrW-0adHWuoJtKX-vQQR5fqlAZ_F7vgzkByLZtO50gYEvKNaNDAMSk_C8yT12E&_nc_zt=23&_nc_ht=scontent-sin2-1.cdninstagram.com&_nc_gid=a4myoisftSghLG8EtzsAHA&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUMJQQAAAA&oh=00_AQVU3VqOXfRqn4gsUEGymw76rUBOZoN8FrAKWAb8i63ZIg&oe=6B2A7F3D",
+   "video_url": "https://scontent-sin11-2.cdninstagram.com/o1/v/t2/f2/m86/AQMnCc2fBDnrxaxPIGnFEWxG-voAW9y_dYpUGcysGQ2oazZCGM0adkrfCN2rTGBY7RQfecg4UPPqnuWXxGR4RkqtMGx0uScW4cdWMFg.mp4?_nc_cat=110&_nc_sid=5e9851&_nc_ht=scontent-sin11-2.cdninstagram.com&_nc_ohc=4RwJpWv_8i8Q7kNvwF3mPZ3&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuOTYwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTgwNjk3MzE5MDM3MDQwNCwiYXNzZXRfYWdlX2RheXMiOjAsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjoyNCwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=f641866ace986b6c&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC81RTRFMDQ5MTAzMDI0NzcyOUM0RjM2OEYwN0MyNkMzOF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzlDNEVDMDI1QjI4RjQ0OUU5NzQwMDIwNDBGNTM4OTUwX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbI0Yuy19u1BhUCKAJDMywXQDhGJN0vGqAYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=a4myoisftSghLG8EtzsAHA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=U6aSgsYE9VSOTpB0-VUp-Mg98jWZDBx3trzHTZN-FSC4DtRpv2S89zolEoUWb69Qzv0JqCAkS1OZom5dqb3UxWZL0MIFI2ZajEQEWdsQSQkbBQ4PRD-iEXVbj1o&oh=00_AQVYpluQ262CaqYpeZAC_uX99Toq8xpHk8rjaeDNNCMyiw&oe=6B267847",
+   "video_expires": 1797683271,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T11:12:15+08:00"
+  },
+  "DhDK8W4RDTr": {
+   "code": "DhDK8W4RDTr",
+   "url": "https://www.instagram.com/reel/DhDK8W4RDTr/",
+   "embed": "https://www.instagram.com/reel/DhDK8W4RDTr/embed/",
+   "kind": "reel",
+   "where": "shortlist",
+   "owner": "jayteylee",
+   "status": "playable",
+   "media_type": "GraphVideo",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.3333,
+   "aspect_class": "landscape 4:3",
+   "frame_pad_pct": 75.0,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.747
+    },
+    "card_aspect": 1.3333,
+    "video_box": {
+     "y": 0.25,
+     "h": 0.75
+    },
+    "bar": {
+     "y": 0.75,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.667,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "embed puts the 'View more on Instagram' bar across the middle of a landscape 4:3 video; no crop can hide it, so the video link from the embed page is played natively",
+   "thumb": "thumbs/DhDK8W4RDTr.jpg",
+   "thumb_w": 960,
+   "thumb_h": 720,
+   "thumb_source": "video-frame",
+   "thumb_url": "https://scontent-sin6-3.cdninstagram.com/v/t51.82787-15/970393311_18624779842066720_4908413928979578570_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDEzMjIxNzc2MzYwNzc4NzE4NjI0Nzc5ODM2MDY2NzIw.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFhQ1F2a3JzX29XIn0%3D&_nc_ohc=2-_j7It9FD4Q7kNvwG2qnAP&_nc_oc=AdpKVFWKA8P_os6rScvi5qzIZ6JzXRVfALoZf2iWQxNN4wmDjM6lg-DxmQ96CYBqaOFavdRIuavK6sMQjRYbLpFk&_nc_zt=23&_nc_ht=scontent-sin6-3.cdninstagram.com&_nc_gid=5wWFk0k-48mCvjcTlhrU_w&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQVH85B36wyFT2P7whT-zCpiwATDjWtRpI8DrxSdeNhSnw&oe=6B2A9346",
+   "video_url": "https://scontent-sin11-2.cdninstagram.com/o1/v/t2/f2/m86/AQNrhy4fEgrkg4ZV7ypu1SpUi8JSkyzuqsb-0F2hpGq9sQyGv8ZJLK84nwKmbnpVr2heajSoNye7RhcIaPz7hJjWcUtjRun8X_bd79s.mp4?_nc_cat=111&_nc_sid=5e9851&_nc_ht=scontent-sin11-2.cdninstagram.com&_nc_ohc=8EtKpejD2CIQ7kNvwFtYXkn&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuOTYwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTE1MDIzMzE0MTI1ODE1OSwiYXNzZXRfYWdlX2RheXMiOjAsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjoxNiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=b8b266a849e42e7&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC9EODQ3ODg1NEE5MjI0RkRCQTBEMjExQzcwNDZGMzZBQV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0M4NDI5Njg3RDQ5MjQ5Qjg5QkQ4RTFBOTM2NThDNDlEX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbentncsIiLBBUCKAJDMywXQDAkGJN0vGoYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=5wWFk0k-48mCvjcTlhrU_w&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_enc=Uyx_-dyWpBd4rfUgw93CWTWYRbqR-UY5DLPunbAb44gycsKyvcbLb5ToM07lln24k6yx7s1Sbewu7eB5SaABGkQxkwQ9NKs9pciYikQnUlc8F3YusGJgCNHqoIY&oh=00_AQXpAYrrsCou6iLVYUKrleYtuY36w5k7NBrFydRAqQM6nQ&oe=6B267604",
+   "video_expires": 1797682692,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T11:12:18+08:00"
+  },
+  "DeVrIJRx9iP": {
+   "code": "DeVrIJRx9iP",
+   "url": "https://www.instagram.com/reel/DeVrIJRx9iP/",
+   "embed": "https://www.instagram.com/reel/DeVrIJRx9iP/embed/",
+   "kind": "reel",
+   "where": "shortlist",
+   "owner": "pranav_sp",
+   "status": "playable",
+   "media_type": "GraphVideo",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.3333,
+   "aspect_class": "landscape 4:3",
+   "frame_pad_pct": 75.0,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.747
+    },
+    "card_aspect": 1.3333,
+    "video_box": {
+     "y": 0.25,
+     "h": 0.75
+    },
+    "bar": {
+     "y": 0.75,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.667,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "embed puts the 'View more on Instagram' bar across the middle of a landscape 4:3 video; no crop can hide it, so the video link from the embed page is played natively",
+   "thumb": "thumbs/DeVrIJRx9iP.jpg",
+   "thumb_w": 960,
+   "thumb_h": 720,
+   "thumb_source": "video-frame",
+   "thumb_url": "https://scontent-sin6-1.cdninstagram.com/v/t51.82787-15/844137565_18645912160017519_2342969313876479912_n.jpg?stp=dst-jpg_e35_s1080x1080_sh2.08_tt6&_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDAwNTI5NzExOTMzMzcwMTc3NQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjM4NDAuc2RyLnZpZGVvX2RlZmF1bHRfY292ZXJfZnJhbWUuQzMuIUFhQ1FxcFU2Q3V5In0%3D&_nc_ohc=Z7c4vRKMSW0Q7kNvwFQRA-n&_nc_oc=Adpzz4-YbU27CNHEWvEQg1bI-OtXSBuV3zXXFI0rAzTU5X35qpaLhp2MxYQMPW3TF565t70EOLXhoeLHsNmumXXd&_nc_zt=23&_nc_ht=scontent-sin6-1.cdninstagram.com&_nc_gid=RB_dbFmR3VkjR6yK0rZ3kQ&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUEJQQAAAA&oh=00_AQUQUFkxor6pGMwK3yro9YMPfchT6k2itU_PjO824QerSQ&oe=6B2A943F",
+   "video_url": "https://scontent-sin6-3.cdninstagram.com/o1/v/t2/f2/m86/AQO_OdZW_JxrrLufEd68rIS0n8GHOwaLYjlSDxYSbeSuC_DshLjMwndc-GW3-F9GhwzrvUnQBaRSac7d5JMnvS6_0040zbqGJ7IFYJc.mp4?_nc_cat=103&_nc_sid=5e9851&_nc_ht=scontent-sin6-3.cdninstagram.com&_nc_ohc=B6K6A-uQQTkQ7kNvwF3ReGH&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuOTYwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6NDg2MjEzMTgzMDcxMDQ1NCwiYXNzZXRfYWdlX2RheXMiOjY4LCJ2aV91c2VjYXNlX2lkIjoxMDA5OSwiZHVyYXRpb25fcyI6MjMsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=f3fedfcc62e816af&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC8zNzA0QUNDMkY4NEY0Mjg5QkQ5QzI3Qzg5QkUyOEI3NF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzE3NkE3NjU2MEI0NzRBM0FCRjk2RjE1MzQxOTVBMTBDX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbsgveJqYWjERUCKAJDMywXQDcVP3ztkWgYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=RB_dbFmR3VkjR6yK0rZ3kQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKAA&_nc_enc=UznRePOx4-mPBHXA1ZOZW6l3FTd2LATcewmjkdbZVb9-KUcCjUcAh4PQP9TVIfN-aO7iwa1848FiJmSlWmGbZKA1jdTMXVDHE03RQHGEePdMe9KBne_zUTCyEdM&oh=00_AQUMdUWUh5k2ItG-H5BiNtp7gDoqrxDaW-a8CSUcjUOwDQ&oe=6B26908C",
+   "video_expires": 1797689484,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T13:56:29+08:00"
+  },
+  "DeuCAUmhQWJ": {
+   "code": "DeuCAUmhQWJ",
+   "url": "https://www.instagram.com/reel/DeuCAUmhQWJ/",
+   "embed": "https://www.instagram.com/reel/DeuCAUmhQWJ/embed/",
+   "kind": "reel",
+   "where": "shortlist",
+   "owner": "haydenburn_",
+   "status": "watch_on_instagram",
+   "media_type": "GraphVideo",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.7774,
+   "aspect_class": "landscape 16:9",
+   "frame_pad_pct": 56.263048016701,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.5596
+    },
+    "card_aspect": 1.7774,
+    "video_box": {
+     "y": 0.3437,
+     "h": 0.5626
+    },
+    "bar": {
+     "y": 0.5626,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.389,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": true,
+   "mode": "mp4",
+   "mode_reason": "Instagram forces playback on its own site (embed shows 'Watch on Instagram', no video link)",
+   "thumb": "thumbs/DeuCAUmhQWJ.jpg",
+   "thumb_w": 720,
+   "thumb_h": 405,
+   "thumb_source": "cover",
+   "thumb_url": "https://scontent-sin11-1.cdninstagram.com/v/t51.82787-15/897038641_18647856955024908_3792892693895626200_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=110&_nc_map=urlgen_bucketless&ig_cache_key=NDAxMjE1MzEzNjI0NzgwMTIyNTE4NjQ3ODU2OTQ5MDI0OTA4.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl91cGxvYWRlZF90aHVtYm5haWwuQzMuIUFhQ1F2a3JzX29XIn0%3D&_nc_ohc=nOiCSUkXkugQ7kNvwF13YY8&_nc_oc=AdrsHnVEVl7KjTbm4LXKu2Y7kNeTrjjTpbRwQeYKo7BR0GxW1x3O0_qSb1tu1usqfcZng9aeVQhavbRdpqwEI8Zw&_nc_zt=23&_nc_ht=scontent-sin11-1.cdninstagram.com&_nc_gid=4N-jQG_JM2FNgTGmjGGe2Q&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUMJQQAAAA&oh=00_AQVm5AoDzMy2E5UqgoylBqqIuUAlI88aWRBAmVVggE_WLw&oe=6B2AA2B5",
+   "video_url": null,
+   "video_expires": null,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T13:56:33+08:00",
+   "download_pending": true
+  },
+  "DgvBrPzMlhf": {
+   "code": "DgvBrPzMlhf",
+   "url": "https://www.instagram.com/reel/DgvBrPzMlhf/",
+   "embed": "https://www.instagram.com/reel/DgvBrPzMlhf/embed/",
+   "kind": "reel",
+   "where": "shortlist",
+   "owner": "brandon_l_li",
+   "status": "playable",
+   "media_type": "GraphVideo",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.7774,
+   "aspect_class": "landscape 16:9",
+   "frame_pad_pct": 56.263048016701,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.5596
+    },
+    "card_aspect": 1.7774,
+    "video_box": {
+     "y": 0.3437,
+     "h": 0.5626
+    },
+    "bar": {
+     "y": 0.5626,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.389,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "embed puts the 'View more on Instagram' bar across the middle of a landscape 16:9 video; no crop can hide it, so the video link from the embed page is played natively",
+   "thumb": "thumbs/DgvBrPzMlhf.jpg",
+   "thumb_w": 1080,
+   "thumb_h": 608,
+   "thumb_source": "video-frame",
+   "thumb_url": "https://scontent-sin2-1.cdninstagram.com/v/t51.82787-15/952267042_18653514658011952_6659971446858079767_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0ODQ2MTk1OTk3ODQ0MDc5OTE4NjUzNTE0NjU1MDExOTUy.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFhQ1F2a3JzX29XIn0%3D&_nc_ohc=AaLgic19t3kQ7kNvwH7fu4P&_nc_oc=AdpK9cPWTW_tgtZJVTuzzNvk_fwxeuD01vq5T18ZYqupMP-690eq1lPyUtRszkbTDU7Aq5MFcKJQW3uYVu6QWFDc&_nc_zt=23&_nc_ht=scontent-sin2-1.cdninstagram.com&_nc_gid=td1IdgPzW20fgMfNYXVQkA&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQVzgIKi4R1bBOnYY7MBPabhW-0e-dEXBWCi4bTGikIxeA&oe=6B2AAE57",
+   "video_url": "https://scontent-sin2-1.cdninstagram.com/o1/v/t2/f2/m86/AQNc3ro4eMgzKbfZUxebLkNJ7h6CtoAqaQqmEFX4T1k5sfsJA4OeWCoc33-r_O2yYJoyGgBxYKKuxi34MJdddXoBqxAo1SpomglDLww.mp4?_nc_cat=104&_nc_sid=5e9851&_nc_ht=scontent-sin2-1.cdninstagram.com&_nc_ohc=fCXrgKJggUgQ7kNvwHOYQwb&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuMTI3Ni5kYXNoX2Jhc2VsaW5lXzFfdjEiLCJ4cHZfYXNzZXRfaWQiOjE2NzE0NDQ5NzExMTE3NjAsImFzc2V0X2FnZV9kYXlzIjo4LCJ2aV91c2VjYXNlX2lkIjoxMDA5OSwiZHVyYXRpb25fcyI6MTEsIndhdGNoX3RpbWVfcyI6MjU5MjQyMiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=d7eae8c4e3e34d4e&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC8zQjE5RjNENUIzNzI0QkVDQjQ1MTQ5MTgwNDEzNzJCQV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzkxRjlEOEE4QUM4NzQ4QjZCODc5MDQwRjU4M0M5RTQyX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaglZ6884r4BRUCKAJDMywXQCaan752yLQYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=td1IdgPzW20fgMfNYXVQkA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKAA&_nc_enc=U5CClhYkgsj-LlUic4zBFJFK9RsLZIrhfziCYKG1XTw6bcOz5-YH8pW4PAW83SpMf4JdNZ03x5_9Q6gzQX9YQfT23DUBjkCcDY6VcNA4sk34zmEVcgu-ELt81Lo&oh=00_AQUUWDT4nZPcrMMfE21p-teBdpNbg2XMltyngf4zx5rg2g&oe=6B26A29D",
+   "video_expires": 1797694109,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T13:56:36+08:00"
+  },
+  "DeKHFozhV20": {
+   "code": "DeKHFozhV20",
+   "url": "https://www.instagram.com/reel/DeKHFozhV20/",
+   "embed": "https://www.instagram.com/reel/DeKHFozhV20/embed/",
+   "kind": "reel",
+   "where": "shortlist",
+   "owner": "isabelledvictoria",
+   "status": "playable",
+   "media_type": "GraphVideo",
+   "aspect_source": "cover dimensions (media area is capped at 4:5)",
+   "aspect": 0.5624,
+   "aspect_class": "vertical 9:16",
+   "frame_pad_pct": 125.0,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.1485,
+     "w": 0.703,
+     "y_px": 54,
+     "h": 1.247
+    },
+    "card_aspect": 0.5624,
+    "video_box": {
+     "y": 0.0,
+     "h": 1.25
+    },
+    "bar": {
+     "y": 1.25,
+     "h_px": 44
+    },
+    "bar_overlaps_video": false,
+    "video_visible_if_bar_cropped": 1.0,
+    "bar_hidden_by_crop": true
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "played natively from the video link in the embed page, so it can be replayed freely (Instagram's embed stops after one play with 'Watch again on Instagram')",
+   "thumb": "thumbs/DeKHFozhV20.jpg",
+   "thumb_w": 1080,
+   "thumb_h": 1920,
+   "thumb_source": "cover",
+   "thumb_url": "https://scontent-sin2-1.cdninstagram.com/v/t51.82787-15/839064862_18635083738063233_8754607476637879580_n.jpg?stp=dst-jpg_e35_p1080x1080_sh2.08_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDAwMjA0MjM5MjYwOTExOTY2ODE4NjM1MDgzNzM1MDYzMjMz.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEzMjAuc2RyLnZpZGVvX3VzZXJfc2VsZWN0ZWRfdGh1bWJuYWlsLkMzLiFBYUNRcEFOVWF1eSJ9&_nc_ohc=dV1oVzL0nL8Q7kNvwFZsFTr&_nc_oc=AdpE-LqGtuKYdQit3Qh5OC-32hlw0m4RqsO2F6rnCmfgOj5rmzKywewf0-BaNGhARDFBBXTfvvHdEI_z-8-aTFAd&_nc_zt=23&_nc_ht=scontent-sin2-1.cdninstagram.com&_nc_gid=3T6YhN1sH3zFoeNjuwQS0w&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQUAFjUq2qsZZl8HBF6J-kUFHEo1tm6yBYsw8OwmEJFc-w&oe=6B2AAFE9",
+   "video_url": "https://scontent-sin6-1.cdninstagram.com/o1/v/t2/f2/m86/AQNyd2SGbaDEKBWyzaGOQU_4CEbJwbCZdJB5LfcFYBOPs2VcZX0NpIuCvQRoV85iIX7PI622vXnsJY4pZiOKsUE5ib1eEuOGLx_VhtI.mp4?_nc_cat=101&_nc_sid=5e9851&_nc_ht=scontent-sin6-1.cdninstagram.com&_nc_ohc=YAAVQB_3_OwQ7kNvwFWzVXx&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTYwOTcyMTQ2Mzk2NTc2NywiYXNzZXRfYWdlX2RheXMiOjcyLCJ2aV91c2VjYXNlX2lkIjoxMDA5OSwiZHVyYXRpb25fcyI6MTMsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=6deab3204685fd80&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC85RjdGQjE0NzU2N0I0NTkyODA0QjlFNTg4MDY5NTVGRF92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyLzI5MDlBM0YzOTEwNjRDNDk4RjEwMjU0QjVCQjFBRTdBX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaOoeDAj4LcBRUCKAJDMywXQCuqfvnbItEYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=3T6YhN1sH3zFoeNjuwQS0w&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKAA&_nc_enc=U2hBI1O1qFN7cVNp00txAfynVCMk_luUmKYW7H3U00KW6KdjNXmqMC1es0X2CsO5RE8nBwmYz1CjKqt2GuFWseeVfT0GLyNfcGpCer2nYgn24mjs1Nx_MIOfg8M&oh=00_AQWuh-ELQWyJt3dpkF13Q5AiTMh0xrRpn79NiIWoBEi5vQ&oe=6B26B042",
+   "video_expires": 1797697602,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T13:56:40+08:00"
+  },
+  "DhEUcTbNKS4": {
+   "code": "DhEUcTbNKS4",
+   "url": "https://www.instagram.com/reel/DhEUcTbNKS4/",
+   "embed": "https://www.instagram.com/reel/DhEUcTbNKS4/embed/",
+   "kind": "reel",
+   "where": "shortlist",
+   "owner": "benj.zammit",
+   "status": "playable",
+   "media_type": "GraphVideo",
+   "aspect_source": "cover dimensions (media area is capped at 4:5)",
+   "aspect": 0.5625,
+   "aspect_class": "vertical 9:16",
+   "frame_pad_pct": 125.0,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.1484,
+     "w": 0.7031,
+     "y_px": 54,
+     "h": 1.247
+    },
+    "card_aspect": 0.5625,
+    "video_box": {
+     "y": 0.0,
+     "h": 1.25
+    },
+    "bar": {
+     "y": 1.25,
+     "h_px": 44
+    },
+    "bar_overlaps_video": false,
+    "video_visible_if_bar_cropped": 1.0,
+    "bar_hidden_by_crop": true
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "played natively from the video link in the embed page, so it can be replayed freely (Instagram's embed stops after one play with 'Watch again on Instagram')",
+   "thumb": "thumbs/DhEUcTbNKS4.jpg",
+   "thumb_w": 720,
+   "thumb_h": 1280,
+   "thumb_source": "cover",
+   "thumb_url": "https://scontent-sin6-3.cdninstagram.com/v/t51.82787-15/966320910_18653367406032011_4914166886596607728_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=106&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDQ1NTQ3MDQ3MzM4OTI0MDE4NjUzMzY3NDAzMDMyMDEx.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFhQ1F0N2tIWG9XIn0%3D&_nc_ohc=FA4S7JcnfbIQ7kNvwE5uhdK&_nc_oc=AdorD2GKSUNGnIs0t27fVpG3r2a7PekkzzDOwGQ9GrKTOmQP1DMnNUchCyWvVUyAccVtUAbgchdvUw6D4sgTaucy&_nc_zt=23&_nc_ht=scontent-sin6-3.cdninstagram.com&_nc_gid=IFdMCLoGjcjyKLAq2zCBRQ&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQVjHK6Nw5C9sHp0E_uAzDAxaZV-zUCYL2gxpbw3kpBViw&oe=6B2A8631",
+   "video_url": "https://scontent-sin11-2.cdninstagram.com/o1/v/t2/f2/m86/AQMXUmuKORuhA3KttEO6EIYkustFDYsnblUvI-UI3g0o74psdlKlir-oCSCezOK1Vvmntfe3RLLIgA5tDvZjtDctJlPO4xAEGJEeBbc.mp4?_nc_cat=106&_nc_sid=5e9851&_nc_ht=scontent-sin11-2.cdninstagram.com&_nc_ohc=wfQdh3qnKvQQ7kNvwETb5lk&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTM5NDYyMjY3NTk1MDc2MSwiYXNzZXRfYWdlX2RheXMiOjAsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjoxMiwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=e0bfb90791595181&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC8wQjFBRTAwNjVEMDg0OUI1QkY4NUIyMEMwRjNERjVFN192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0FEMTgxRTI1NkNFMDRBN0U5ODM4ODNCQjIzNDVGQTU4X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbS8pDT3Jn6BBUCKAJDMywXQCnXCj1wo9cYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=IFdMCLoGjcjyKLAq2zCBRQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKAA&_nc_enc=U0sWlpoeDPEHxaVeS912TyhYUDq_ZzaH93V82bP2Ao-yhpFDKe8oLMmoI0QX4dLtJWVZxmqfT83WBhR0S8z1mFZIieUKFFoxmpv00dCkkHe_29FPLBj9SGaJwQI&oh=00_AQUlD4dxs1tC_yzJnx7EToAWMOajOQBpXz74RuErqiP7CA&oe=6B26A50B",
+   "video_expires": 1797694731,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T13:56:43+08:00"
+  },
+  "DhD0GMuhmm9": {
+   "code": "DhD0GMuhmm9",
+   "url": "https://www.instagram.com/reel/DhD0GMuhmm9/",
+   "embed": "https://www.instagram.com/reel/DhD0GMuhmm9/embed/",
+   "kind": "reel",
+   "where": "shortlist",
+   "owner": "huntersmalling",
+   "status": "playable",
+   "media_type": "GraphVideo",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.3333,
+   "aspect_class": "landscape 4:3",
+   "frame_pad_pct": 75.0,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.747
+    },
+    "card_aspect": 1.3333,
+    "video_box": {
+     "y": 0.25,
+     "h": 0.75
+    },
+    "bar": {
+     "y": 0.75,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.667,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "embed puts the 'View more on Instagram' bar across the middle of a landscape 4:3 video; no crop can hide it, so the video link from the embed page is played natively",
+   "thumb": "thumbs/DhD0GMuhmm9.jpg",
+   "thumb_w": 960,
+   "thumb_h": 720,
+   "thumb_source": "video-frame",
+   "thumb_url": "https://scontent-sin11-2.cdninstagram.com/v/t51.82787-15/958290303_2181294045850455_146358502072538135_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=108&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDMxMzIxMzk2NDQ3ODkwOTIxODEyOTQwMzkxODM3ODk%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjYwOC5zZHIudmlkZW9fdXNlcl91cGxvYWRlZF90aHVtYm5haWwuQzMuIUFhQ1F0N2tIWG9XIn0%3D&_nc_ohc=DRYbZC-dBMUQ7kNvwGFPjoe&_nc_oc=AdowPeTv4frD4UVwWC0hzYduNzBx04vqlLvXF_YMLPEAkiEPOwO0EhGzDfvHnxdCyCSC7mG1CUhKMkUCTuPvcMyt&_nc_zt=23&_nc_ht=scontent-sin11-2.cdninstagram.com&_nc_gid=Tup8wFPu6x6ZiVCdR6LogQ&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUMJQQAAAA&oh=00_AQX1zjpNh2k6L3DIpZVMjQlZWqLo-ZpMoiKPSRFMPKToNw&oe=6B2A93AE",
+   "video_url": "https://scontent-sin11-2.cdninstagram.com/o1/v/t2/f2/m86/AQOuwVJ4RdAT8VKbCyYzoeQokqyuNyRI26mkBUaxiLaZX_0gCFMmsVd-jum0o1EIL1NX6XT0c6jrYkgbDwKchWHaSsiV9nqV9OVxffc.mp4?_nc_cat=100&_nc_sid=5e9851&_nc_ht=scontent-sin11-2.cdninstagram.com&_nc_ohc=qcii55Wd54UQ7kNvwFhaB-x&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuOTYwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MjE4MTI5MzEzMjUxNzIxMywiYXNzZXRfYWdlX2RheXMiOjAsInZpX3VzZWNhc2VfaWQiOjEwMDk5LCJkdXJhdGlvbl9zIjoyOSwidXJsZ2VuX3NvdXJjZSI6Ind3dyJ9&ccb=17-1&vs=d8f4c8b766b5cf55&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC9EQTlFRkFDMUYwMzQ0MzlEODVERjExNUMwODY1MjhBQl92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0E0MDE4QkEyQkM2NjQ2MEZCQjdGMDFDNDdBMjREQTM4X2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACa6vYSl_PffBxUCKAJDMywXQD3EGJN0vGoYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=Tup8wFPu6x6ZiVCdR6LogQ&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKAA&_nc_enc=U4hi4piWKLKrEwqTGKMmxKc0EjGzJob_Y7iAwyu2vCsoesWVCeHi6XRbmbKg6ninXSK8jjc9LyJo3my2kzpDQc5NGUkUCe1yI1mD4iTubQqE5HvQ8IRhhJnkYes&oh=00_AQW1TrM2nOtIbuZ-3ut7EPwPakdXKpDFn7T1X5R7lA1J-w&oe=6B26B4E5",
+   "video_expires": 1797698789,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T13:56:47+08:00"
+  },
+  "DhEJHcQhpiY": {
+   "code": "DhEJHcQhpiY",
+   "url": "https://www.instagram.com/reel/DhEJHcQhpiY/",
+   "embed": "https://www.instagram.com/reel/DhEJHcQhpiY/embed/",
+   "kind": "reel",
+   "where": "shortlist",
+   "owner": "idaaflyy",
+   "status": "watch_on_instagram",
+   "media_type": "GraphVideo",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.7778,
+   "aspect_class": "landscape 16:9",
+   "frame_pad_pct": 56.25,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.5595
+    },
+    "card_aspect": 1.7778,
+    "video_box": {
+     "y": 0.3438,
+     "h": 0.5625
+    },
+    "bar": {
+     "y": 0.5625,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.389,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": true,
+   "mode": "mp4",
+   "mode_reason": "Instagram forces playback on its own site (embed shows 'Watch on Instagram', no video link)",
+   "thumb": "thumbs/DhEJHcQhpiY.jpg",
+   "thumb_w": 1080,
+   "thumb_h": 608,
+   "thumb_source": "cover",
+   "thumb_url": "https://scontent-sin2-3.cdninstagram.com/v/t51.82787-15/958153944_18480199207139019_4654216387823681463_n.jpg?stp=dst-jpg_e35_s1080x1080_sh2.08_tt6&_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=NDA1NDQwNTY1ODMzNzI1MzUyODE4NDgwMTk5MjAxMTM5MDE5.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjM4NDAuc2RyLnZpZGVvX2RlZmF1bHRfY292ZXJfZnJhbWUuQzMuIUFhQ1FxcFU2Q3V5In0%3D&_nc_ohc=gusJgmTvvIIQ7kNvwGrIt7g&_nc_oc=AdqvkX4_rTYAeaeB8yACt05LexQt-tQtDKB2lMjaMtYQWPW58Ue7onug0cwscU4yKWYY0jmNxUnPCH45wWKDm0q1&_nc_zt=23&_nc_ht=scontent-sin2-3.cdninstagram.com&_nc_gid=GCQ5v-NZw2GPsUkTQ63jAQ&_nc_ss=70389&_nc_ct=FQQlBhUKLDwVCBUEJQQAAAA&oh=00_AQVRa7efPQrbKjL_g-LumnNQPjO9Bl86Fiv7Z6BVNwoHJw&oe=6B2AA873",
+   "video_url": null,
+   "video_expires": null,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T13:56:50+08:00",
+   "download_pending": true
+  },
+  "DgPw_ClznNB": {
+   "code": "DgPw_ClznNB",
+   "url": "https://www.instagram.com/reel/DgPw_ClznNB/",
+   "embed": "https://www.instagram.com/reel/DgPw_ClznNB/embed/",
+   "kind": "reel",
+   "where": "shortlist",
+   "owner": "cjblardony",
+   "status": "playable",
+   "media_type": "GraphVideo",
+   "aspect_source": "cover dimensions (media area is capped at 4:5)",
+   "aspect": 0.563,
+   "aspect_class": "vertical 9:16",
+   "frame_pad_pct": 125.0,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.1481,
+     "w": 0.7037,
+     "y_px": 54,
+     "h": 1.247
+    },
+    "card_aspect": 0.563,
+    "video_box": {
+     "y": 0.0,
+     "h": 1.25
+    },
+    "bar": {
+     "y": 1.25,
+     "h_px": 44
+    },
+    "bar_overlaps_video": false,
+    "video_visible_if_bar_cropped": 1.0,
+    "bar_hidden_by_crop": true
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "played natively from the video link in the embed page, so it can be replayed freely (Instagram's embed stops after one play with 'Watch again on Instagram')",
+   "thumb": "thumbs/DgPw_ClznNB.jpg",
+   "thumb_w": 1080,
+   "thumb_h": 1918,
+   "thumb_source": "cover",
+   "thumb_url": "https://scontent-sin11-2.cdninstagram.com/v/t51.82787-15/932527984_18659112610010813_5548789605517100084_n.jpg?stp=dst-jpg_e35_p1080x1080_sh2.08_tt6&_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDAzOTY2MjgyOTExNTk2MjE3NzE4NjU5MTEyNjA3MDEwODEz.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjEyMTYuc2RyLnZpZGVvX3VzZXJfdXBsb2FkZWRfdGh1bWJuYWlsLkMzLiFBYUNRcEFOVWF1eSJ9&_nc_ohc=LCL7fbURvM8Q7kNvwGk3K_g&_nc_oc=AdoFCGrGxEF_921pzwszZWaXaa5pJL-6cg02h126mfOnW_0x77iNn4WHQKEo8DMKTUQcbxIdeag1HPGBBFbFK5At&_nc_zt=23&_nc_ht=scontent-sin11-2.cdninstagram.com&_nc_gid=qY1X-WKyvRPyqErScVgj6A&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUMJQQAAAA&oh=00_AQXZFu-Z22UxvsqlFMAWTrdrUtfYbjFk2pPlgDUI_N6lww&oe=6B2A8341",
+   "video_url": "https://scontent-sin2-3.cdninstagram.com/o1/v/t2/f2/m86/AQN7UFzNPetLO3Md97YAJl6FsVRCwoYHhuFjSyzZyH-BNRfyzAnsTCVvQF4p28L1x4PH9YHRgmZLKv8cjPFcNjwY9I5vpHJJrG8tX9o.mp4?_nc_cat=100&_nc_sid=5e9851&_nc_ht=scontent-sin2-3.cdninstagram.com&_nc_ohc=ImU0BeW1OtAQ7kNvwG4yuO8&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuNzIwLmRhc2hfYmFzZWxpbmVfMV92MSIsInhwdl9hc3NldF9pZCI6MTkwNDIxOTI4NzEyODE4NSwiYXNzZXRfYWdlX2RheXMiOjIwLCJ2aV91c2VjYXNlX2lkIjoxMDA5OSwiZHVyYXRpb25fcyI6MjQsInVybGdlbl9zb3VyY2UiOiJ3d3cifQ%3D%3D&ccb=17-1&vs=6af937a14fe0423b&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC82QjQzQjE5NDI1RDE0QkQ0OUM4RDNDRjZCRTcyNzg0QV92aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0Q0QTZBRDRGQTYwRDQxREM4RjYyMkRBOTNCQjQ5N0NCX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACbyofiik_jhBhUCKAJDMywXQDgKfvnbItEYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=qY1X-WKyvRPyqErScVgj6A&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKAA&_nc_enc=U482oqREJINm2QuFAwQd6QEOXzb3bTGwtDLLUQ6uzjtCM5GhF_fonYn8BirpfKol7RhjsdWamsPAmU0RkpHLPD_GS7ZTnieVVCm1AThQBOGyx61lEvmDPxvoYu8&oh=00_AQW7LQ0AzXJ7sqf6H0gZ5tHbm7bycwwnEb7kr3FKT54NjQ&oe=6B26B2F5",
+   "video_expires": 1797698293,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T13:56:53+08:00"
+  },
+  "DfeP6nuPZGW": {
+   "code": "DfeP6nuPZGW",
+   "url": "https://www.instagram.com/reel/DfeP6nuPZGW/",
+   "embed": "https://www.instagram.com/reel/DfeP6nuPZGW/embed/",
+   "kind": "reel",
+   "where": "shortlist",
+   "owner": "eeliiso",
+   "status": "playable",
+   "media_type": "GraphVideo",
+   "aspect_source": "EmbedFrame padding-bottom",
+   "aspect": 1.5,
+   "aspect_class": "landscape 3:2",
+   "frame_pad_pct": 66.666666666667,
+   "crop": {
+    "model": "ig-embed-v1",
+    "design_w": 400,
+    "header_px": 54,
+    "window": {
+     "x": 0.0,
+     "w": 1.0,
+     "y_px": 54,
+     "h": 0.6637
+    },
+    "card_aspect": 1.5,
+    "video_box": {
+     "y": 0.2917,
+     "h": 0.6667
+    },
+    "bar": {
+     "y": 0.6667,
+     "h_px": 44
+    },
+    "bar_overlaps_video": true,
+    "video_visible_if_bar_cropped": 0.563,
+    "bar_hidden_by_crop": false
+   },
+   "needs_download": false,
+   "mode": "stream",
+   "mode_reason": "embed puts the 'View more on Instagram' bar across the middle of a landscape 3:2 video; no crop can hide it, so the video link from the embed page is played natively",
+   "thumb": "thumbs/DfeP6nuPZGW.jpg",
+   "thumb_w": 1080,
+   "thumb_h": 720,
+   "thumb_source": "video-frame",
+   "thumb_url": "https://scontent-sin11-1.cdninstagram.com/v/t51.82787-15/897038713_18574463509072394_2547854229255844609_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=NDAyNTcyNTExNTk5NDgzNzM5ODE4NTc0NDYzNTA2MDcyMzk0.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNMSVBTLnhwaWRyLjcyMC5zZHIudmlkZW9fdXNlcl9zZWxlY3RlZF90aHVtYm5haWwuQzMuIUFhQ1F2a3JzX29XIn0%3D&_nc_ohc=t66JT_1TsVEQ7kNvwGbETam&_nc_oc=AdpWIntipFl9gesDKPli-5WWjs34UVDMG8HDGJ9rNU7oDccj4zgsIzm2htV_yJEBQKpbhQUpkMVS_acRLY-xvHEp&_nc_zt=23&_nc_ht=scontent-sin11-1.cdninstagram.com&_nc_gid=UYdJCTxHFySpGyEAlP8LtA&_nc_ss=70789&_nc_ct=FQQlBhUKLDwVCBUOJQQAAAA&oh=00_AQU4RAb_WwET0NKFeiQCYLkAoKonmVkqEcRYhKxxZKhUxQ&oe=6B2A867E",
+   "video_url": "https://scontent-sin2-2.cdninstagram.com/o1/v/t2/f2/m86/AQMJhwJWS4Jn_ruqlDQtJMDZxiVZNAO_xQIHD8Hyvhywz74kaLWTVgOIH0DfV0DJmWynxsiS-0WXlcuy3EKkfYYdtwT6iWCWfEJ8TiA.mp4?_nc_cat=107&_nc_sid=5e9851&_nc_ht=scontent-sin2-2.cdninstagram.com&_nc_ohc=UA6PvFYnN9sQ7kNvwFvUsOO&efg=eyJ2ZW5jb2RlX3RhZyI6Inhwdl9wcm9ncmVzc2l2ZS5JTlNUQUdSQU0uQ0xJUFMuQzMuMTA4MC5kYXNoX2Jhc2VsaW5lXzFfdjEiLCJ4cHZfYXNzZXRfaWQiOjE1MzE5OTU2ODg3NjUyNzMsImFzc2V0X2FnZV9kYXlzIjozOSwidmlfdXNlY2FzZV9pZCI6MTAwOTksImR1cmF0aW9uX3MiOjEyLCJ1cmxnZW5fc291cmNlIjoid3d3In0%3D&ccb=17-1&vs=1a9d234f87e5744e&_nc_vs=HBksFQIYUmlnX3hwdl9yZWVsc19wZXJtYW5lbnRfc3JfcHJvZC9GMUMyNDZDREY1NUU0QkM3OEE4QkM2QTRCMjhGRTQ3Q192aWRlb19kYXNoaW5pdC5tcDQVAALIARIAFQIYUWlnX3hwdl9wbGFjZW1lbnRfcGVybWFuZW50X3YyL0E1QjcxNUNDMjU2NDREQTE4MzA4ODVEMDY3RjREODhGX2F1ZGlvX2Rhc2hpbml0Lm1wNBUCAsgBEgAoABgAGwOIB3VzZV9vaWwBMRJwcm9ncmVzc2l2ZV9yZWNpcGUBMRJjb3B5X3NhbXBsZV9ncm91cHMBMRUAACaynZyt8dW4BRUCKAJDMywXQCi7ZFocrAgYEmRhc2hfYmFzZWxpbmVfMV92MREAdf4HZeadAQA&_nc_gid=UYdJCTxHFySpGyEAlP8LtA&_nc_map=urlgen_bucketless&_nc_zt=28&_nc_ct=FQQlBhUKAA&_nc_enc=U5PEC9le9jt_uEaNPKKaxSGtlT8aNuREWatfRHJp5GhTACz5XjmHB1HF2m2lY1ZctDIMyAzMFrHvCSOaYfrN__E_lGQbv3FK8eNTFUWx6kQjWUNCDQ05wH2h5Q8&oh=00_AQXnmdrER-qJ4Bsa5wtI9TDXrODz-DNdNqyJu8f_2KznrQ&oe=6B269BC8",
+   "video_expires": 1797692360,
+   "mp4_present": false,
+   "fetched_at": "2026-12-18T13:56:57+08:00"
   }
  }
 }
