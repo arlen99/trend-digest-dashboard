@@ -152,5 +152,12 @@
     "width": 1280,
     "height": 720,
     "duration": 232.81
+  },
+  "DfkwijZsnpr": {
+    "mp4": "videos/DfkwijZsnpr.mp4",
+    "thumb": "videos/DfkwijZsnpr_thumb.jpg",
+    "width": 720,
+    "height": 1280,
+    "duration": 10.82
   }
 }
