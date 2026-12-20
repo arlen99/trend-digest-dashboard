@@ -180,5 +180,19 @@
     "width": 720,
     "height": 1280,
     "duration": 13.4
+  },
+  "DhJdV0KRckp": {
+    "mp4": "videos/DhJdV0KRckp.mp4",
+    "thumb": "videos/DhJdV0KRckp_thumb.jpg",
+    "width": 720,
+    "height": 1280,
+    "duration": 21.45
+  },
+  "DfUzNN5O5JZ": {
+    "mp4": "videos/DfUzNN5O5JZ.mp4",
+    "thumb": "videos/DfUzNN5O5JZ_thumb.jpg",
+    "width": 1276,
+    "height": 718,
+    "duration": 10.21
   }
 }
