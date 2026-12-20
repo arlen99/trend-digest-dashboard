@@ -97,6 +97,13 @@
     "height": 720,
     "duration": 17.57
   },
+  "DfUzNN5O5JZ": {
+    "mp4": "videos/DfUzNN5O5JZ.mp4",
+    "thumb": "videos/DfUzNN5O5JZ_thumb.jpg",
+    "width": 1276,
+    "height": 718,
+    "duration": 10.21
+  },
   "DfkwijZsnpr": {
     "mp4": "videos/DfkwijZsnpr.mp4",
     "thumb": "videos/DfkwijZsnpr_thumb.jpg",
@@ -180,5 +187,12 @@
     "width": 720,
     "height": 1280,
     "duration": 8.96
+  },
+  "DhJdV0KRckp": {
+    "mp4": "videos/DhJdV0KRckp.mp4",
+    "thumb": "videos/DhJdV0KRckp_thumb.jpg",
+    "width": 720,
+    "height": 1280,
+    "duration": 21.45
   }
 }
