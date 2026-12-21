@@ -48,6 +48,13 @@
     "height": 1280,
     "duration": 26.17
   },
+  "De7sM0Etel6": {
+    "mp4": "videos/De7sM0Etel6.mp4",
+    "thumb": "videos/De7sM0Etel6_thumb.jpg",
+    "width": 720,
+    "height": 1280,
+    "duration": 13.09
+  },
   "DeHb3JeuY32": {
     "mp4": "videos/DeHb3JeuY32.mp4",
     "thumb": "videos/DeHb3JeuY32_thumb.jpg",
@@ -146,6 +153,13 @@
     "height": 718,
     "duration": 38.38
   },
+  "DgYWkfICw2W": {
+    "mp4": "videos/DgYWkfICw2W.mp4",
+    "thumb": "videos/DgYWkfICw2W_thumb.jpg",
+    "width": 720,
+    "height": 1280,
+    "duration": 11.33
+  },
   "Dgc2OFzz826": {
     "mp4": "videos/Dgc2OFzz826.mp4",
     "thumb": "videos/Dgc2OFzz826_thumb.jpg",
@@ -194,5 +208,12 @@
     "width": 720,
     "height": 1280,
     "duration": 21.45
+  },
+  "DhLG80dhniN": {
+    "mp4": "videos/DhLG80dhniN.mp4",
+    "thumb": "videos/DhLG80dhniN_thumb.jpg",
+    "width": 1280,
+    "height": 720,
+    "duration": 38.01
   }
 }
