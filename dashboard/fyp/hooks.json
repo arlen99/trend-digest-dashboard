@@ -1,285 +1,653 @@
 {
- "updated": "2026-12-14T22:11:56+08:00",
+ "updated": "2026-12-21T12:39:46+08:00",
  "engine": "RapidOCR (onnxruntime, PP-OCR) on frames at 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0, 3.25, 3.5, 3.75, 4.0, 4.25, 4.5, 4.75, 5.0, 5.25, 5.5 s",
  "rules": "Kept: text on screen for >=2.5s of the first ~3.8s (constant), or a phrase revealed word by word in the same block that then stays on screen. Dropped: text replaced within ~3s (captions/subtitles), tiny watermarks, @handles, timestamps, single characters. Hooks clustered at similarity >= 0.78.",
- "scanned_posts": 58,
+ "scanned_posts": 63,
  "scanned_by_source": {
-  "fyp": 11,
-  "watchlist": 47
+  "fyp": 63,
+  "watchlist": 0
  },
- "scanned_videos": 41,
+ "scanned_videos": 61,
  "posts_without_video": [
   "DY_EE6-MkeS",
-  "Df6HVVRlHGn",
-  "Df6iMuVku8M",
-  "DgCK8Vikih6",
-  "DgDP4SNG74O",
-  "DgKe5KckfsY",
-  "DgSsX2Ym6Hv",
-  "DgVRrn-Di0d",
-  "DgVvKNnk3hi",
-  "Dgco26DDSj6",
-  "DgdDHm8iOwK",
-  "DgetbwaEtgK",
-  "DgfNtcNk6iu",
-  "Dgin87pgky8",
-  "Dgmz4YYDQGi",
-  "DgsCXlujYW4",
-  "DguMTmBlptY"
+  "DgfNtcNk6iu"
  ],
- "posts_with_hooks": 13,
- "hooks_found": 13,
+ "posts_with_hooks": 24,
+ "hooks_found": 35,
  "common_hooks_rule": "A common hook needs the same opening text on posts from at least 2 different accounts (unique_accounts >= 2); repeats by one account do not count. Accounts are counted across FYP and watchlist posts together.",
  "consolidated": [
   {
-   "hook": "AUTUMNIN PARIS SHOTONDJIOSMOPOCKET",
-   "normalized": "autumnin paris shotondjiosmopocket",
+   "hook": "9°52'15\"N12603'04\"E SOMEWHERE IN SIARGAO PHIUPPINES",
+   "normalized": "9 52 15 n12603 04 e somewhere in siargao phiuppines",
    "count": 1,
    "unique_accounts": 1,
    "posts": [
     {
-     "url": "https://www.instagram.com/p/DgUNdVGGFWH/",
-     "creator": "hugo.visuals",
-     "code": "DgUNdVGGFWH",
-     "raw_text": "AUTUMNIN PARIS SHOTONDJIOSMOPOCKET",
+     "url": "https://www.instagram.com/reel/DeuCAUmhQWJ/",
+     "creator": "haydenburn_",
+     "code": "DeuCAUmhQWJ",
+     "raw_text": "9°52'15\"N12603'04\"E SOMEWHERE IN SIARGAO PHIUPPINES",
+     "match_type": "constant",
+     "span_sec": 3.0,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "and when death finds me i hope it whispers come now",
+   "normalized": "and when death finds me i hope it whispers come now",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DhD0GMuhmm9/",
+     "creator": "huntersmalling",
+     "code": "DhD0GMuhmm9",
+     "raw_text": "and when death finds me i hope it whispers come now",
+     "match_type": "word_by_word",
+     "span_sec": 5.5,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "BY HAYDEN BURN",
+   "normalized": "by hayden burn",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DeuCAUmhQWJ/",
+     "creator": "haydenburn_",
+     "code": "DeuCAUmhQWJ",
+     "raw_text": "BY HAYDEN BURN",
+     "match_type": "constant",
+     "span_sec": 3.0,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "COOPER THEY DIDN'T BRINGUS HERETO CHANGE THE PAST",
+   "normalized": "cooper they didn t bringus hereto change the past",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DhFqe68oV5S/",
+     "creator": "crkyl",
+     "code": "DhFqe68oV5S",
+     "raw_text": "COOPER THEY DIDN'T BRINGUS HERETO CHANGE THE PAST",
+     "match_type": "word_by_word",
+     "span_sec": 3.75,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "Do not hold doors",
+   "normalized": "do not hold doors",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/p/DfCxz60uzcj/",
+     "creator": "chowyhh",
+     "code": "DfCxz60uzcj",
+     "raw_text": "Do not hold doors",
      "match_type": "constant",
      "span_sec": 3.75,
      "sources": [
-      "watchlist"
+      "shortlist"
      ],
-     "source": "watchlist",
-     "week": "2026-12-14"
+     "source": "fyp",
+     "week": "2026-12-21"
     }
    ]
   },
   {
-   "hook": "I haven't done much this year.",
-   "normalized": "i haven t done much this year",
+   "hook": "Donot leanondoor Donotleanondoor",
+   "normalized": "donot leanondoor donotleanondoor",
    "count": 1,
    "unique_accounts": 1,
    "posts": [
     {
-     "url": "https://www.instagram.com/reel/DgzIE2JIqyC/",
-     "creator": "phillippfeiffer_",
-     "code": "DgzIE2JIqyC",
-     "raw_text": "I haven't done much this year.",
+     "url": "https://www.instagram.com/p/DfCxz60uzcj/",
+     "creator": "chowyhh",
+     "code": "DfCxz60uzcj",
+     "raw_text": "Donot leanondoor Donotleanondoor",
      "match_type": "constant",
-     "span_sec": 2.75,
+     "span_sec": 3.75,
      "sources": [
-      "watchlist"
+      "shortlist"
      ],
-     "source": "watchlist",
-     "week": "2026-12-14"
+     "source": "fyp",
+     "week": "2026-12-21"
     }
    ]
   },
   {
-   "hook": "ifyoucouldseeyourwholelife fromstartto finish",
-   "normalized": "ifyoucouldseeyourwholelife fromstartto finish",
+   "hook": "dropped out of university forthis..",
+   "normalized": "dropped out of university forthis",
    "count": 1,
    "unique_accounts": 1,
    "posts": [
     {
-     "url": "https://www.instagram.com/reel/DfAPW16qFct/",
-     "creator": "blainescinta",
-     "code": "DfAPW16qFct",
-     "raw_text": "ifyoucouldseeyourwholelife fromstartto finish",
+     "url": "https://www.instagram.com/reel/DhEUcTbNKS4/",
+     "creator": "benj.zammit",
+     "code": "DhEUcTbNKS4",
+     "raw_text": "dropped out of university forthis..",
      "match_type": "constant",
      "span_sec": 2.5,
      "sources": [
       "shortlist"
      ],
      "source": "fyp",
-     "week": "2026-12-14"
+     "week": "2026-12-21"
     }
    ]
   },
   {
-   "hook": "Interstellar talks about a theory that says",
-   "normalized": "interstellar talks about a theory that says",
+   "hook": "Hanoi&Da Nang",
+   "normalized": "hanoi da nang",
    "count": 1,
    "unique_accounts": 1,
    "posts": [
     {
-     "url": "https://www.instagram.com/p/Dfp1BLNyCKv/",
-     "creator": "degraaf.david",
-     "code": "Dfp1BLNyCKv",
-     "raw_text": "Interstellar talks about a theory that says",
+     "url": "https://www.instagram.com/reel/DhDRF8wxtXa/",
+     "creator": "i.fellasleepamidtheflowers",
+     "code": "DhDRF8wxtXa",
+     "raw_text": "Hanoi&Da Nang",
      "match_type": "constant",
      "span_sec": 3.75,
      "sources": [
       "shortlist"
      ],
      "source": "fyp",
-     "week": "2026-12-14"
+     "week": "2026-12-21"
     }
    ]
   },
   {
-   "hook": "KeankBurke",
-   "normalized": "keankburke",
+   "hook": "i have a question for you...",
+   "normalized": "i have a question for you",
    "count": 1,
    "unique_accounts": 1,
    "posts": [
     {
-     "url": "https://www.instagram.com/reel/DgXkiCERVuc/",
-     "creator": "keankburke",
-     "code": "DgXkiCERVuc",
-     "raw_text": "KeankBurke",
+     "url": "https://www.instagram.com/p/DfkUdKZpm6V/",
+     "creator": "tylerwayneglass",
+     "code": "DfkUdKZpm6V",
+     "raw_text": "i have a question for you...",
      "match_type": "constant",
-     "span_sec": 3.75,
-     "sources": [
-      "watchlist"
-     ],
-     "source": "watchlist",
-     "week": "2026-12-14"
-    }
-   ]
-  },
-  {
-   "hook": "LITTLEMOMENTSFROM NEWYORK",
-   "normalized": "littlemomentsfrom newyork",
-   "count": 1,
-   "unique_accounts": 1,
-   "posts": [
-    {
-     "url": "https://www.instagram.com/p/DgroB6MGKgt/",
-     "creator": "hugo.visuals",
-     "code": "DgroB6MGKgt",
-     "raw_text": "LITTLEMOMENTSFROM NEWYORK",
-     "match_type": "constant",
-     "span_sec": 3.75,
-     "sources": [
-      "watchlist"
-     ],
-     "source": "watchlist",
-     "week": "2026-12-14"
-    }
-   ]
-  },
-  {
-   "hook": "POV: You paid for the Maldivesvilla slide",
-   "normalized": "pov you paid for the maldivesvilla slide",
-   "count": 1,
-   "unique_accounts": 1,
-   "posts": [
-    {
-     "url": "https://www.instagram.com/reel/DgyGA0iqsHf/",
-     "creator": "jessmelu",
-     "code": "DgyGA0iqsHf",
-     "raw_text": "POV: You paid for the Maldivesvilla slide",
-     "match_type": "constant",
-     "span_sec": 3.75,
-     "sources": [
-      "watchlist"
-     ],
-     "source": "watchlist",
-     "week": "2026-12-14"
-    }
-   ]
-  },
-  {
-   "hook": "safari together?",
-   "normalized": "safari together",
-   "count": 1,
-   "unique_accounts": 1,
-   "posts": [
-    {
-     "url": "https://www.instagram.com/reel/DgmvP-uIG20/",
-     "creator": "laurastravl",
-     "code": "DgmvP-uIG20",
-     "raw_text": "safari together?",
-     "match_type": "constant",
-     "span_sec": 2.75,
-     "sources": [
-      "watchlist"
-     ],
-     "source": "watchlist",
-     "week": "2026-12-14"
-    }
-   ]
-  },
-  {
-   "hook": "SAMARKAND",
-   "normalized": "samarkand",
-   "count": 1,
-   "unique_accounts": 1,
-   "posts": [
-    {
-     "url": "https://www.instagram.com/reel/Dg4E8r6BERq/",
-     "creator": "fayasdarkroom",
-     "code": "Dg4E8r6BERq",
-     "raw_text": "SAMARKAND",
-     "match_type": "constant",
-     "span_sec": 2.75,
+     "span_sec": 2.5,
      "sources": [
       "shortlist"
      ],
      "source": "fyp",
-     "week": "2026-12-14"
+     "week": "2026-12-21"
     }
    ]
   },
   {
-   "hook": "this is not Germany this is Venezuela",
-   "normalized": "this is not germany this is venezuela",
+   "hook": "\"i wanna travel with my friends one day...\"",
+   "normalized": "i wanna travel with my friends one day",
    "count": 1,
    "unique_accounts": 1,
    "posts": [
     {
-     "url": "https://www.instagram.com/reel/Dgp72zxNu-D/",
-     "creator": "jessmelu",
-     "code": "Dgp72zxNu-D",
-     "raw_text": "this is not Germany this is Venezuela",
+     "url": "https://www.instagram.com/reel/DfHOkHRx5F2/",
+     "creator": "nathanthmp",
+     "code": "DfHOkHRx5F2",
+     "raw_text": "\"i wanna travel with my friends one day...\"",
+     "match_type": "constant",
+     "span_sec": 3.75,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "INSPIRED BYA",
+   "normalized": "inspired bya",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DhEpPOVhZw8/",
+     "creator": "davidjuansala",
+     "code": "DhEpPOVhZw8",
+     "raw_text": "INSPIRED BYA",
+     "match_type": "constant",
+     "span_sec": 3.75,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "it's always, \"my son is a teacher\"",
+   "normalized": "it s always my son is a teacher",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/p/De1yWGatPQs/",
+     "creator": "tylerwayneglass",
+     "code": "De1yWGatPQs",
+     "raw_text": "it's always, \"my son is a teacher\"",
      "match_type": "constant",
      "span_sec": 3.0,
      "sources": [
-      "watchlist"
+      "shortlist",
+      "arg"
      ],
-     "source": "watchlist",
-     "week": "2026-12-14"
+     "source": "fyp",
+     "week": "2026-12-21"
     }
    ]
   },
   {
-   "hook": "This year made me realize.",
-   "normalized": "this year made me realize",
+   "hook": "maybe later? bro, we die later.",
+   "normalized": "maybe later bro we die later",
    "count": 1,
    "unique_accounts": 1,
    "posts": [
     {
-     "url": "https://www.instagram.com/p/DguKuG2kvbl/",
-     "creator": "kyrkejaleco",
-     "code": "DguKuG2kvbl",
-     "raw_text": "This year made me realize.",
+     "url": "https://www.instagram.com/p/De7sM0Etel6/",
+     "creator": "chrissefarbi",
+     "code": "De7sM0Etel6",
+     "raw_text": "maybe later? bro, we die later.",
      "match_type": "constant",
      "span_sec": 3.75,
      "sources": [
-      "watchlist"
+      "shortlist",
+      "arg"
      ],
-     "source": "watchlist",
-     "week": "2026-12-14"
+     "source": "fyp",
+     "week": "2026-12-21"
     }
    ]
   },
   {
-   "hook": "Thisis what happens when the idea makes it out of the group chat",
-   "normalized": "thisis what happens when the idea makes it out of the group chat",
+   "hook": "Money is a tool, not the goal. The goal is freedom. Remember that.",
+   "normalized": "money is a tool not the goal the goal is freedom remember that",
    "count": 1,
    "unique_accounts": 1,
    "posts": [
     {
-     "url": "https://www.instagram.com/reel/Dft5zscpTcy/",
-     "creator": "zacfreuden",
-     "code": "Dft5zscpTcy",
-     "raw_text": "Thisis what happens when the idea makes it out of the group chat",
+     "url": "https://www.instagram.com/reel/DhGMu4vNQ6w/",
+     "creator": "charlinejanetz",
+     "code": "DhGMu4vNQ6w",
+     "raw_text": "Money is a tool, not the goal. The goal is freedom. Remember that.",
      "match_type": "constant",
      "span_sec": 3.75,
      "sources": [
-      "watchlist"
+      "shortlist"
      ],
-     "source": "watchlist",
-     "week": "2026-12-14"
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "nevermind",
+   "normalized": "nevermind",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DhJdV0KRckp/",
+     "creator": "_breeburchett_",
+     "code": "DhJdV0KRckp",
+     "raw_text": "nevermind",
+     "match_type": "constant",
+     "span_sec": 3.25,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "OF SAIGON",
+   "normalized": "of saigon",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DhKmZC5S48e/",
+     "creator": "dablack.otter",
+     "code": "DhKmZC5S48e",
+     "raw_text": "OF SAIGON",
+     "match_type": "word_by_word",
+     "span_sec": 3.0,
+     "sources": [
+      "shortlist",
+      "arg"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "places to be in",
+   "normalized": "places to be in",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DhDRF8wxtXa/",
+     "creator": "i.fellasleepamidtheflowers",
+     "code": "DhDRF8wxtXa",
+     "raw_text": "places to be in",
+     "match_type": "constant",
+     "span_sec": 3.0,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "postcards CATCATVILLAGE Sapa, Vietnam",
+   "normalized": "postcards catcatvillage sapa vietnam",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/p/DgRP5vRpVeE/",
+     "creator": "davidjuansala",
+     "code": "DgRP5vRpVeE",
+     "raw_text": "postcards CATCATVILLAGE Sapa, Vietnam",
+     "match_type": "constant",
+     "span_sec": 3.75,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "postcards from October",
+   "normalized": "postcards from october",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DhEpPOVhZw8/",
+     "creator": "davidjuansala",
+     "code": "DhEpPOVhZw8",
+     "raw_text": "postcards from October",
+     "match_type": "constant",
+     "span_sec": 3.5,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "Pov:You found a movie scene inBangkok",
+   "normalized": "pov you found a movie scene inbangkok",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DhFrTA1y0kB/",
+     "creator": "ru.visions",
+     "code": "DhFrTA1y0kB",
+     "raw_text": "Pov:You found a movie scene inBangkok",
+     "match_type": "constant",
+     "span_sec": 2.75,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "ptaces to be PICTURES",
+   "normalized": "ptaces to be pictures",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DhDRF8wxtXa/",
+     "creator": "i.fellasleepamidtheflowers",
+     "code": "DhDRF8wxtXa",
+     "raw_text": "ptaces to be PICTURES",
+     "match_type": "word_by_word",
+     "span_sec": 3.75,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "\"So why'd you go?\"",
+   "normalized": "so why d you go",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DeKHFozhV20/",
+     "creator": "isabelledvictoria",
+     "code": "DeKHFozhV20",
+     "raw_text": "\"So why'd you go?\"",
+     "match_type": "constant",
+     "span_sec": 3.75,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "SUMIKRA",
+   "normalized": "sumikra",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DhKmZC5S48e/",
+     "creator": "dablack.otter",
+     "code": "DhKmZC5S48e",
+     "raw_text": "SUMIKRA",
+     "match_type": "constant",
+     "span_sec": 3.5,
+     "sources": [
+      "shortlist",
+      "arg"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "THE ART OF COMPOSITION",
+   "normalized": "the art of composition",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/p/DfCxz60uzcj/",
+     "creator": "chowyhh",
+     "code": "DfCxz60uzcj",
+     "raw_text": "THE ART OF COMPOSITION",
+     "match_type": "word_by_word",
+     "span_sec": 3.75,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "THE BEAUTY",
+   "normalized": "the beauty",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DhKmZC5S48e/",
+     "creator": "dablack.otter",
+     "code": "DhKmZC5S48e",
+     "raw_text": "THE BEAUTY",
+     "match_type": "constant",
+     "span_sec": 3.5,
+     "sources": [
+      "shortlist",
+      "arg"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "The Bocumentarief",
+   "normalized": "the bocumentarief",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DgZitGOT7F1/",
+     "creator": "septianariefr",
+     "code": "DgZitGOT7F1",
+     "raw_text": "The Bocumentarief",
+     "match_type": "word_by_word",
+     "span_sec": 3.5,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "The Vietnam most people won't notice:",
+   "normalized": "the vietnam most people won t notice",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DgQ69FNIbZ0/",
+     "creator": "yuvalhassid",
+     "code": "DgQ69FNIbZ0",
+     "raw_text": "The Vietnam most people won't notice:",
+     "match_type": "constant",
+     "span_sec": 3.75,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "Thedarknessmaynevergoaway",
+   "normalized": "thedarknessmaynevergoaway",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DhGlZ14SQzz/",
+     "creator": "mitchell__carter",
+     "code": "DhGlZ14SQzz",
+     "raw_text": "Thedarknessmaynevergoaway",
+     "match_type": "constant",
+     "span_sec": 2.5,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "Venice.Italy",
+   "normalized": "venice italy",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DhEpPOVhZw8/",
+     "creator": "davidjuansala",
+     "code": "DhEpPOVhZw8",
+     "raw_text": "Venice.Italy",
+     "match_type": "constant",
+     "span_sec": 3.75,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "Welcome to...",
+   "normalized": "welcome to",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/p/DfkwijZsnpr/",
+     "creator": "isabella.aroundtheworld",
+     "code": "DfkwijZsnpr",
+     "raw_text": "Welcome to...",
+     "match_type": "constant",
+     "span_sec": 3.75,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
     }
    ]
   },
@@ -290,23 +658,66 @@
    "unique_accounts": 1,
    "posts": [
     {
-     "url": "https://www.instagram.com/reel/Dg3IHWugrwu/",
-     "creator": "juliakursten",
-     "code": "Dg3IHWugrwu",
-     "raw_text": "\"What's your dream?\"",
+     "url": "https://www.instagram.com/reel/DhImh_khyCu/",
+     "creator": "tyron.shi",
+     "code": "DhImh_khyCu",
+     "raw_text": "\"WHAT IS YOUR DREAM?",
+     "match_type": "constant",
+     "span_sec": 3.5,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "WHEN EVERY THING MOVIES",
+   "normalized": "when every thing movies",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DgL5T-DoCyQ/",
+     "creator": "jetlagjessy",
+     "code": "DgL5T-DoCyQ",
+     "raw_text": "WHEN EVERY THING MOVIES",
+     "match_type": "word_by_word",
+     "span_sec": 3.75,
+     "sources": [
+      "shortlist"
+     ],
+     "source": "fyp",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "hook": "when life looks like a painting",
+   "normalized": "when life looks like a painting",
+   "count": 1,
+   "unique_accounts": 1,
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DhLpycQRg83/",
+     "creator": "marttacamacho",
+     "code": "DhLpycQRg83",
+     "raw_text": "when life looks like a painting",
      "match_type": "constant",
      "span_sec": 2.75,
      "sources": [
-      "watchlist"
+      "shortlist",
+      "arg"
      ],
-     "source": "watchlist",
-     "week": "2026-12-14"
+     "source": "fyp",
+     "week": "2026-12-21"
     }
    ]
   }
  ],
  "common_hooks": 1,
- "weekOf": "2026-12-14",
+ "weekOf": "2026-12-21",
  "format": {
   "name": "cumulative-v1",
   "weekOf": "ISO Monday opening the digest week (the same key as the dashboard week selector, e.g. 2026-12-07 for Dec 7–13).",
@@ -1019,6 +1430,726 @@
        ],
        "source": "watchlist",
        "week": "2026-12-14"
+      }
+     ]
+    }
+   ],
+   "common_hooks": 1
+  },
+  "2026-12-21": {
+   "updated": "2026-12-21T12:39:46+08:00",
+   "engine": "RapidOCR (onnxruntime, PP-OCR) on frames at 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.25, 2.5, 2.75, 3.0, 3.25, 3.5, 3.75, 4.0, 4.25, 4.5, 4.75, 5.0, 5.25, 5.5 s",
+   "rules": "Kept: text on screen for >=2.5s of the first ~3.8s (constant), or a phrase revealed word by word in the same block that then stays on screen. Dropped: text replaced within ~3s (captions/subtitles), tiny watermarks, @handles, timestamps, single characters. Hooks clustered at similarity >= 0.78.",
+   "scanned_posts": 63,
+   "scanned_by_source": {
+    "fyp": 63,
+    "watchlist": 0
+   },
+   "scanned_videos": 61,
+   "posts_without_video": [
+    "DY_EE6-MkeS",
+    "DgfNtcNk6iu"
+   ],
+   "posts_with_hooks": 24,
+   "hooks_found": 35,
+   "common_hooks_rule": "A common hook needs the same opening text on posts from at least 2 different accounts (unique_accounts >= 2); repeats by one account do not count. Accounts are counted across FYP and watchlist posts together.",
+   "consolidated": [
+    {
+     "hook": "9°52'15\"N12603'04\"E SOMEWHERE IN SIARGAO PHIUPPINES",
+     "normalized": "9 52 15 n12603 04 e somewhere in siargao phiuppines",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DeuCAUmhQWJ/",
+       "creator": "haydenburn_",
+       "code": "DeuCAUmhQWJ",
+       "raw_text": "9°52'15\"N12603'04\"E SOMEWHERE IN SIARGAO PHIUPPINES",
+       "match_type": "constant",
+       "span_sec": 3.0,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "and when death finds me i hope it whispers come now",
+     "normalized": "and when death finds me i hope it whispers come now",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DhD0GMuhmm9/",
+       "creator": "huntersmalling",
+       "code": "DhD0GMuhmm9",
+       "raw_text": "and when death finds me i hope it whispers come now",
+       "match_type": "word_by_word",
+       "span_sec": 5.5,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "BY HAYDEN BURN",
+     "normalized": "by hayden burn",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DeuCAUmhQWJ/",
+       "creator": "haydenburn_",
+       "code": "DeuCAUmhQWJ",
+       "raw_text": "BY HAYDEN BURN",
+       "match_type": "constant",
+       "span_sec": 3.0,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "COOPER THEY DIDN'T BRINGUS HERETO CHANGE THE PAST",
+     "normalized": "cooper they didn t bringus hereto change the past",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DhFqe68oV5S/",
+       "creator": "crkyl",
+       "code": "DhFqe68oV5S",
+       "raw_text": "COOPER THEY DIDN'T BRINGUS HERETO CHANGE THE PAST",
+       "match_type": "word_by_word",
+       "span_sec": 3.75,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "Do not hold doors",
+     "normalized": "do not hold doors",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/p/DfCxz60uzcj/",
+       "creator": "chowyhh",
+       "code": "DfCxz60uzcj",
+       "raw_text": "Do not hold doors",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "Donot leanondoor Donotleanondoor",
+     "normalized": "donot leanondoor donotleanondoor",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/p/DfCxz60uzcj/",
+       "creator": "chowyhh",
+       "code": "DfCxz60uzcj",
+       "raw_text": "Donot leanondoor Donotleanondoor",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "dropped out of university forthis..",
+     "normalized": "dropped out of university forthis",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DhEUcTbNKS4/",
+       "creator": "benj.zammit",
+       "code": "DhEUcTbNKS4",
+       "raw_text": "dropped out of university forthis..",
+       "match_type": "constant",
+       "span_sec": 2.5,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "Hanoi&Da Nang",
+     "normalized": "hanoi da nang",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DhDRF8wxtXa/",
+       "creator": "i.fellasleepamidtheflowers",
+       "code": "DhDRF8wxtXa",
+       "raw_text": "Hanoi&Da Nang",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "i have a question for you...",
+     "normalized": "i have a question for you",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/p/DfkUdKZpm6V/",
+       "creator": "tylerwayneglass",
+       "code": "DfkUdKZpm6V",
+       "raw_text": "i have a question for you...",
+       "match_type": "constant",
+       "span_sec": 2.5,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "\"i wanna travel with my friends one day...\"",
+     "normalized": "i wanna travel with my friends one day",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DfHOkHRx5F2/",
+       "creator": "nathanthmp",
+       "code": "DfHOkHRx5F2",
+       "raw_text": "\"i wanna travel with my friends one day...\"",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "INSPIRED BYA",
+     "normalized": "inspired bya",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DhEpPOVhZw8/",
+       "creator": "davidjuansala",
+       "code": "DhEpPOVhZw8",
+       "raw_text": "INSPIRED BYA",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "it's always, \"my son is a teacher\"",
+     "normalized": "it s always my son is a teacher",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/p/De1yWGatPQs/",
+       "creator": "tylerwayneglass",
+       "code": "De1yWGatPQs",
+       "raw_text": "it's always, \"my son is a teacher\"",
+       "match_type": "constant",
+       "span_sec": 3.0,
+       "sources": [
+        "shortlist",
+        "arg"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "maybe later? bro, we die later.",
+     "normalized": "maybe later bro we die later",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/p/De7sM0Etel6/",
+       "creator": "chrissefarbi",
+       "code": "De7sM0Etel6",
+       "raw_text": "maybe later? bro, we die later.",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "shortlist",
+        "arg"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "Money is a tool, not the goal. The goal is freedom. Remember that.",
+     "normalized": "money is a tool not the goal the goal is freedom remember that",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DhGMu4vNQ6w/",
+       "creator": "charlinejanetz",
+       "code": "DhGMu4vNQ6w",
+       "raw_text": "Money is a tool, not the goal. The goal is freedom. Remember that.",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "nevermind",
+     "normalized": "nevermind",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DhJdV0KRckp/",
+       "creator": "_breeburchett_",
+       "code": "DhJdV0KRckp",
+       "raw_text": "nevermind",
+       "match_type": "constant",
+       "span_sec": 3.25,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "OF SAIGON",
+     "normalized": "of saigon",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DhKmZC5S48e/",
+       "creator": "dablack.otter",
+       "code": "DhKmZC5S48e",
+       "raw_text": "OF SAIGON",
+       "match_type": "word_by_word",
+       "span_sec": 3.0,
+       "sources": [
+        "shortlist",
+        "arg"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "places to be in",
+     "normalized": "places to be in",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DhDRF8wxtXa/",
+       "creator": "i.fellasleepamidtheflowers",
+       "code": "DhDRF8wxtXa",
+       "raw_text": "places to be in",
+       "match_type": "constant",
+       "span_sec": 3.0,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "postcards CATCATVILLAGE Sapa, Vietnam",
+     "normalized": "postcards catcatvillage sapa vietnam",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/p/DgRP5vRpVeE/",
+       "creator": "davidjuansala",
+       "code": "DgRP5vRpVeE",
+       "raw_text": "postcards CATCATVILLAGE Sapa, Vietnam",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "postcards from October",
+     "normalized": "postcards from october",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DhEpPOVhZw8/",
+       "creator": "davidjuansala",
+       "code": "DhEpPOVhZw8",
+       "raw_text": "postcards from October",
+       "match_type": "constant",
+       "span_sec": 3.5,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "Pov:You found a movie scene inBangkok",
+     "normalized": "pov you found a movie scene inbangkok",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DhFrTA1y0kB/",
+       "creator": "ru.visions",
+       "code": "DhFrTA1y0kB",
+       "raw_text": "Pov:You found a movie scene inBangkok",
+       "match_type": "constant",
+       "span_sec": 2.75,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "ptaces to be PICTURES",
+     "normalized": "ptaces to be pictures",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DhDRF8wxtXa/",
+       "creator": "i.fellasleepamidtheflowers",
+       "code": "DhDRF8wxtXa",
+       "raw_text": "ptaces to be PICTURES",
+       "match_type": "word_by_word",
+       "span_sec": 3.75,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "\"So why'd you go?\"",
+     "normalized": "so why d you go",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DeKHFozhV20/",
+       "creator": "isabelledvictoria",
+       "code": "DeKHFozhV20",
+       "raw_text": "\"So why'd you go?\"",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "SUMIKRA",
+     "normalized": "sumikra",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DhKmZC5S48e/",
+       "creator": "dablack.otter",
+       "code": "DhKmZC5S48e",
+       "raw_text": "SUMIKRA",
+       "match_type": "constant",
+       "span_sec": 3.5,
+       "sources": [
+        "shortlist",
+        "arg"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "THE ART OF COMPOSITION",
+     "normalized": "the art of composition",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/p/DfCxz60uzcj/",
+       "creator": "chowyhh",
+       "code": "DfCxz60uzcj",
+       "raw_text": "THE ART OF COMPOSITION",
+       "match_type": "word_by_word",
+       "span_sec": 3.75,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "THE BEAUTY",
+     "normalized": "the beauty",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DhKmZC5S48e/",
+       "creator": "dablack.otter",
+       "code": "DhKmZC5S48e",
+       "raw_text": "THE BEAUTY",
+       "match_type": "constant",
+       "span_sec": 3.5,
+       "sources": [
+        "shortlist",
+        "arg"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "The Bocumentarief",
+     "normalized": "the bocumentarief",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DgZitGOT7F1/",
+       "creator": "septianariefr",
+       "code": "DgZitGOT7F1",
+       "raw_text": "The Bocumentarief",
+       "match_type": "word_by_word",
+       "span_sec": 3.5,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "The Vietnam most people won't notice:",
+     "normalized": "the vietnam most people won t notice",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DgQ69FNIbZ0/",
+       "creator": "yuvalhassid",
+       "code": "DgQ69FNIbZ0",
+       "raw_text": "The Vietnam most people won't notice:",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "Thedarknessmaynevergoaway",
+     "normalized": "thedarknessmaynevergoaway",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DhGlZ14SQzz/",
+       "creator": "mitchell__carter",
+       "code": "DhGlZ14SQzz",
+       "raw_text": "Thedarknessmaynevergoaway",
+       "match_type": "constant",
+       "span_sec": 2.5,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "Venice.Italy",
+     "normalized": "venice italy",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DhEpPOVhZw8/",
+       "creator": "davidjuansala",
+       "code": "DhEpPOVhZw8",
+       "raw_text": "Venice.Italy",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "Welcome to...",
+     "normalized": "welcome to",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/p/DfkwijZsnpr/",
+       "creator": "isabella.aroundtheworld",
+       "code": "DfkwijZsnpr",
+       "raw_text": "Welcome to...",
+       "match_type": "constant",
+       "span_sec": 3.75,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "\"what is your dream?\"",
+     "normalized": "what is your dream",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DhImh_khyCu/",
+       "creator": "tyron.shi",
+       "code": "DhImh_khyCu",
+       "raw_text": "\"WHAT IS YOUR DREAM?",
+       "match_type": "constant",
+       "span_sec": 3.5,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "WHEN EVERY THING MOVIES",
+     "normalized": "when every thing movies",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DgL5T-DoCyQ/",
+       "creator": "jetlagjessy",
+       "code": "DgL5T-DoCyQ",
+       "raw_text": "WHEN EVERY THING MOVIES",
+       "match_type": "word_by_word",
+       "span_sec": 3.75,
+       "sources": [
+        "shortlist"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "hook": "when life looks like a painting",
+     "normalized": "when life looks like a painting",
+     "count": 1,
+     "unique_accounts": 1,
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DhLpycQRg83/",
+       "creator": "marttacamacho",
+       "code": "DhLpycQRg83",
+       "raw_text": "when life looks like a painting",
+       "match_type": "constant",
+       "span_sec": 2.75,
+       "sources": [
+        "shortlist",
+        "arg"
+       ],
+       "source": "fyp",
+       "week": "2026-12-21"
       }
      ]
     }
