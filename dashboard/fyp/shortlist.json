@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T11:47:15+08:00",
+ "generated": "2026-12-26T09:52:57+08:00",
  "week": "2026-12-21",
  "shortlist": [
   {
@@ -1140,6 +1140,96 @@
    "reason": "Coron, Philippines aerial of limestone islands with cinematic song and reflective question (\"What do you search for?\").",
    "feedback": null,
    "foundVia": "training account Explore, 2026-12-25",
+   "week": "2026-12-21"
+  },
+  {
+   "url": "https://www.instagram.com/p/Dg-P3FImM-4/",
+   "creator": "thinnesh.jpg",
+   "platform": "instagram",
+   "verdict": "ideal",
+   "reason": "Malaysia (Perlis): solo road trip to unwind, understated caption about a late sunset 'asking me to stay'; moving-postcards video",
+   "feedback": null,
+   "foundVia": "training account Explore, 2026-12-26",
+   "week": "2026-12-21"
+  },
+  {
+   "url": "https://www.instagram.com/reel/DebF8ePp597/",
+   "creator": "noitpippo",
+   "platform": "instagram",
+   "verdict": "maybe",
+   "reason": "Timor-Leste (Dili) to Papua New Guinea (Lae): poetic Malay caption on listening to nature/rare voices, moody textured short-film look; caveat: collab with visit_papuanewguinea (likely tourism-board/sponsored), and the caption is written to Noah's son",
+   "feedback": null,
+   "foundVia": "training account Reels feed, 2026-12-26",
+   "week": "2026-12-21"
+  },
+  {
+   "url": "https://www.instagram.com/reel/DhWYxNiszRN/",
+   "creator": "elek_visser",
+   "platform": "instagram",
+   "verdict": "maybe",
+   "reason": "Bangkok, Thailand: 'Some journeys never really leave you' return-trip birthday film, warm filmic grade, letterboxed on-screen caption text; caveat: hashtag-heavy caption",
+   "feedback": null,
+   "foundVia": "training account Reels feed, 2026-12-26",
+   "week": "2026-12-21"
+  },
+  {
+   "url": "https://www.instagram.com/reel/DhVJTdySPoW/",
+   "creator": "david_zamut",
+   "platform": "instagram",
+   "verdict": "maybe",
+   "reason": "Iceland group film trip, nostalgic 'really miss these trips' caption, cinematic craft; story is light",
+   "feedback": null,
+   "foundVia": "training account Reels feed, 2026-12-26",
+   "week": "2026-12-21"
+  },
+  {
+   "url": "https://www.instagram.com/reel/DhYVwxLRSp6/",
+   "creator": "game_sripirom",
+   "platform": "instagram",
+   "verdict": "maybe",
+   "reason": "Cao Bang, Vietnam: slow morning of villagers drying tea leaves, cinematic observational craft; lists Lumix/Sigma gear (brand tags, not a review)",
+   "feedback": null,
+   "foundVia": "training account Reels feed, 2026-12-26",
+   "week": "2026-12-21"
+  },
+  {
+   "url": "https://www.instagram.com/p/DgsoFoko1y6/",
+   "creator": "anandarup007",
+   "platform": "instagram",
+   "verdict": "maybe",
+   "reason": "India landscapes: 'Moving Postcards - 2026', cinematic nature video; craft only, little story",
+   "feedback": null,
+   "foundVia": "training account Explore, 2026-12-26",
+   "week": "2026-12-21"
+  },
+  {
+   "url": "https://www.instagram.com/p/DfrDYpkRH9Z/",
+   "creator": "himalayanglacier",
+   "platform": "instagram",
+   "verdict": "maybe",
+   "reason": "Himalayas: 'Impossible to explain the feeling standing under this beast of a mountain', Hans Zimmer 'Time' audio, scale contrast",
+   "feedback": null,
+   "foundVia": "training account Explore, 2026-12-26",
+   "week": "2026-12-21"
+  },
+  {
+   "url": "https://www.instagram.com/p/Dg7m5OPk2hV/",
+   "creator": "gonzalopasquier",
+   "platform": "instagram",
+   "verdict": "maybe",
+   "reason": "Lombok, Indonesia: '10 years since my first visit' reflective caption, photos plus DJI aerials; collab-style post with felipvives",
+   "feedback": null,
+   "foundVia": "training account Explore, 2026-12-26",
+   "week": "2026-12-21"
+  },
+  {
+   "url": "https://www.instagram.com/p/DgoadQZGCJb/",
+   "creator": "davidjuansala",
+   "platform": "instagram",
+   "verdict": "maybe",
+   "reason": "Mediterranean (Messina, Barcelona, Malta, Procida): Sony FX3, graded in DaVinci; pure craft, location list",
+   "feedback": null,
+   "foundVia": "training account Explore, 2026-12-26",
    "week": "2026-12-21"
   }
  ],
