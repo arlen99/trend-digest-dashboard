@@ -1,22 +1,189 @@
 {
- "updated": "2026-12-14T22:11:57+08:00",
- "scanned_posts": 58,
+ "updated": "2026-12-28T12:51:06+08:00",
+ "scanned_posts": 90,
  "scanned_by_source": {
-  "fyp": 11,
-  "watchlist": 47
+  "fyp": 47,
+  "watchlist": 43
  },
- "posts_with_audio_metadata": 56,
- "posts_fingerprinted": 33,
- "identified_audio_count": 2,
+ "posts_with_audio_metadata": 81,
+ "posts_fingerprinted": 70,
+ "identified_audio_count": 12,
  "tracks": [
   {
-   "title": "Original audio",
-   "artist": "desp.l",
+   "title": "The End Of The World (From “Avengers: Doomsday”)",
+   "artist": "SIENNA SPIRO",
    "audio_id": null,
-   "track_key": "1968994cc2",
+   "track_key": "732cf8c15e",
    "labels_seen": [
-    "carlosluna.films — Original audio",
-    "desp.l — Original audio"
+    "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)"
+   ],
+   "unique_accounts": 6,
+   "post_count": 6,
+   "matched_by": [
+    "audio fingerprint",
+    "embed metadata"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/p/DhLcnGBSXuq/",
+     "creator": "leslie.koh",
+     "code": "DhLcnGBSXuq",
+     "source": "fyp",
+     "ig_label": "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)",
+     "week": "2026-12-28"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhOGEM8tfS_/",
+     "creator": "drone.by.mas",
+     "code": "DhOGEM8tfS_",
+     "source": "fyp",
+     "ig_label": "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)",
+     "week": "2026-12-28"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhOt2wphqJk/",
+     "creator": "ryannifsya",
+     "code": "DhOt2wphqJk",
+     "source": "watchlist",
+     "ig_label": "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)",
+     "week": "2026-12-28"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhOw2rLNKgc/",
+     "creator": "danielzelinger",
+     "code": "DhOw2rLNKgc",
+     "source": "watchlist",
+     "ig_label": "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)",
+     "week": "2026-12-28"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhSJOJVqP-g/",
+     "creator": "hugo.visuals",
+     "code": "DhSJOJVqP-g",
+     "source": "watchlist",
+     "ig_label": "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)",
+     "week": "2026-12-28"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhSigAoIAWA/",
+     "creator": "phillippfeiffer_",
+     "code": "DhSigAoIAWA",
+     "source": "watchlist",
+     "ig_label": "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)",
+     "week": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "title": "S.T.A.Y.",
+   "artist": "Hans Zimmer",
+   "audio_id": null,
+   "track_key": "83f8ecdc44",
+   "labels_seen": [
+    "Hans Zimmer — S.T.A.Y.",
+    "crkyl — Original audio",
+    "tsogoev.vision — Original audio"
+   ],
+   "unique_accounts": 4,
+   "post_count": 4,
+   "matched_by": [
+    "audio fingerprint",
+    "embed metadata"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/p/Dfp1BLNyCKv/",
+     "creator": "degraaf.david",
+     "code": "Dfp1BLNyCKv",
+     "source": "fyp",
+     "ig_label": "Hans Zimmer — S.T.A.Y.",
+     "week": "2026-12-14"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgXzhpko6T9/",
+     "creator": "tsogoev.vision",
+     "code": "DgXzhpko6T9",
+     "source": "fyp",
+     "ig_label": "tsogoev.vision — Original audio",
+     "week": "2026-12-07"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhFqe68oV5S/",
+     "creator": "crkyl",
+     "code": "DhFqe68oV5S",
+     "source": "fyp",
+     "ig_label": "crkyl — Original audio",
+     "week": "2026-12-21"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhVJTdySPoW/",
+     "creator": "david_zamut",
+     "code": "DhVJTdySPoW",
+     "source": "fyp",
+     "ig_label": "tsogoev.vision — Original audio",
+     "week": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "title": "vintage vuitton",
+   "artist": "earfzilla",
+   "audio_id": null,
+   "track_key": "9687ddd0ef",
+   "labels_seen": [
+    "earfzilla — vintage vuitton",
+    "jayteylee — Original audio",
+    "swannydonny — Original audio"
+   ],
+   "unique_accounts": 4,
+   "post_count": 4,
+   "matched_by": [
+    "audio fingerprint",
+    "embed metadata"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/Dg0BucKSJRG/",
+     "creator": "julievalentina",
+     "code": "Dg0BucKSJRG",
+     "source": "watchlist",
+     "ig_label": "earfzilla — vintage vuitton",
+     "week": "2026-12-28"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhDK8W4RDTr/",
+     "creator": "jayteylee",
+     "code": "DhDK8W4RDTr",
+     "source": "fyp",
+     "ig_label": "jayteylee — Original audio",
+     "week": "2026-12-21"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhGU7EKhNst/",
+     "creator": "haydenburn_",
+     "code": "DhGU7EKhNst",
+     "source": "fyp",
+     "ig_label": "swannydonny — Original audio",
+     "week": "2026-12-21"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhV68W-pNOT/",
+     "creator": "_byzaid_",
+     "code": "DhV68W-pNOT",
+     "source": "fyp",
+     "ig_label": "earfzilla — vintage vuitton",
+     "week": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "title": "Original audio",
+   "artist": "mitchell__carter",
+   "audio_id": null,
+   "track_key": "74d05d8680",
+   "labels_seen": [
+    "alexoonnn — Original audio",
+    "mitchell__carter — Original audio"
    ],
    "unique_accounts": 2,
    "post_count": 3,
@@ -26,39 +193,140 @@
    ],
    "posts": [
     {
-     "url": "https://www.instagram.com/reel/DZ2KjKjoMbE/",
-     "creator": "desp.l",
-     "code": "DZ2KjKjoMbE",
+     "url": "https://www.instagram.com/reel/Dg2nawHztnI/",
+     "creator": "alexoonnn",
+     "code": "Dg2nawHztnI",
      "source": "fyp",
-     "ig_label": "desp.l — Original audio",
+     "ig_label": "alexoonnn — Original audio",
      "week": "2026-12-07"
     },
     {
-     "url": "https://www.instagram.com/reel/De7SuToxTKg/",
-     "creator": "carlosluna.films",
-     "code": "De7SuToxTKg",
+     "url": "https://www.instagram.com/p/DgFrCOPRCY5/",
+     "creator": "mitchell__carter",
+     "code": "DgFrCOPRCY5",
      "source": "fyp",
-     "ig_label": "carlosluna.films — Original audio",
-     "week": "2026-12-14"
+     "ig_label": "mitchell__carter — Original audio",
+     "week": "2026-12-28"
     },
     {
-     "url": "https://www.instagram.com/reel/DgNsDfuxx30/",
-     "creator": "carlosluna.films",
-     "code": "DgNsDfuxx30",
-     "source": "fyp",
-     "ig_label": "carlosluna.films — Original audio",
-     "week": "2026-12-07"
+     "url": "https://www.instagram.com/reel/DhTIa5OoirP/",
+     "creator": "alexoonnn",
+     "code": "DhTIa5OoirP",
+     "source": "watchlist",
+     "ig_label": "alexoonnn — Original audio",
+     "week": "2026-12-28"
     }
    ]
   },
   {
    "title": "Original audio",
-   "artist": "uliqpash",
+   "artist": "pranav_sp",
    "audio_id": null,
-   "track_key": "60f7bd422d",
+   "track_key": "ab5622b69c",
    "labels_seen": [
-    "dario.explore — Original audio",
-    "uliqpash — Original audio"
+    "oscar.dundee — Original audio",
+    "pranav_sp — Original audio",
+    "tinricarte — Original audio"
+   ],
+   "unique_accounts": 1,
+   "post_count": 1,
+   "matched_by": [
+    "audio fingerprint"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DhO1Dc3hlKL/",
+     "creator": "oscar.dundee",
+     "code": "DhO1Dc3hlKL",
+     "source": "fyp",
+     "ig_label": "oscar.dundee — Original audio",
+     "week": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "title": "Solace",
+   "artist": "Txmy",
+   "audio_id": null,
+   "track_key": "0f29cbbd7b",
+   "labels_seen": [
+    "Txmy — Solace",
+    "mouden.yos — Original audio",
+    "robert.stn — Original audio"
+   ],
+   "unique_accounts": 1,
+   "post_count": 1,
+   "matched_by": [
+    "audio fingerprint"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DZ934enMYdT/",
+     "creator": "juliakursten",
+     "code": "DZ934enMYdT",
+     "source": "watchlist",
+     "ig_label": "mouden.yos — Original audio",
+     "week": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "title": "Original audio",
+   "artist": "blainescinta",
+   "audio_id": null,
+   "track_key": "0411ae37ae",
+   "labels_seen": [
+    "blainescinta — Original audio",
+    "jessmelu — Original audio"
+   ],
+   "unique_accounts": 2,
+   "post_count": 4,
+   "matched_by": [
+    "audio fingerprint",
+    "embed metadata"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DfAPW16qFct/",
+     "creator": "blainescinta",
+     "code": "DfAPW16qFct",
+     "source": "fyp",
+     "ig_label": "blainescinta — Original audio",
+     "week": "2026-12-14"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DffPiPDKYl3/",
+     "creator": "blainescinta",
+     "code": "DffPiPDKYl3",
+     "source": "fyp",
+     "ig_label": "blainescinta — Original audio",
+     "week": "2026-12-28"
+    },
+    {
+     "url": "https://www.instagram.com/reel/Dgu5odgOueW/",
+     "creator": "jessmelu",
+     "code": "Dgu5odgOueW",
+     "source": "watchlist",
+     "ig_label": "jessmelu — Original audio",
+     "week": "2026-12-28"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgxoinhtDEQ/",
+     "creator": "jessmelu",
+     "code": "DgxoinhtDEQ",
+     "source": "watchlist",
+     "ig_label": "jessmelu — Original audio",
+     "week": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "title": "Original audio",
+   "artist": "mohd.zaheeem",
+   "audio_id": null,
+   "track_key": "1445957818",
+   "labels_seen": [
+    "mohd.zaheeem — Original audio."
    ],
    "unique_accounts": 2,
    "post_count": 2,
@@ -67,35 +335,333 @@
    ],
    "posts": [
     {
-     "url": "https://www.instagram.com/reel/DgcnM17Tw3f/",
-     "creator": "uliqpash",
-     "code": "DgcnM17Tw3f",
+     "url": "https://www.instagram.com/p/De6RzgTtGZP/",
+     "creator": "mohd.zaheeem",
+     "code": "De6RzgTtGZP",
      "source": "fyp",
-     "ig_label": "uliqpash — Original audio",
-     "week": "2026-12-14"
+     "ig_label": "mohd.zaheeem — Original audio.",
+     "week": "2026-12-07"
     },
     {
-     "url": "https://www.instagram.com/reel/DgxA8DmT2n7/",
-     "creator": "dario.explore",
-     "code": "DgxA8DmT2n7",
+     "url": "https://www.instagram.com/p/DgoadQZGCJb/",
+     "creator": "davidjuansala",
+     "code": "DgoadQZGCJb",
+     "source": "fyp",
+     "ig_label": null,
+     "week": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "title": "Original audio",
+   "artist": "hudsonhaddon_",
+   "audio_id": null,
+   "track_key": "5039818091",
+   "labels_seen": [
+    "hudsonhaddon_ — Original audio",
+    "niccolocontee — Original audio"
+   ],
+   "unique_accounts": 2,
+   "post_count": 2,
+   "matched_by": [
+    "audio fingerprint"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/p/DgaK5ooNYZo/",
+     "creator": "hudsonhaddon_",
+     "code": "DgaK5ooNYZo",
+     "source": "fyp",
+     "ig_label": "hudsonhaddon_ — Original audio",
+     "week": "2026-12-28"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhEOHSqop6w/",
+     "creator": "jetlagjessy",
+     "code": "DhEOHSqop6w",
      "source": "watchlist",
-     "ig_label": "dario.explore — Original audio",
-     "week": "2026-12-14"
+     "ig_label": "niccolocontee — Original audio",
+     "week": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "title": "Sailor Song",
+   "artist": "Gigi Perez",
+   "audio_id": null,
+   "track_key": "d0514d28c3",
+   "labels_seen": [
+    "Gigi Perez — Sailor Song"
+   ],
+   "unique_accounts": 2,
+   "post_count": 2,
+   "matched_by": [
+    "audio fingerprint",
+    "embed metadata"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reels/DHfyyG_J1mm/",
+     "creator": "_lesstravels_",
+     "code": "DHfyyG_J1mm",
+     "source": "fyp",
+     "ig_label": "Gigi Perez — Sailor Song",
+     "week": "2026-12-07"
+    },
+    {
+     "url": "https://www.instagram.com/p/DfxVkxjNT7H/",
+     "creator": "justindkauffman",
+     "code": "DfxVkxjNT7H",
+     "source": "fyp",
+     "ig_label": "Gigi Perez — Sailor Song",
+     "week": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "title": "Sand Drawing",
+   "artist": "Judah Earl",
+   "audio_id": null,
+   "track_key": "7cfb3a3d8a",
+   "labels_seen": [
+    "Judah Earl — Sand Drawing",
+    "kayowaa — Original audio"
+   ],
+   "unique_accounts": 2,
+   "post_count": 2,
+   "matched_by": [
+    "audio fingerprint"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DYvTYLMILCl/",
+     "creator": "kayowaa",
+     "code": "DYvTYLMILCl",
+     "source": "fyp",
+     "ig_label": "kayowaa — Original audio",
+     "week": "2026-12-07"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DeV8YfqRcNZ/",
+     "creator": "cam_snaps",
+     "code": "DeV8YfqRcNZ",
+     "source": "fyp",
+     "ig_label": "Judah Earl — Sand Drawing",
+     "week": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "title": "Stand by Me",
+   "artist": "Ben E. King",
+   "audio_id": null,
+   "track_key": "dbe0023bf6",
+   "labels_seen": [
+    "Ben E. King — Stand by Me",
+    "siddhantraisikand — Original audio"
+   ],
+   "unique_accounts": 2,
+   "post_count": 2,
+   "matched_by": [
+    "audio fingerprint"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DfUzNN5O5JZ/",
+     "creator": "smeggs_",
+     "code": "DfUzNN5O5JZ",
+     "source": "fyp",
+     "ig_label": "Ben E. King — Stand by Me",
+     "week": "2026-12-21"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhdiG0sTxc3/",
+     "creator": "siddhantraisikand",
+     "code": "DhdiG0sTxc3",
+     "source": "fyp",
+     "ig_label": "siddhantraisikand — Original audio",
+     "week": "2026-12-28"
     }
    ]
   }
  ],
  "min_unique_accounts": 3,
- "popular": [],
- "near_threshold": [
+ "popular": [
+  {
+   "title": "The End Of The World (From “Avengers: Doomsday”)",
+   "artist": "SIENNA SPIRO",
+   "audio_id": null,
+   "track_key": "732cf8c15e",
+   "labels_seen": [
+    "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)"
+   ],
+   "unique_accounts": 6,
+   "post_count": 6,
+   "matched_by": [
+    "audio fingerprint",
+    "embed metadata"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/p/DhLcnGBSXuq/",
+     "creator": "leslie.koh",
+     "code": "DhLcnGBSXuq",
+     "source": "fyp",
+     "ig_label": "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)",
+     "week": "2026-12-28"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhOGEM8tfS_/",
+     "creator": "drone.by.mas",
+     "code": "DhOGEM8tfS_",
+     "source": "fyp",
+     "ig_label": "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)",
+     "week": "2026-12-28"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhOt2wphqJk/",
+     "creator": "ryannifsya",
+     "code": "DhOt2wphqJk",
+     "source": "watchlist",
+     "ig_label": "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)",
+     "week": "2026-12-28"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhOw2rLNKgc/",
+     "creator": "danielzelinger",
+     "code": "DhOw2rLNKgc",
+     "source": "watchlist",
+     "ig_label": "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)",
+     "week": "2026-12-28"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhSJOJVqP-g/",
+     "creator": "hugo.visuals",
+     "code": "DhSJOJVqP-g",
+     "source": "watchlist",
+     "ig_label": "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)",
+     "week": "2026-12-28"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhSigAoIAWA/",
+     "creator": "phillippfeiffer_",
+     "code": "DhSigAoIAWA",
+     "source": "watchlist",
+     "ig_label": "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)",
+     "week": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "title": "S.T.A.Y.",
+   "artist": "Hans Zimmer",
+   "audio_id": null,
+   "track_key": "83f8ecdc44",
+   "labels_seen": [
+    "Hans Zimmer — S.T.A.Y.",
+    "crkyl — Original audio",
+    "tsogoev.vision — Original audio"
+   ],
+   "unique_accounts": 4,
+   "post_count": 4,
+   "matched_by": [
+    "audio fingerprint",
+    "embed metadata"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/p/Dfp1BLNyCKv/",
+     "creator": "degraaf.david",
+     "code": "Dfp1BLNyCKv",
+     "source": "fyp",
+     "ig_label": "Hans Zimmer — S.T.A.Y.",
+     "week": "2026-12-14"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgXzhpko6T9/",
+     "creator": "tsogoev.vision",
+     "code": "DgXzhpko6T9",
+     "source": "fyp",
+     "ig_label": "tsogoev.vision — Original audio",
+     "week": "2026-12-07"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhFqe68oV5S/",
+     "creator": "crkyl",
+     "code": "DhFqe68oV5S",
+     "source": "fyp",
+     "ig_label": "crkyl — Original audio",
+     "week": "2026-12-21"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhVJTdySPoW/",
+     "creator": "david_zamut",
+     "code": "DhVJTdySPoW",
+     "source": "fyp",
+     "ig_label": "tsogoev.vision — Original audio",
+     "week": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "title": "vintage vuitton",
+   "artist": "earfzilla",
+   "audio_id": null,
+   "track_key": "9687ddd0ef",
+   "labels_seen": [
+    "earfzilla — vintage vuitton",
+    "jayteylee — Original audio",
+    "swannydonny — Original audio"
+   ],
+   "unique_accounts": 4,
+   "post_count": 4,
+   "matched_by": [
+    "audio fingerprint",
+    "embed metadata"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/Dg0BucKSJRG/",
+     "creator": "julievalentina",
+     "code": "Dg0BucKSJRG",
+     "source": "watchlist",
+     "ig_label": "earfzilla — vintage vuitton",
+     "week": "2026-12-28"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhDK8W4RDTr/",
+     "creator": "jayteylee",
+     "code": "DhDK8W4RDTr",
+     "source": "fyp",
+     "ig_label": "jayteylee — Original audio",
+     "week": "2026-12-21"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhGU7EKhNst/",
+     "creator": "haydenburn_",
+     "code": "DhGU7EKhNst",
+     "source": "fyp",
+     "ig_label": "swannydonny — Original audio",
+     "week": "2026-12-21"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhV68W-pNOT/",
+     "creator": "_byzaid_",
+     "code": "DhV68W-pNOT",
+     "source": "fyp",
+     "ig_label": "earfzilla — vintage vuitton",
+     "week": "2026-12-28"
+    }
+   ]
+  },
   {
    "title": "Original audio",
-   "artist": "desp.l",
+   "artist": "mitchell__carter",
    "audio_id": null,
-   "track_key": "1968994cc2",
+   "track_key": "74d05d8680",
    "labels_seen": [
-    "carlosluna.films — Original audio",
-    "desp.l — Original audio"
+    "alexoonnn — Original audio",
+    "mitchell__carter — Original audio"
    ],
    "unique_accounts": 2,
    "post_count": 3,
@@ -105,39 +671,142 @@
    ],
    "posts": [
     {
-     "url": "https://www.instagram.com/reel/DZ2KjKjoMbE/",
-     "creator": "desp.l",
-     "code": "DZ2KjKjoMbE",
+     "url": "https://www.instagram.com/reel/Dg2nawHztnI/",
+     "creator": "alexoonnn",
+     "code": "Dg2nawHztnI",
      "source": "fyp",
-     "ig_label": "desp.l — Original audio",
+     "ig_label": "alexoonnn — Original audio",
      "week": "2026-12-07"
     },
     {
-     "url": "https://www.instagram.com/reel/De7SuToxTKg/",
-     "creator": "carlosluna.films",
-     "code": "De7SuToxTKg",
+     "url": "https://www.instagram.com/p/DgFrCOPRCY5/",
+     "creator": "mitchell__carter",
+     "code": "DgFrCOPRCY5",
      "source": "fyp",
-     "ig_label": "carlosluna.films — Original audio",
-     "week": "2026-12-14"
+     "ig_label": "mitchell__carter — Original audio",
+     "week": "2026-12-28"
     },
     {
-     "url": "https://www.instagram.com/reel/DgNsDfuxx30/",
-     "creator": "carlosluna.films",
-     "code": "DgNsDfuxx30",
-     "source": "fyp",
-     "ig_label": "carlosluna.films — Original audio",
-     "week": "2026-12-07"
+     "url": "https://www.instagram.com/reel/DhTIa5OoirP/",
+     "creator": "alexoonnn",
+     "code": "DhTIa5OoirP",
+     "source": "watchlist",
+     "ig_label": "alexoonnn — Original audio",
+     "week": "2026-12-28"
     }
    ]
   },
   {
    "title": "Original audio",
-   "artist": "uliqpash",
+   "artist": "pranav_sp",
    "audio_id": null,
-   "track_key": "60f7bd422d",
+   "track_key": "ab5622b69c",
    "labels_seen": [
-    "dario.explore — Original audio",
-    "uliqpash — Original audio"
+    "oscar.dundee — Original audio",
+    "pranav_sp — Original audio",
+    "tinricarte — Original audio"
+   ],
+   "unique_accounts": 1,
+   "post_count": 1,
+   "matched_by": [
+    "audio fingerprint"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DhO1Dc3hlKL/",
+     "creator": "oscar.dundee",
+     "code": "DhO1Dc3hlKL",
+     "source": "fyp",
+     "ig_label": "oscar.dundee — Original audio",
+     "week": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "title": "Solace",
+   "artist": "Txmy",
+   "audio_id": null,
+   "track_key": "0f29cbbd7b",
+   "labels_seen": [
+    "Txmy — Solace",
+    "mouden.yos — Original audio",
+    "robert.stn — Original audio"
+   ],
+   "unique_accounts": 1,
+   "post_count": 1,
+   "matched_by": [
+    "audio fingerprint"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DZ934enMYdT/",
+     "creator": "juliakursten",
+     "code": "DZ934enMYdT",
+     "source": "watchlist",
+     "ig_label": "mouden.yos — Original audio",
+     "week": "2026-12-28"
+    }
+   ]
+  }
+ ],
+ "near_threshold": [
+  {
+   "title": "Original audio",
+   "artist": "blainescinta",
+   "audio_id": null,
+   "track_key": "0411ae37ae",
+   "labels_seen": [
+    "blainescinta — Original audio",
+    "jessmelu — Original audio"
+   ],
+   "unique_accounts": 2,
+   "post_count": 4,
+   "matched_by": [
+    "audio fingerprint",
+    "embed metadata"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DfAPW16qFct/",
+     "creator": "blainescinta",
+     "code": "DfAPW16qFct",
+     "source": "fyp",
+     "ig_label": "blainescinta — Original audio",
+     "week": "2026-12-14"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DffPiPDKYl3/",
+     "creator": "blainescinta",
+     "code": "DffPiPDKYl3",
+     "source": "fyp",
+     "ig_label": "blainescinta — Original audio",
+     "week": "2026-12-28"
+    },
+    {
+     "url": "https://www.instagram.com/reel/Dgu5odgOueW/",
+     "creator": "jessmelu",
+     "code": "Dgu5odgOueW",
+     "source": "watchlist",
+     "ig_label": "jessmelu — Original audio",
+     "week": "2026-12-28"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgxoinhtDEQ/",
+     "creator": "jessmelu",
+     "code": "DgxoinhtDEQ",
+     "source": "watchlist",
+     "ig_label": "jessmelu — Original audio",
+     "week": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "title": "Original audio",
+   "artist": "mohd.zaheeem",
+   "audio_id": null,
+   "track_key": "1445957818",
+   "labels_seen": [
+    "mohd.zaheeem — Original audio."
    ],
    "unique_accounts": 2,
    "post_count": 2,
@@ -146,25 +815,167 @@
    ],
    "posts": [
     {
-     "url": "https://www.instagram.com/reel/DgcnM17Tw3f/",
-     "creator": "uliqpash",
-     "code": "DgcnM17Tw3f",
+     "url": "https://www.instagram.com/p/De6RzgTtGZP/",
+     "creator": "mohd.zaheeem",
+     "code": "De6RzgTtGZP",
      "source": "fyp",
-     "ig_label": "uliqpash — Original audio",
-     "week": "2026-12-14"
+     "ig_label": "mohd.zaheeem — Original audio.",
+     "week": "2026-12-07"
     },
     {
-     "url": "https://www.instagram.com/reel/DgxA8DmT2n7/",
-     "creator": "dario.explore",
-     "code": "DgxA8DmT2n7",
+     "url": "https://www.instagram.com/p/DgoadQZGCJb/",
+     "creator": "davidjuansala",
+     "code": "DgoadQZGCJb",
+     "source": "fyp",
+     "ig_label": null,
+     "week": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "title": "Original audio",
+   "artist": "hudsonhaddon_",
+   "audio_id": null,
+   "track_key": "5039818091",
+   "labels_seen": [
+    "hudsonhaddon_ — Original audio",
+    "niccolocontee — Original audio"
+   ],
+   "unique_accounts": 2,
+   "post_count": 2,
+   "matched_by": [
+    "audio fingerprint"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/p/DgaK5ooNYZo/",
+     "creator": "hudsonhaddon_",
+     "code": "DgaK5ooNYZo",
+     "source": "fyp",
+     "ig_label": "hudsonhaddon_ — Original audio",
+     "week": "2026-12-28"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhEOHSqop6w/",
+     "creator": "jetlagjessy",
+     "code": "DhEOHSqop6w",
      "source": "watchlist",
-     "ig_label": "dario.explore — Original audio",
-     "week": "2026-12-14"
+     "ig_label": "niccolocontee — Original audio",
+     "week": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "title": "Sailor Song",
+   "artist": "Gigi Perez",
+   "audio_id": null,
+   "track_key": "d0514d28c3",
+   "labels_seen": [
+    "Gigi Perez — Sailor Song"
+   ],
+   "unique_accounts": 2,
+   "post_count": 2,
+   "matched_by": [
+    "audio fingerprint",
+    "embed metadata"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reels/DHfyyG_J1mm/",
+     "creator": "_lesstravels_",
+     "code": "DHfyyG_J1mm",
+     "source": "fyp",
+     "ig_label": "Gigi Perez — Sailor Song",
+     "week": "2026-12-07"
+    },
+    {
+     "url": "https://www.instagram.com/p/DfxVkxjNT7H/",
+     "creator": "justindkauffman",
+     "code": "DfxVkxjNT7H",
+     "source": "fyp",
+     "ig_label": "Gigi Perez — Sailor Song",
+     "week": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "title": "Sand Drawing",
+   "artist": "Judah Earl",
+   "audio_id": null,
+   "track_key": "7cfb3a3d8a",
+   "labels_seen": [
+    "Judah Earl — Sand Drawing",
+    "kayowaa — Original audio"
+   ],
+   "unique_accounts": 2,
+   "post_count": 2,
+   "matched_by": [
+    "audio fingerprint"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DYvTYLMILCl/",
+     "creator": "kayowaa",
+     "code": "DYvTYLMILCl",
+     "source": "fyp",
+     "ig_label": "kayowaa — Original audio",
+     "week": "2026-12-07"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DeV8YfqRcNZ/",
+     "creator": "cam_snaps",
+     "code": "DeV8YfqRcNZ",
+     "source": "fyp",
+     "ig_label": "Judah Earl — Sand Drawing",
+     "week": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "title": "Stand by Me",
+   "artist": "Ben E. King",
+   "audio_id": null,
+   "track_key": "dbe0023bf6",
+   "labels_seen": [
+    "Ben E. King — Stand by Me",
+    "siddhantraisikand — Original audio"
+   ],
+   "unique_accounts": 2,
+   "post_count": 2,
+   "matched_by": [
+    "audio fingerprint"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DfUzNN5O5JZ/",
+     "creator": "smeggs_",
+     "code": "DfUzNN5O5JZ",
+     "source": "fyp",
+     "ig_label": "Ben E. King — Stand by Me",
+     "week": "2026-12-21"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhdiG0sTxc3/",
+     "creator": "siddhantraisikand",
+     "code": "DhdiG0sTxc3",
+     "source": "fyp",
+     "ig_label": "siddhantraisikand — Original audio",
+     "week": "2026-12-28"
     }
    ]
   }
  ],
  "fingerprint_links": [
+  {
+   "a": "DHfyyG_J1mm",
+   "b": "DfxVkxjNT7H",
+   "aligned_hashes": 731
+  },
+  {
+   "a": "DYvTYLMILCl",
+   "b": "DeV8YfqRcNZ",
+   "aligned_hashes": 29
+  },
   {
    "a": "DZ2KjKjoMbE",
    "b": "De7SuToxTKg",
@@ -186,9 +997,34 @@
    "aligned_hashes": 832
   },
   {
+   "a": "DZ934enMYdT",
+   "b": "DaVTHO_MQPO",
+   "aligned_hashes": 251
+  },
+  {
+   "a": "DZ934enMYdT",
+   "b": "DgVUmU0Ioq4",
+   "aligned_hashes": 245
+  },
+  {
    "a": "DaVTHO_MQPO",
    "b": "DgVUmU0Ioq4",
    "aligned_hashes": 297
+  },
+  {
+   "a": "Dau3jYWvPF2",
+   "b": "DhEpPOVhZw8",
+   "aligned_hashes": 297
+  },
+  {
+   "a": "Dau3jYWvPF2",
+   "b": "DhKmZC5S48e",
+   "aligned_hashes": 108
+  },
+  {
+   "a": "Dbq0-IPvSSS",
+   "b": "Dftx7HxPBZB",
+   "aligned_hashes": 806
   },
   {
    "a": "DcI3FGWtBhk",
@@ -206,9 +1042,89 @@
    "aligned_hashes": 649
   },
   {
+   "a": "DdHhU_bvYvG",
+   "b": "DghWK7oTObD",
+   "aligned_hashes": 928
+  },
+  {
+   "a": "De6RzgTtGZP",
+   "b": "DgoadQZGCJb",
+   "aligned_hashes": 472
+  },
+  {
+   "a": "DeKHFozhV20",
+   "b": "DgG5OKWNRQA",
+   "aligned_hashes": 409
+  },
+  {
+   "a": "DeKHFozhV20",
+   "b": "DgJ1R18hoSX",
+   "aligned_hashes": 404
+  },
+  {
+   "a": "DeVrIJRx9iP",
+   "b": "DgABWsTycKG",
+   "aligned_hashes": 190
+  },
+  {
+   "a": "DeVrIJRx9iP",
+   "b": "DhO1Dc3hlKL",
+   "aligned_hashes": 142
+  },
+  {
+   "a": "DfAPW16qFct",
+   "b": "DgxoinhtDEQ",
+   "aligned_hashes": 415
+  },
+  {
    "a": "DfIqb94BBmw",
    "b": "DfXBvbZTxL3",
    "aligned_hashes": 627
+  },
+  {
+   "a": "DfUzNN5O5JZ",
+   "b": "DhdiG0sTxc3",
+   "aligned_hashes": 55
+  },
+  {
+   "a": "DfZQp8pP0eD",
+   "b": "DfeP6nuPZGW",
+   "aligned_hashes": 1172
+  },
+  {
+   "a": "Dfp1BLNyCKv",
+   "b": "DhVJTdySPoW",
+   "aligned_hashes": 145
+  },
+  {
+   "a": "Dg0BucKSJRG",
+   "b": "DhDK8W4RDTr",
+   "aligned_hashes": 30
+  },
+  {
+   "a": "Dg0BucKSJRG",
+   "b": "DhGU7EKhNst",
+   "aligned_hashes": 137
+  },
+  {
+   "a": "Dg0BucKSJRG",
+   "b": "DhV68W-pNOT",
+   "aligned_hashes": 65
+  },
+  {
+   "a": "Dg2nawHztnI",
+   "b": "DgFrCOPRCY5",
+   "aligned_hashes": 25
+  },
+  {
+   "a": "Dg5SLIvI7ae",
+   "b": "DgHWN4Iv0rd",
+   "aligned_hashes": 160
+  },
+  {
+   "a": "DgABWsTycKG",
+   "b": "DhO1Dc3hlKL",
+   "aligned_hashes": 409
   },
   {
    "a": "DgG5OKWNRQA",
@@ -216,9 +1132,39 @@
    "aligned_hashes": 2247
   },
   {
-   "a": "DgcnM17Tw3f",
-   "b": "DgxA8DmT2n7",
-   "aligned_hashes": 362
+   "a": "DgaK5ooNYZo",
+   "b": "DhEOHSqop6w",
+   "aligned_hashes": 239
+  },
+  {
+   "a": "DhEpPOVhZw8",
+   "b": "DhKmZC5S48e",
+   "aligned_hashes": 207
+  },
+  {
+   "a": "DhFqe68oV5S",
+   "b": "DhVJTdySPoW",
+   "aligned_hashes": 170
+  },
+  {
+   "a": "DhLcnGBSXuq",
+   "b": "DhOt2wphqJk",
+   "aligned_hashes": 514
+  },
+  {
+   "a": "DhLcnGBSXuq",
+   "b": "DhOw2rLNKgc",
+   "aligned_hashes": 414
+  },
+  {
+   "a": "DhOGEM8tfS_",
+   "b": "DhSigAoIAWA",
+   "aligned_hashes": 1050
+  },
+  {
+   "a": "DhOt2wphqJk",
+   "b": "DhOw2rLNKgc",
+   "aligned_hashes": 330
   }
  ],
  "metadata_source": [
@@ -228,7 +1174,7 @@
   "Local audio fingerprint (spectral peak-pair hashes over the first 60s) links posts whose sound matches even when Instagram labels each as its own 'Original audio'. Threshold: >=25 time-aligned hash matches.",
   "yt-dlp --dump-json (public, no cookies) was checked and returns no track/artist fields for Instagram."
  ],
- "weekOf": "2026-12-14",
+ "weekOf": "2026-12-28",
  "format": {
   "name": "cumulative-v1",
   "weekOf": "ISO Monday opening the digest week (the same key as the dashboard week selector, e.g. 2026-12-07 for Dec 7–13).",
@@ -440,6 +1386,731 @@
        "source": "watchlist",
        "ig_label": "dario.explore — Original audio",
        "week": "2026-12-14"
+      }
+     ]
+    }
+   ]
+  },
+  "2026-12-21": {
+   "updated": "2026-12-21T12:39:47+08:00",
+   "scanned_posts": 63,
+   "scanned_by_source": {
+    "fyp": 63,
+    "watchlist": 0
+   },
+   "posts_with_audio_metadata": 58,
+   "posts_fingerprinted": 61,
+   "identified_audio_count": 6,
+   "tracks": [
+    {
+     "title": "Mrs Magic (Strings Version)",
+     "artist": "Strawberry Guy",
+     "audio_id": null,
+     "track_key": "2f68af9235",
+     "labels_seen": [
+      "Strawberry Guy — Mrs Magic (Strings Version)",
+      "dablack.otter — Original audio",
+      "davidjuansala — Original audio"
+     ],
+     "unique_accounts": 3,
+     "post_count": 3,
+     "matched_by": [
+      "audio fingerprint"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/Dau3jYWvPF2/",
+       "creator": "beixin",
+       "code": "Dau3jYWvPF2",
+       "source": "fyp",
+       "ig_label": "Strawberry Guy — Mrs Magic (Strings Version)",
+       "week": "2026-12-14"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DhEpPOVhZw8/",
+       "creator": "davidjuansala",
+       "code": "DhEpPOVhZw8",
+       "source": "fyp",
+       "ig_label": "davidjuansala — Original audio",
+       "week": "2026-12-21"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DhKmZC5S48e/",
+       "creator": "dablack.otter",
+       "code": "DhKmZC5S48e",
+       "source": "fyp",
+       "ig_label": "dablack.otter — Original audio",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "title": "Original audio",
+     "artist": "mitchell__carter",
+     "audio_id": null,
+     "track_key": "74d05d8680",
+     "labels_seen": [
+      "mitchell__carter — Original audio"
+     ],
+     "unique_accounts": 2,
+     "post_count": 3,
+     "matched_by": [
+      "audio fingerprint",
+      "embed metadata"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DdHhU_bvYvG/",
+       "creator": "mitchell__carter",
+       "code": "DdHhU_bvYvG",
+       "source": "fyp",
+       "ig_label": "mitchell__carter — Original audio",
+       "week": "2026-12-07"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DghWK7oTObD/",
+       "creator": "septianariefr",
+       "code": "DghWK7oTObD",
+       "source": "fyp",
+       "ig_label": "mitchell__carter — Original audio",
+       "week": "2026-12-21"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DhGlZ14SQzz/",
+       "creator": "mitchell__carter",
+       "code": "DhGlZ14SQzz",
+       "source": "fyp",
+       "ig_label": "mitchell__carter — Original audio",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "title": "Original audio",
+     "artist": "isabelledvictoria",
+     "audio_id": null,
+     "track_key": "3ddb180796",
+     "labels_seen": [
+      "isabelledvictoria — Original audio",
+      "natalymotta — Original audio"
+     ],
+     "unique_accounts": 2,
+     "post_count": 3,
+     "matched_by": [
+      "audio fingerprint",
+      "embed metadata"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DeKHFozhV20/",
+       "creator": "isabelledvictoria",
+       "code": "DeKHFozhV20",
+       "source": "fyp",
+       "ig_label": "isabelledvictoria — Original audio",
+       "week": "2026-12-21"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DgG5OKWNRQA/",
+       "creator": "natalymotta",
+       "code": "DgG5OKWNRQA",
+       "source": "fyp",
+       "ig_label": "natalymotta — Original audio",
+       "week": "2026-12-07"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DgJ1R18hoSX/",
+       "creator": "natalymotta",
+       "code": "DgJ1R18hoSX",
+       "source": "fyp",
+       "ig_label": "natalymotta — Original audio",
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "title": "Original audio",
+     "artist": "zackroams",
+     "audio_id": null,
+     "track_key": "d8ba9ef15f",
+     "labels_seen": [
+      "maryohwin — Original audio",
+      "zackroams — Original audio"
+     ],
+     "unique_accounts": 2,
+     "post_count": 2,
+     "matched_by": [
+      "audio fingerprint"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/Dbq0-IPvSSS/",
+       "creator": "zackroams",
+       "code": "Dbq0-IPvSSS",
+       "source": "fyp",
+       "ig_label": "zackroams — Original audio",
+       "week": "2026-12-21"
+      },
+      {
+       "url": "https://www.instagram.com/reel/Dftx7HxPBZB/",
+       "creator": "maryohwin",
+       "code": "Dftx7HxPBZB",
+       "source": "fyp",
+       "ig_label": "maryohwin — Original audio",
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "title": "Original audio",
+     "artist": "pranav_sp",
+     "audio_id": null,
+     "track_key": "ab5622b69c",
+     "labels_seen": [
+      "pranav_sp — Original audio",
+      "tinricarte — Original audio"
+     ],
+     "unique_accounts": 2,
+     "post_count": 2,
+     "matched_by": [
+      "audio fingerprint"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DeVrIJRx9iP/",
+       "creator": "pranav_sp",
+       "code": "DeVrIJRx9iP",
+       "source": "fyp",
+       "ig_label": "pranav_sp — Original audio",
+       "week": "2026-12-21"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DgABWsTycKG/",
+       "creator": "tinricarte",
+       "code": "DgABWsTycKG",
+       "source": "fyp",
+       "ig_label": "tinricarte — Original audio",
+       "week": "2026-12-14"
+      }
+     ]
+    },
+    {
+     "title": "eye of ra",
+     "artist": "Mafia In House",
+     "audio_id": null,
+     "track_key": "79b5031167",
+     "labels_seen": [
+      "Mafia In House — eye of ra",
+      "watchdamien — Original audio"
+     ],
+     "unique_accounts": 2,
+     "post_count": 2,
+     "matched_by": [
+      "audio fingerprint"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/Dg5SLIvI7ae/",
+       "creator": "watchdamien",
+       "code": "Dg5SLIvI7ae",
+       "source": "fyp",
+       "ig_label": "watchdamien — Original audio",
+       "week": "2026-12-21"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DgHWN4Iv0rd/",
+       "creator": "dxn.media",
+       "code": "DgHWN4Iv0rd",
+       "source": "fyp",
+       "ig_label": "Mafia In House — eye of ra",
+       "week": "2026-12-07"
+      }
+     ]
+    }
+   ]
+  },
+  "2026-12-28": {
+   "updated": "2026-12-28T12:51:06+08:00",
+   "scanned_posts": 90,
+   "scanned_by_source": {
+    "fyp": 47,
+    "watchlist": 43
+   },
+   "posts_with_audio_metadata": 81,
+   "posts_fingerprinted": 70,
+   "identified_audio_count": 12,
+   "tracks": [
+    {
+     "title": "The End Of The World (From “Avengers: Doomsday”)",
+     "artist": "SIENNA SPIRO",
+     "audio_id": null,
+     "track_key": "732cf8c15e",
+     "labels_seen": [
+      "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)"
+     ],
+     "unique_accounts": 6,
+     "post_count": 6,
+     "matched_by": [
+      "audio fingerprint",
+      "embed metadata"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/p/DhLcnGBSXuq/",
+       "creator": "leslie.koh",
+       "code": "DhLcnGBSXuq",
+       "source": "fyp",
+       "ig_label": "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)",
+       "week": "2026-12-28"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DhOGEM8tfS_/",
+       "creator": "drone.by.mas",
+       "code": "DhOGEM8tfS_",
+       "source": "fyp",
+       "ig_label": "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)",
+       "week": "2026-12-28"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DhOt2wphqJk/",
+       "creator": "ryannifsya",
+       "code": "DhOt2wphqJk",
+       "source": "watchlist",
+       "ig_label": "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)",
+       "week": "2026-12-28"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DhOw2rLNKgc/",
+       "creator": "danielzelinger",
+       "code": "DhOw2rLNKgc",
+       "source": "watchlist",
+       "ig_label": "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)",
+       "week": "2026-12-28"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DhSJOJVqP-g/",
+       "creator": "hugo.visuals",
+       "code": "DhSJOJVqP-g",
+       "source": "watchlist",
+       "ig_label": "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)",
+       "week": "2026-12-28"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DhSigAoIAWA/",
+       "creator": "phillippfeiffer_",
+       "code": "DhSigAoIAWA",
+       "source": "watchlist",
+       "ig_label": "SIENNA SPIRO — The End Of The World (From “Avengers: Doomsday”)",
+       "week": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "S.T.A.Y.",
+     "artist": "Hans Zimmer",
+     "audio_id": null,
+     "track_key": "83f8ecdc44",
+     "labels_seen": [
+      "Hans Zimmer — S.T.A.Y.",
+      "crkyl — Original audio",
+      "tsogoev.vision — Original audio"
+     ],
+     "unique_accounts": 4,
+     "post_count": 4,
+     "matched_by": [
+      "audio fingerprint",
+      "embed metadata"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/p/Dfp1BLNyCKv/",
+       "creator": "degraaf.david",
+       "code": "Dfp1BLNyCKv",
+       "source": "fyp",
+       "ig_label": "Hans Zimmer — S.T.A.Y.",
+       "week": "2026-12-14"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DgXzhpko6T9/",
+       "creator": "tsogoev.vision",
+       "code": "DgXzhpko6T9",
+       "source": "fyp",
+       "ig_label": "tsogoev.vision — Original audio",
+       "week": "2026-12-07"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DhFqe68oV5S/",
+       "creator": "crkyl",
+       "code": "DhFqe68oV5S",
+       "source": "fyp",
+       "ig_label": "crkyl — Original audio",
+       "week": "2026-12-21"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DhVJTdySPoW/",
+       "creator": "david_zamut",
+       "code": "DhVJTdySPoW",
+       "source": "fyp",
+       "ig_label": "tsogoev.vision — Original audio",
+       "week": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "vintage vuitton",
+     "artist": "earfzilla",
+     "audio_id": null,
+     "track_key": "9687ddd0ef",
+     "labels_seen": [
+      "earfzilla — vintage vuitton",
+      "jayteylee — Original audio",
+      "swannydonny — Original audio"
+     ],
+     "unique_accounts": 4,
+     "post_count": 4,
+     "matched_by": [
+      "audio fingerprint",
+      "embed metadata"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/Dg0BucKSJRG/",
+       "creator": "julievalentina",
+       "code": "Dg0BucKSJRG",
+       "source": "watchlist",
+       "ig_label": "earfzilla — vintage vuitton",
+       "week": "2026-12-28"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DhDK8W4RDTr/",
+       "creator": "jayteylee",
+       "code": "DhDK8W4RDTr",
+       "source": "fyp",
+       "ig_label": "jayteylee — Original audio",
+       "week": "2026-12-21"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DhGU7EKhNst/",
+       "creator": "haydenburn_",
+       "code": "DhGU7EKhNst",
+       "source": "fyp",
+       "ig_label": "swannydonny — Original audio",
+       "week": "2026-12-21"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DhV68W-pNOT/",
+       "creator": "_byzaid_",
+       "code": "DhV68W-pNOT",
+       "source": "fyp",
+       "ig_label": "earfzilla — vintage vuitton",
+       "week": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Original audio",
+     "artist": "mitchell__carter",
+     "audio_id": null,
+     "track_key": "74d05d8680",
+     "labels_seen": [
+      "alexoonnn — Original audio",
+      "mitchell__carter — Original audio"
+     ],
+     "unique_accounts": 2,
+     "post_count": 3,
+     "matched_by": [
+      "audio fingerprint",
+      "embed metadata"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/Dg2nawHztnI/",
+       "creator": "alexoonnn",
+       "code": "Dg2nawHztnI",
+       "source": "fyp",
+       "ig_label": "alexoonnn — Original audio",
+       "week": "2026-12-07"
+      },
+      {
+       "url": "https://www.instagram.com/p/DgFrCOPRCY5/",
+       "creator": "mitchell__carter",
+       "code": "DgFrCOPRCY5",
+       "source": "fyp",
+       "ig_label": "mitchell__carter — Original audio",
+       "week": "2026-12-28"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DhTIa5OoirP/",
+       "creator": "alexoonnn",
+       "code": "DhTIa5OoirP",
+       "source": "watchlist",
+       "ig_label": "alexoonnn — Original audio",
+       "week": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Original audio",
+     "artist": "pranav_sp",
+     "audio_id": null,
+     "track_key": "ab5622b69c",
+     "labels_seen": [
+      "oscar.dundee — Original audio",
+      "pranav_sp — Original audio",
+      "tinricarte — Original audio"
+     ],
+     "unique_accounts": 1,
+     "post_count": 1,
+     "matched_by": [
+      "audio fingerprint"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DhO1Dc3hlKL/",
+       "creator": "oscar.dundee",
+       "code": "DhO1Dc3hlKL",
+       "source": "fyp",
+       "ig_label": "oscar.dundee — Original audio",
+       "week": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Solace",
+     "artist": "Txmy",
+     "audio_id": null,
+     "track_key": "0f29cbbd7b",
+     "labels_seen": [
+      "Txmy — Solace",
+      "mouden.yos — Original audio",
+      "robert.stn — Original audio"
+     ],
+     "unique_accounts": 1,
+     "post_count": 1,
+     "matched_by": [
+      "audio fingerprint"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DZ934enMYdT/",
+       "creator": "juliakursten",
+       "code": "DZ934enMYdT",
+       "source": "watchlist",
+       "ig_label": "mouden.yos — Original audio",
+       "week": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Original audio",
+     "artist": "blainescinta",
+     "audio_id": null,
+     "track_key": "0411ae37ae",
+     "labels_seen": [
+      "blainescinta — Original audio",
+      "jessmelu — Original audio"
+     ],
+     "unique_accounts": 2,
+     "post_count": 4,
+     "matched_by": [
+      "audio fingerprint",
+      "embed metadata"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DfAPW16qFct/",
+       "creator": "blainescinta",
+       "code": "DfAPW16qFct",
+       "source": "fyp",
+       "ig_label": "blainescinta — Original audio",
+       "week": "2026-12-14"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DffPiPDKYl3/",
+       "creator": "blainescinta",
+       "code": "DffPiPDKYl3",
+       "source": "fyp",
+       "ig_label": "blainescinta — Original audio",
+       "week": "2026-12-28"
+      },
+      {
+       "url": "https://www.instagram.com/reel/Dgu5odgOueW/",
+       "creator": "jessmelu",
+       "code": "Dgu5odgOueW",
+       "source": "watchlist",
+       "ig_label": "jessmelu — Original audio",
+       "week": "2026-12-28"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DgxoinhtDEQ/",
+       "creator": "jessmelu",
+       "code": "DgxoinhtDEQ",
+       "source": "watchlist",
+       "ig_label": "jessmelu — Original audio",
+       "week": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Original audio",
+     "artist": "mohd.zaheeem",
+     "audio_id": null,
+     "track_key": "1445957818",
+     "labels_seen": [
+      "mohd.zaheeem — Original audio."
+     ],
+     "unique_accounts": 2,
+     "post_count": 2,
+     "matched_by": [
+      "audio fingerprint"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/p/De6RzgTtGZP/",
+       "creator": "mohd.zaheeem",
+       "code": "De6RzgTtGZP",
+       "source": "fyp",
+       "ig_label": "mohd.zaheeem — Original audio.",
+       "week": "2026-12-07"
+      },
+      {
+       "url": "https://www.instagram.com/p/DgoadQZGCJb/",
+       "creator": "davidjuansala",
+       "code": "DgoadQZGCJb",
+       "source": "fyp",
+       "ig_label": null,
+       "week": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Original audio",
+     "artist": "hudsonhaddon_",
+     "audio_id": null,
+     "track_key": "5039818091",
+     "labels_seen": [
+      "hudsonhaddon_ — Original audio",
+      "niccolocontee — Original audio"
+     ],
+     "unique_accounts": 2,
+     "post_count": 2,
+     "matched_by": [
+      "audio fingerprint"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/p/DgaK5ooNYZo/",
+       "creator": "hudsonhaddon_",
+       "code": "DgaK5ooNYZo",
+       "source": "fyp",
+       "ig_label": "hudsonhaddon_ — Original audio",
+       "week": "2026-12-28"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DhEOHSqop6w/",
+       "creator": "jetlagjessy",
+       "code": "DhEOHSqop6w",
+       "source": "watchlist",
+       "ig_label": "niccolocontee — Original audio",
+       "week": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Sailor Song",
+     "artist": "Gigi Perez",
+     "audio_id": null,
+     "track_key": "d0514d28c3",
+     "labels_seen": [
+      "Gigi Perez — Sailor Song"
+     ],
+     "unique_accounts": 2,
+     "post_count": 2,
+     "matched_by": [
+      "audio fingerprint",
+      "embed metadata"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reels/DHfyyG_J1mm/",
+       "creator": "_lesstravels_",
+       "code": "DHfyyG_J1mm",
+       "source": "fyp",
+       "ig_label": "Gigi Perez — Sailor Song",
+       "week": "2026-12-07"
+      },
+      {
+       "url": "https://www.instagram.com/p/DfxVkxjNT7H/",
+       "creator": "justindkauffman",
+       "code": "DfxVkxjNT7H",
+       "source": "fyp",
+       "ig_label": "Gigi Perez — Sailor Song",
+       "week": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Sand Drawing",
+     "artist": "Judah Earl",
+     "audio_id": null,
+     "track_key": "7cfb3a3d8a",
+     "labels_seen": [
+      "Judah Earl — Sand Drawing",
+      "kayowaa — Original audio"
+     ],
+     "unique_accounts": 2,
+     "post_count": 2,
+     "matched_by": [
+      "audio fingerprint"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DYvTYLMILCl/",
+       "creator": "kayowaa",
+       "code": "DYvTYLMILCl",
+       "source": "fyp",
+       "ig_label": "kayowaa — Original audio",
+       "week": "2026-12-07"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DeV8YfqRcNZ/",
+       "creator": "cam_snaps",
+       "code": "DeV8YfqRcNZ",
+       "source": "fyp",
+       "ig_label": "Judah Earl — Sand Drawing",
+       "week": "2026-12-28"
+      }
+     ]
+    },
+    {
+     "title": "Stand by Me",
+     "artist": "Ben E. King",
+     "audio_id": null,
+     "track_key": "dbe0023bf6",
+     "labels_seen": [
+      "Ben E. King — Stand by Me",
+      "siddhantraisikand — Original audio"
+     ],
+     "unique_accounts": 2,
+     "post_count": 2,
+     "matched_by": [
+      "audio fingerprint"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DfUzNN5O5JZ/",
+       "creator": "smeggs_",
+       "code": "DfUzNN5O5JZ",
+       "source": "fyp",
+       "ig_label": "Ben E. King — Stand by Me",
+       "week": "2026-12-21"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DhdiG0sTxc3/",
+       "creator": "siddhantraisikand",
+       "code": "DhdiG0sTxc3",
+       "source": "fyp",
+       "ig_label": "siddhantraisikand — Original audio",
+       "week": "2026-12-28"
       }
      ]
     }
