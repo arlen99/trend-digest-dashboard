@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T09:56:13+08:00",
+ "generated": "2026-12-31T10:05:03+08:00",
  "week": "2026-12-28",
  "shortlist": [
   {
@@ -1550,6 +1550,76 @@
    "reason": "Cover text \"CHINA\" — strong photo carousel combining portraits and misty karst landscapes (\"China, as I saw it ~\"); Canon accounts appear as collaborators with no paid-partnership label.",
    "feedback": null,
    "foundVia": "training account Explore, 2026-12-30",
+   "week": "2026-12-28"
+  },
+  {
+   "url": "https://www.instagram.com/reel/DhlekstROgo/",
+   "creator": "conor.jpg_",
+   "platform": "instagram",
+   "verdict": "ideal",
+   "reason": "On-screen narration \"I hope you meet yourself alone\" over a moody widescreen solo-travel film across coastal cliffs, Mount Fuji, and New York.",
+   "feedback": null,
+   "foundVia": "training account Reels feed, 2026-12-31",
+   "week": "2026-12-28"
+  },
+  {
+   "url": "https://www.instagram.com/reel/DhKUknHSyry/",
+   "creator": "mattprentistravel",
+   "platform": "instagram",
+   "verdict": "ideal",
+   "reason": "On-screen hook \"Maybe all you need is a trip to New Zealand.\" with letterboxed, film-like shots of two friends dwarfed by mountains and lakes, set to Current Joys' \"Televisions\".",
+   "feedback": null,
+   "foundVia": "training account Reels feed, 2026-12-31",
+   "week": "2026-12-28"
+  },
+  {
+   "url": "https://www.instagram.com/reel/DhkiP1pNZE8/",
+   "creator": "ajai_al_dop",
+   "platform": "instagram",
+   "verdict": "maybe",
+   "reason": "On-screen \"2026\" personal recap filmed mostly in Southeast Asia with cinematic color across varied landscapes.",
+   "feedback": null,
+   "foundVia": "training account Reels feed, 2026-12-31",
+   "week": "2026-12-28"
+  },
+  {
+   "url": "https://www.instagram.com/reel/DeEIqW7NSJb/",
+   "creator": "0utside.mp4",
+   "platform": "instagram",
+   "verdict": "ideal",
+   "reason": "Letterboxed, film-like Dolomites journey with a lone traveler dwarfed by cliffs and waterfalls, original audio, one-word caption \"Reminiscing\".",
+   "feedback": null,
+   "foundVia": "training account Explore, 2026-12-31",
+   "week": "2026-12-28"
+  },
+  {
+   "url": "https://www.instagram.com/reel/DhL753LzcK4/",
+   "creator": "katerowleyadventures",
+   "platform": "instagram",
+   "verdict": "ideal",
+   "reason": "On-screen hook \"All you have to decide\" carrying a reflective Gandalf quote over moody solo hiking on the Isle of Skye.",
+   "feedback": null,
+   "foundVia": "training account Explore, 2026-12-31",
+   "week": "2026-12-28"
+  },
+  {
+   "url": "https://www.instagram.com/reel/Dhc6LZ8gqgH/",
+   "creator": "andirahm.mp4",
+   "platform": "instagram",
+   "verdict": "maybe",
+   "reason": "Striking Dolomites compositions with tiny figures against huge landscapes; strong craft but little story and sped-up pop audio.",
+   "feedback": null,
+   "foundVia": "training account Explore, 2026-12-31",
+   "week": "2026-12-28"
+  },
+  {
+   "url": "https://www.instagram.com/reel/DgV4081xSyH/",
+   "creator": "nickbradleyoutdoors",
+   "platform": "instagram",
+   "verdict": "maybe",
+   "reason": "On-screen hook \"damn, this year really was full of lessons\" with warm sunset lake shots; timely year-end mood, location unspecified.",
+   "feedback": null,
+   "foundVia": "training account Explore, 2026-12-31",
    "week": "2026-12-28"
   }
  ],
