@@ -6,6 +6,8 @@
    from there. Playback of the reel itself never uses the local mp4 paths —
    video comes from a hosted copy, then /api/refresh-video (igembed.js), then
    the Instagram embed. The still is the card cover and the video poster.
+   When embeds.json marks a reel as mode mp4 with mp4_present false, keep the
+   cover and show an Open on Instagram link instead of the embed player.
 
    Saves go through the dashboard's Saved store. Discards and Watched marks
    travel with the same synced state blob. */
@@ -25,6 +27,7 @@
   let aspects = {};
   // Shortcode → cover URL. Embeds win; manifest posters fill gaps.
   let thumbByCode = {};
+  let embedByCode = {};
   let hooksDoc = null;
   let audioDoc = null;
   let ready = false;
@@ -331,6 +334,52 @@
     return '<img class="fyp-cover" src="' + esc(src) + '" alt="" loading="lazy" onerror="this.remove()">';
   }
 
+  function missingLocalMp4(url) {
+    const rec = embedByCode[codeOf(url)];
+    return !!(rec && rec.mode === 'mp4' && rec.mp4_present === false);
+  }
+
+  function openOnInstagramLink(url) {
+    const a = document.createElement('a');
+    a.className = 'fyp-open-ig';
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.textContent = 'Open on Instagram';
+    a.style.cssText = 'position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:8;' +
+      'display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border-radius:8px;' +
+      'background:rgba(12,13,15,.82);color:#ece7dd;font:700 11px/1.2 "JetBrains Mono",monospace;' +
+      'letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(255,255,255,.18)';
+    return a;
+  }
+
+  function showCoverFallback(media, url) {
+    if (!media) return;
+    clearLoading(media);
+    media.querySelectorAll('video, iframe, .fyp-open-ig').forEach((n) => n.remove());
+    media.classList.remove('playing');
+    const play = media.querySelector('button.play');
+    if (play) play.style.display = 'none';
+    const ghost = media.querySelector('.fyp-ghost');
+    if (ghost) ghost.style.display = 'none';
+    let cover = media.querySelector('img.fyp-cover, img');
+    const src = thumbFor(url);
+    if (!cover && src) {
+      cover = document.createElement('img');
+      cover.className = 'fyp-cover';
+      cover.alt = '';
+      cover.src = src;
+      media.insertBefore(cover, media.firstChild);
+    }
+    if (cover) {
+      cover.style.display = 'block';
+      if (!cover.classList.contains('fyp-cover')) {
+        cover.style.cssText = 'width:100%;height:100%;max-height:90vh;object-fit:contain;display:block;background:#000';
+      }
+    }
+    media.appendChild(openOnInstagramLink(url));
+  }
+
   function cardHtml(item, mode) {
     const url = safePost(item.url);
     if (!url) return '';
@@ -535,6 +584,10 @@
   }
 
   async function attachStream(media, url, opts) {
+    if (missingLocalMp4(url)) {
+      showCoverFallback(media, url);
+      return;
+    }
     const plat = /tiktok\.com/.test(url) ? 'tiktok' : 'instagram';
     let src = '';
     try {
@@ -860,6 +913,7 @@
     if (posts && typeof posts === 'object') {
       Object.keys(posts).forEach((code) => {
         const p = posts[code] || {};
+        embedByCode[code] = p;
         const aspect = Number(p.aspect) || Number(p.crop && p.crop.card_aspect) || 0;
         if (aspect > 0) rememberAspect(code, Math.round(aspect * 1000), 1000);
         rememberThumb(code, p.thumb);
