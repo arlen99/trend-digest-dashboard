@@ -1,22 +1,63 @@
 {
- "updated": "2026-12-14T22:11:57+08:00",
- "scanned_posts": 58,
+ "updated": "2026-12-21T12:39:47+08:00",
+ "scanned_posts": 63,
  "scanned_by_source": {
-  "fyp": 11,
-  "watchlist": 47
+  "fyp": 63,
+  "watchlist": 0
  },
- "posts_with_audio_metadata": 56,
- "posts_fingerprinted": 33,
- "identified_audio_count": 2,
+ "posts_with_audio_metadata": 58,
+ "posts_fingerprinted": 61,
+ "identified_audio_count": 6,
  "tracks": [
   {
-   "title": "Original audio",
-   "artist": "desp.l",
+   "title": "Mrs Magic (Strings Version)",
+   "artist": "Strawberry Guy",
    "audio_id": null,
-   "track_key": "1968994cc2",
+   "track_key": "2f68af9235",
    "labels_seen": [
-    "carlosluna.films — Original audio",
-    "desp.l — Original audio"
+    "Strawberry Guy — Mrs Magic (Strings Version)",
+    "dablack.otter — Original audio",
+    "davidjuansala — Original audio"
+   ],
+   "unique_accounts": 3,
+   "post_count": 3,
+   "matched_by": [
+    "audio fingerprint"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/Dau3jYWvPF2/",
+     "creator": "beixin",
+     "code": "Dau3jYWvPF2",
+     "source": "fyp",
+     "ig_label": "Strawberry Guy — Mrs Magic (Strings Version)",
+     "week": "2026-12-14"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhEpPOVhZw8/",
+     "creator": "davidjuansala",
+     "code": "DhEpPOVhZw8",
+     "source": "fyp",
+     "ig_label": "davidjuansala — Original audio",
+     "week": "2026-12-21"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhKmZC5S48e/",
+     "creator": "dablack.otter",
+     "code": "DhKmZC5S48e",
+     "source": "fyp",
+     "ig_label": "dablack.otter — Original audio",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "title": "Original audio",
+   "artist": "mitchell__carter",
+   "audio_id": null,
+   "track_key": "74d05d8680",
+   "labels_seen": [
+    "mitchell__carter — Original audio"
    ],
    "unique_accounts": 2,
    "post_count": 3,
@@ -26,39 +67,81 @@
    ],
    "posts": [
     {
-     "url": "https://www.instagram.com/reel/DZ2KjKjoMbE/",
-     "creator": "desp.l",
-     "code": "DZ2KjKjoMbE",
+     "url": "https://www.instagram.com/reel/DdHhU_bvYvG/",
+     "creator": "mitchell__carter",
+     "code": "DdHhU_bvYvG",
      "source": "fyp",
-     "ig_label": "desp.l — Original audio",
+     "ig_label": "mitchell__carter — Original audio",
      "week": "2026-12-07"
     },
     {
-     "url": "https://www.instagram.com/reel/De7SuToxTKg/",
-     "creator": "carlosluna.films",
-     "code": "De7SuToxTKg",
+     "url": "https://www.instagram.com/reel/DghWK7oTObD/",
+     "creator": "septianariefr",
+     "code": "DghWK7oTObD",
      "source": "fyp",
-     "ig_label": "carlosluna.films — Original audio",
-     "week": "2026-12-14"
+     "ig_label": "mitchell__carter — Original audio",
+     "week": "2026-12-21"
     },
     {
-     "url": "https://www.instagram.com/reel/DgNsDfuxx30/",
-     "creator": "carlosluna.films",
-     "code": "DgNsDfuxx30",
+     "url": "https://www.instagram.com/reel/DhGlZ14SQzz/",
+     "creator": "mitchell__carter",
+     "code": "DhGlZ14SQzz",
      "source": "fyp",
-     "ig_label": "carlosluna.films — Original audio",
+     "ig_label": "mitchell__carter — Original audio",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "title": "Original audio",
+   "artist": "isabelledvictoria",
+   "audio_id": null,
+   "track_key": "3ddb180796",
+   "labels_seen": [
+    "isabelledvictoria — Original audio",
+    "natalymotta — Original audio"
+   ],
+   "unique_accounts": 2,
+   "post_count": 3,
+   "matched_by": [
+    "audio fingerprint",
+    "embed metadata"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DeKHFozhV20/",
+     "creator": "isabelledvictoria",
+     "code": "DeKHFozhV20",
+     "source": "fyp",
+     "ig_label": "isabelledvictoria — Original audio",
+     "week": "2026-12-21"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgG5OKWNRQA/",
+     "creator": "natalymotta",
+     "code": "DgG5OKWNRQA",
+     "source": "fyp",
+     "ig_label": "natalymotta — Original audio",
+     "week": "2026-12-07"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgJ1R18hoSX/",
+     "creator": "natalymotta",
+     "code": "DgJ1R18hoSX",
+     "source": "fyp",
+     "ig_label": "natalymotta — Original audio",
      "week": "2026-12-07"
     }
    ]
   },
   {
    "title": "Original audio",
-   "artist": "uliqpash",
+   "artist": "zackroams",
    "audio_id": null,
-   "track_key": "60f7bd422d",
+   "track_key": "d8ba9ef15f",
    "labels_seen": [
-    "dario.explore — Original audio",
-    "uliqpash — Original audio"
+    "maryohwin — Original audio",
+    "zackroams — Original audio"
    ],
    "unique_accounts": 2,
    "post_count": 2,
@@ -67,35 +150,143 @@
    ],
    "posts": [
     {
-     "url": "https://www.instagram.com/reel/DgcnM17Tw3f/",
-     "creator": "uliqpash",
-     "code": "DgcnM17Tw3f",
+     "url": "https://www.instagram.com/reel/Dbq0-IPvSSS/",
+     "creator": "zackroams",
+     "code": "Dbq0-IPvSSS",
      "source": "fyp",
-     "ig_label": "uliqpash — Original audio",
-     "week": "2026-12-14"
+     "ig_label": "zackroams — Original audio",
+     "week": "2026-12-21"
     },
     {
-     "url": "https://www.instagram.com/reel/DgxA8DmT2n7/",
-     "creator": "dario.explore",
-     "code": "DgxA8DmT2n7",
-     "source": "watchlist",
-     "ig_label": "dario.explore — Original audio",
+     "url": "https://www.instagram.com/reel/Dftx7HxPBZB/",
+     "creator": "maryohwin",
+     "code": "Dftx7HxPBZB",
+     "source": "fyp",
+     "ig_label": "maryohwin — Original audio",
+     "week": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "title": "Original audio",
+   "artist": "pranav_sp",
+   "audio_id": null,
+   "track_key": "ab5622b69c",
+   "labels_seen": [
+    "pranav_sp — Original audio",
+    "tinricarte — Original audio"
+   ],
+   "unique_accounts": 2,
+   "post_count": 2,
+   "matched_by": [
+    "audio fingerprint"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DeVrIJRx9iP/",
+     "creator": "pranav_sp",
+     "code": "DeVrIJRx9iP",
+     "source": "fyp",
+     "ig_label": "pranav_sp — Original audio",
+     "week": "2026-12-21"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgABWsTycKG/",
+     "creator": "tinricarte",
+     "code": "DgABWsTycKG",
+     "source": "fyp",
+     "ig_label": "tinricarte — Original audio",
      "week": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "title": "eye of ra",
+   "artist": "Mafia In House",
+   "audio_id": null,
+   "track_key": "79b5031167",
+   "labels_seen": [
+    "Mafia In House — eye of ra",
+    "watchdamien — Original audio"
+   ],
+   "unique_accounts": 2,
+   "post_count": 2,
+   "matched_by": [
+    "audio fingerprint"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/Dg5SLIvI7ae/",
+     "creator": "watchdamien",
+     "code": "Dg5SLIvI7ae",
+     "source": "fyp",
+     "ig_label": "watchdamien — Original audio",
+     "week": "2026-12-21"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgHWN4Iv0rd/",
+     "creator": "dxn.media",
+     "code": "DgHWN4Iv0rd",
+     "source": "fyp",
+     "ig_label": "Mafia In House — eye of ra",
+     "week": "2026-12-07"
     }
    ]
   }
  ],
  "min_unique_accounts": 3,
- "popular": [],
+ "popular": [
+  {
+   "title": "Mrs Magic (Strings Version)",
+   "artist": "Strawberry Guy",
+   "audio_id": null,
+   "track_key": "2f68af9235",
+   "labels_seen": [
+    "Strawberry Guy — Mrs Magic (Strings Version)",
+    "dablack.otter — Original audio",
+    "davidjuansala — Original audio"
+   ],
+   "unique_accounts": 3,
+   "post_count": 3,
+   "matched_by": [
+    "audio fingerprint"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/Dau3jYWvPF2/",
+     "creator": "beixin",
+     "code": "Dau3jYWvPF2",
+     "source": "fyp",
+     "ig_label": "Strawberry Guy — Mrs Magic (Strings Version)",
+     "week": "2026-12-14"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhEpPOVhZw8/",
+     "creator": "davidjuansala",
+     "code": "DhEpPOVhZw8",
+     "source": "fyp",
+     "ig_label": "davidjuansala — Original audio",
+     "week": "2026-12-21"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DhKmZC5S48e/",
+     "creator": "dablack.otter",
+     "code": "DhKmZC5S48e",
+     "source": "fyp",
+     "ig_label": "dablack.otter — Original audio",
+     "week": "2026-12-21"
+    }
+   ]
+  }
+ ],
  "near_threshold": [
   {
    "title": "Original audio",
-   "artist": "desp.l",
+   "artist": "mitchell__carter",
    "audio_id": null,
-   "track_key": "1968994cc2",
+   "track_key": "74d05d8680",
    "labels_seen": [
-    "carlosluna.films — Original audio",
-    "desp.l — Original audio"
+    "mitchell__carter — Original audio"
    ],
    "unique_accounts": 2,
    "post_count": 3,
@@ -105,39 +296,81 @@
    ],
    "posts": [
     {
-     "url": "https://www.instagram.com/reel/DZ2KjKjoMbE/",
-     "creator": "desp.l",
-     "code": "DZ2KjKjoMbE",
+     "url": "https://www.instagram.com/reel/DdHhU_bvYvG/",
+     "creator": "mitchell__carter",
+     "code": "DdHhU_bvYvG",
      "source": "fyp",
-     "ig_label": "desp.l — Original audio",
+     "ig_label": "mitchell__carter — Original audio",
      "week": "2026-12-07"
     },
     {
-     "url": "https://www.instagram.com/reel/De7SuToxTKg/",
-     "creator": "carlosluna.films",
-     "code": "De7SuToxTKg",
+     "url": "https://www.instagram.com/reel/DghWK7oTObD/",
+     "creator": "septianariefr",
+     "code": "DghWK7oTObD",
      "source": "fyp",
-     "ig_label": "carlosluna.films — Original audio",
-     "week": "2026-12-14"
+     "ig_label": "mitchell__carter — Original audio",
+     "week": "2026-12-21"
     },
     {
-     "url": "https://www.instagram.com/reel/DgNsDfuxx30/",
-     "creator": "carlosluna.films",
-     "code": "DgNsDfuxx30",
+     "url": "https://www.instagram.com/reel/DhGlZ14SQzz/",
+     "creator": "mitchell__carter",
+     "code": "DhGlZ14SQzz",
      "source": "fyp",
-     "ig_label": "carlosluna.films — Original audio",
+     "ig_label": "mitchell__carter — Original audio",
+     "week": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "title": "Original audio",
+   "artist": "isabelledvictoria",
+   "audio_id": null,
+   "track_key": "3ddb180796",
+   "labels_seen": [
+    "isabelledvictoria — Original audio",
+    "natalymotta — Original audio"
+   ],
+   "unique_accounts": 2,
+   "post_count": 3,
+   "matched_by": [
+    "audio fingerprint",
+    "embed metadata"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DeKHFozhV20/",
+     "creator": "isabelledvictoria",
+     "code": "DeKHFozhV20",
+     "source": "fyp",
+     "ig_label": "isabelledvictoria — Original audio",
+     "week": "2026-12-21"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgG5OKWNRQA/",
+     "creator": "natalymotta",
+     "code": "DgG5OKWNRQA",
+     "source": "fyp",
+     "ig_label": "natalymotta — Original audio",
+     "week": "2026-12-07"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgJ1R18hoSX/",
+     "creator": "natalymotta",
+     "code": "DgJ1R18hoSX",
+     "source": "fyp",
+     "ig_label": "natalymotta — Original audio",
      "week": "2026-12-07"
     }
    ]
   },
   {
    "title": "Original audio",
-   "artist": "uliqpash",
+   "artist": "zackroams",
    "audio_id": null,
-   "track_key": "60f7bd422d",
+   "track_key": "d8ba9ef15f",
    "labels_seen": [
-    "dario.explore — Original audio",
-    "uliqpash — Original audio"
+    "maryohwin — Original audio",
+    "zackroams — Original audio"
    ],
    "unique_accounts": 2,
    "post_count": 2,
@@ -146,20 +379,86 @@
    ],
    "posts": [
     {
-     "url": "https://www.instagram.com/reel/DgcnM17Tw3f/",
-     "creator": "uliqpash",
-     "code": "DgcnM17Tw3f",
+     "url": "https://www.instagram.com/reel/Dbq0-IPvSSS/",
+     "creator": "zackroams",
+     "code": "Dbq0-IPvSSS",
      "source": "fyp",
-     "ig_label": "uliqpash — Original audio",
-     "week": "2026-12-14"
+     "ig_label": "zackroams — Original audio",
+     "week": "2026-12-21"
     },
     {
-     "url": "https://www.instagram.com/reel/DgxA8DmT2n7/",
-     "creator": "dario.explore",
-     "code": "DgxA8DmT2n7",
-     "source": "watchlist",
-     "ig_label": "dario.explore — Original audio",
+     "url": "https://www.instagram.com/reel/Dftx7HxPBZB/",
+     "creator": "maryohwin",
+     "code": "Dftx7HxPBZB",
+     "source": "fyp",
+     "ig_label": "maryohwin — Original audio",
+     "week": "2026-12-07"
+    }
+   ]
+  },
+  {
+   "title": "Original audio",
+   "artist": "pranav_sp",
+   "audio_id": null,
+   "track_key": "ab5622b69c",
+   "labels_seen": [
+    "pranav_sp — Original audio",
+    "tinricarte — Original audio"
+   ],
+   "unique_accounts": 2,
+   "post_count": 2,
+   "matched_by": [
+    "audio fingerprint"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/DeVrIJRx9iP/",
+     "creator": "pranav_sp",
+     "code": "DeVrIJRx9iP",
+     "source": "fyp",
+     "ig_label": "pranav_sp — Original audio",
+     "week": "2026-12-21"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgABWsTycKG/",
+     "creator": "tinricarte",
+     "code": "DgABWsTycKG",
+     "source": "fyp",
+     "ig_label": "tinricarte — Original audio",
      "week": "2026-12-14"
+    }
+   ]
+  },
+  {
+   "title": "eye of ra",
+   "artist": "Mafia In House",
+   "audio_id": null,
+   "track_key": "79b5031167",
+   "labels_seen": [
+    "Mafia In House — eye of ra",
+    "watchdamien — Original audio"
+   ],
+   "unique_accounts": 2,
+   "post_count": 2,
+   "matched_by": [
+    "audio fingerprint"
+   ],
+   "posts": [
+    {
+     "url": "https://www.instagram.com/reel/Dg5SLIvI7ae/",
+     "creator": "watchdamien",
+     "code": "Dg5SLIvI7ae",
+     "source": "fyp",
+     "ig_label": "watchdamien — Original audio",
+     "week": "2026-12-21"
+    },
+    {
+     "url": "https://www.instagram.com/reel/DgHWN4Iv0rd/",
+     "creator": "dxn.media",
+     "code": "DgHWN4Iv0rd",
+     "source": "fyp",
+     "ig_label": "Mafia In House — eye of ra",
+     "week": "2026-12-07"
     }
    ]
   }
@@ -191,6 +490,21 @@
    "aligned_hashes": 297
   },
   {
+   "a": "Dau3jYWvPF2",
+   "b": "DhEpPOVhZw8",
+   "aligned_hashes": 297
+  },
+  {
+   "a": "Dau3jYWvPF2",
+   "b": "DhKmZC5S48e",
+   "aligned_hashes": 108
+  },
+  {
+   "a": "Dbq0-IPvSSS",
+   "b": "Dftx7HxPBZB",
+   "aligned_hashes": 806
+  },
+  {
    "a": "DcI3FGWtBhk",
    "b": "DfIqb94BBmw",
    "aligned_hashes": 933
@@ -206,9 +520,39 @@
    "aligned_hashes": 649
   },
   {
+   "a": "DdHhU_bvYvG",
+   "b": "DghWK7oTObD",
+   "aligned_hashes": 928
+  },
+  {
+   "a": "DeKHFozhV20",
+   "b": "DgG5OKWNRQA",
+   "aligned_hashes": 409
+  },
+  {
+   "a": "DeKHFozhV20",
+   "b": "DgJ1R18hoSX",
+   "aligned_hashes": 404
+  },
+  {
+   "a": "DeVrIJRx9iP",
+   "b": "DgABWsTycKG",
+   "aligned_hashes": 190
+  },
+  {
    "a": "DfIqb94BBmw",
    "b": "DfXBvbZTxL3",
    "aligned_hashes": 627
+  },
+  {
+   "a": "DfZQp8pP0eD",
+   "b": "DfeP6nuPZGW",
+   "aligned_hashes": 1172
+  },
+  {
+   "a": "Dg5SLIvI7ae",
+   "b": "DgHWN4Iv0rd",
+   "aligned_hashes": 160
   },
   {
    "a": "DgG5OKWNRQA",
@@ -216,9 +560,9 @@
    "aligned_hashes": 2247
   },
   {
-   "a": "DgcnM17Tw3f",
-   "b": "DgxA8DmT2n7",
-   "aligned_hashes": 362
+   "a": "DhEpPOVhZw8",
+   "b": "DhKmZC5S48e",
+   "aligned_hashes": 207
   }
  ],
  "metadata_source": [
@@ -228,7 +572,7 @@
   "Local audio fingerprint (spectral peak-pair hashes over the first 60s) links posts whose sound matches even when Instagram labels each as its own 'Original audio'. Threshold: >=25 time-aligned hash matches.",
   "yt-dlp --dump-json (public, no cookies) was checked and returns no track/artist fields for Instagram."
  ],
- "weekOf": "2026-12-14",
+ "weekOf": "2026-12-21",
  "format": {
   "name": "cumulative-v1",
   "weekOf": "ISO Monday opening the digest week (the same key as the dashboard week selector, e.g. 2026-12-07 for Dec 7–13).",
@@ -440,6 +784,243 @@
        "source": "watchlist",
        "ig_label": "dario.explore — Original audio",
        "week": "2026-12-14"
+      }
+     ]
+    }
+   ]
+  },
+  "2026-12-21": {
+   "updated": "2026-12-21T12:39:47+08:00",
+   "scanned_posts": 63,
+   "scanned_by_source": {
+    "fyp": 63,
+    "watchlist": 0
+   },
+   "posts_with_audio_metadata": 58,
+   "posts_fingerprinted": 61,
+   "identified_audio_count": 6,
+   "tracks": [
+    {
+     "title": "Mrs Magic (Strings Version)",
+     "artist": "Strawberry Guy",
+     "audio_id": null,
+     "track_key": "2f68af9235",
+     "labels_seen": [
+      "Strawberry Guy — Mrs Magic (Strings Version)",
+      "dablack.otter — Original audio",
+      "davidjuansala — Original audio"
+     ],
+     "unique_accounts": 3,
+     "post_count": 3,
+     "matched_by": [
+      "audio fingerprint"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/Dau3jYWvPF2/",
+       "creator": "beixin",
+       "code": "Dau3jYWvPF2",
+       "source": "fyp",
+       "ig_label": "Strawberry Guy — Mrs Magic (Strings Version)",
+       "week": "2026-12-14"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DhEpPOVhZw8/",
+       "creator": "davidjuansala",
+       "code": "DhEpPOVhZw8",
+       "source": "fyp",
+       "ig_label": "davidjuansala — Original audio",
+       "week": "2026-12-21"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DhKmZC5S48e/",
+       "creator": "dablack.otter",
+       "code": "DhKmZC5S48e",
+       "source": "fyp",
+       "ig_label": "dablack.otter — Original audio",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "title": "Original audio",
+     "artist": "mitchell__carter",
+     "audio_id": null,
+     "track_key": "74d05d8680",
+     "labels_seen": [
+      "mitchell__carter — Original audio"
+     ],
+     "unique_accounts": 2,
+     "post_count": 3,
+     "matched_by": [
+      "audio fingerprint",
+      "embed metadata"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DdHhU_bvYvG/",
+       "creator": "mitchell__carter",
+       "code": "DdHhU_bvYvG",
+       "source": "fyp",
+       "ig_label": "mitchell__carter — Original audio",
+       "week": "2026-12-07"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DghWK7oTObD/",
+       "creator": "septianariefr",
+       "code": "DghWK7oTObD",
+       "source": "fyp",
+       "ig_label": "mitchell__carter — Original audio",
+       "week": "2026-12-21"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DhGlZ14SQzz/",
+       "creator": "mitchell__carter",
+       "code": "DhGlZ14SQzz",
+       "source": "fyp",
+       "ig_label": "mitchell__carter — Original audio",
+       "week": "2026-12-21"
+      }
+     ]
+    },
+    {
+     "title": "Original audio",
+     "artist": "isabelledvictoria",
+     "audio_id": null,
+     "track_key": "3ddb180796",
+     "labels_seen": [
+      "isabelledvictoria — Original audio",
+      "natalymotta — Original audio"
+     ],
+     "unique_accounts": 2,
+     "post_count": 3,
+     "matched_by": [
+      "audio fingerprint",
+      "embed metadata"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DeKHFozhV20/",
+       "creator": "isabelledvictoria",
+       "code": "DeKHFozhV20",
+       "source": "fyp",
+       "ig_label": "isabelledvictoria — Original audio",
+       "week": "2026-12-21"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DgG5OKWNRQA/",
+       "creator": "natalymotta",
+       "code": "DgG5OKWNRQA",
+       "source": "fyp",
+       "ig_label": "natalymotta — Original audio",
+       "week": "2026-12-07"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DgJ1R18hoSX/",
+       "creator": "natalymotta",
+       "code": "DgJ1R18hoSX",
+       "source": "fyp",
+       "ig_label": "natalymotta — Original audio",
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "title": "Original audio",
+     "artist": "zackroams",
+     "audio_id": null,
+     "track_key": "d8ba9ef15f",
+     "labels_seen": [
+      "maryohwin — Original audio",
+      "zackroams — Original audio"
+     ],
+     "unique_accounts": 2,
+     "post_count": 2,
+     "matched_by": [
+      "audio fingerprint"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/Dbq0-IPvSSS/",
+       "creator": "zackroams",
+       "code": "Dbq0-IPvSSS",
+       "source": "fyp",
+       "ig_label": "zackroams — Original audio",
+       "week": "2026-12-21"
+      },
+      {
+       "url": "https://www.instagram.com/reel/Dftx7HxPBZB/",
+       "creator": "maryohwin",
+       "code": "Dftx7HxPBZB",
+       "source": "fyp",
+       "ig_label": "maryohwin — Original audio",
+       "week": "2026-12-07"
+      }
+     ]
+    },
+    {
+     "title": "Original audio",
+     "artist": "pranav_sp",
+     "audio_id": null,
+     "track_key": "ab5622b69c",
+     "labels_seen": [
+      "pranav_sp — Original audio",
+      "tinricarte — Original audio"
+     ],
+     "unique_accounts": 2,
+     "post_count": 2,
+     "matched_by": [
+      "audio fingerprint"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/DeVrIJRx9iP/",
+       "creator": "pranav_sp",
+       "code": "DeVrIJRx9iP",
+       "source": "fyp",
+       "ig_label": "pranav_sp — Original audio",
+       "week": "2026-12-21"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DgABWsTycKG/",
+       "creator": "tinricarte",
+       "code": "DgABWsTycKG",
+       "source": "fyp",
+       "ig_label": "tinricarte — Original audio",
+       "week": "2026-12-14"
+      }
+     ]
+    },
+    {
+     "title": "eye of ra",
+     "artist": "Mafia In House",
+     "audio_id": null,
+     "track_key": "79b5031167",
+     "labels_seen": [
+      "Mafia In House — eye of ra",
+      "watchdamien — Original audio"
+     ],
+     "unique_accounts": 2,
+     "post_count": 2,
+     "matched_by": [
+      "audio fingerprint"
+     ],
+     "posts": [
+      {
+       "url": "https://www.instagram.com/reel/Dg5SLIvI7ae/",
+       "creator": "watchdamien",
+       "code": "Dg5SLIvI7ae",
+       "source": "fyp",
+       "ig_label": "watchdamien — Original audio",
+       "week": "2026-12-21"
+      },
+      {
+       "url": "https://www.instagram.com/reel/DgHWN4Iv0rd/",
+       "creator": "dxn.media",
+       "code": "DgHWN4Iv0rd",
+       "source": "fyp",
+       "ig_label": "Mafia In House — eye of ra",
+       "week": "2026-12-07"
       }
      ]
     }
